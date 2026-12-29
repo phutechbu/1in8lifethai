@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>หนึ่งในแปด</title>
-<meta name="description" content="เกมจำลองชีวิตภาษาไทย เล่นบนเว็บ เกิดเป็นคนไทยหนึ่งคนแล้วฉีกปฏิทินทีละปีจนแก่ มีเรื่องสั้นกว่าสองพันหนึ่งร้อยฉาก เรื่องยาว 41 เรื่อง สอบเข้าโรงเรียนเตรียมทหาร ไต่ยศถึงพลเอก มีลูกน้อง สายทหารและตำรวจหลายสิบหน่วย ออกแบบหน้าตาแฟนเองได้ ลงเลือกตั้ง เป็น สส. ตั้งรัฐบาล เป็นนายกฯ เยือนต่างประเทศ เยี่ยมกองทัพ ประชุมตำรวจ หรือยึดอำนาจแล้วอยู่กับผลของมัน สอบทนาย เนติบัณฑิต ผู้พิพากษา อัยการ ปลัดอำเภอถึงผู้ว่าฯ แพทย์เฉพาะทาง วิศวกรหกสาขา ครู ครอบครัว เพื่อน ซื้อรถ บ้าน หนี้ หวย Thai life simulator, military and police career, politics and elections, text adventure, 1 in 8 style game.">
+<meta name="description" content="เกมจำลองชีวิตภาษาไทย เล่นบนเว็บ เกิดเป็นคนไทยหนึ่งคนแล้วฉีกปฏิทินทีละปีจนแก่ มีเรื่องสั้นกว่าสองพันหนึ่งร้อยฉาก เรื่องยาว 43 เรื่อง สอบเข้าโรงเรียนเตรียมทหาร ไต่ยศถึงพลเอก มีลูกน้อง สายทหารและตำรวจหลายสิบหน่วย ออกแบบหน้าตาแฟนเองได้ ลงเลือกตั้ง เป็น สส. ตั้งรัฐบาล เป็นนายกฯ เยือนต่างประเทศ เยี่ยมกองทัพ ประชุมตำรวจ หรือยึดอำนาจแล้วอยู่กับผลของมัน สอบทนาย เนติบัณฑิต ผู้พิพากษา อัยการ ปลัดอำเภอถึงผู้ว่าฯ แพทย์เฉพาะทาง วิศวกรหกสาขา ครู พระ ครอบครัว เพื่อน ซื้อรถ บ้าน หนี้ หวย Thai life simulator, military and police career, politics and elections, text adventure, 1 in 8 style game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Itim&family=Maitree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -580,6 +580,8 @@ summary h3{font-size:18px}
 .adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.adr>:last-child:nth-child(odd){grid-column:1/-1}
 .adl{display:block;margin-top:10px}.adl>span{font-size:15px;color:var(--soft)}.adl select,.adl input{margin-top:3px}
 .ads{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin-top:8px}.ads>span{font-size:16px}.ads .b2{padding-left:9px;padding-right:9px}
+
+.wfw{margin-top:8px;padding:8px 12px;border-left:4px solid var(--bad);background:var(--tint);font-size:16px}
 </style>
 </head>
 <body>
@@ -1071,7 +1073,7 @@ function pay(n, chips, label) {
   const s = S_(); if (!n) return; s.cash += n; chips.push({ n: label || 'เงิน', v: (n > 0 ? '+' : '−') + baht(Math.abs(n)), m: 1, bad: n < 0 });
   if (s.cash < 0) { // จ่ายเกินที่มี เด็กมีผู้ใหญ่ออกให้ ผู้ใหญ่ต้องเป็นหนี้
     const d = -s.cash; s.cash = 0; if (s.age < 18) return;
-    const w = s.job && G.JOBS[s.job.id].pen !== 'none' ? 'card' : 'loan'; s.debt[w] += d; chips.push({ n: 'หนี้' + DEBTN[w], v: '+' + baht(d), m: 1, bad: 1 });
+    const w = MED ? 'med' : s.job && G.JOBS[s.job.id].pen !== 'none' ? 'card' : 'loan'; s.debt[w] = (s.debt[w] || 0) + d; chips.push({ n: 'หนี้' + DEBTN[w], v: '+' + baht(d), m: 1, bad: 1 });
   }
 }
 
@@ -1130,7 +1132,7 @@ function fx(list) {
   return chips;
 }
 G.fx = fx;
-const DEBTN = G.DEBTN = { stu: ' กยศ.', card: 'บัตร', loan: 'กู้ในระบบ', shark: 'นอกระบบ', house: 'บ้าน', car: 'รถ' };
+const DEBTN = G.DEBTN = { stu: ' กยศ.', card: 'บัตร', loan: 'กู้ในระบบ', shark: 'นอกระบบ', house: 'บ้าน', car: 'รถ', med: 'ค่ารักษา' };
 const INVN = G.INVN = { gold: 'ทองคำ (บาท)', fund: 'กองทุนหุ้น', land: 'ที่ดิน (ไร่)', coin: 'เหรียญดิจิทัล', slak: 'สลากออมทรัพย์' };
 
 // ---------- โอกาสสำเร็จ ----------
@@ -1204,7 +1206,7 @@ G.newLife = function (o) {
   const S = G.S = {
     v: 1, no: M.lives.length + 1, id: Date.now().toString(36) + R.i(100, 999),
     g, by, dow, age: 0, prov: pv.n, rg: pv.rg, cpv: pv.n, rgc: pv.rg, cls, faith, love: o.love || null,
-    st: {}, str: 10, fame: 0, luck: 0, cash: 0, debt: { stu: 0, card: 0, loan: 0, shark: 0, house: 0, car: 0 }, inv: { gold: 0, fund: 0, land: 0, coin: 0, slak: 0 },
+    st: {}, str: 10, fame: 0, luck: 0, cash: 0, debt: { stu: 0, card: 0, loan: 0, shark: 0, house: 0, car: 0, med: 0 }, inv: { gold: 0, fund: 0, land: 0, coin: 0, slak: 0 },
     own: [], lf: 1, give: 1, wk: 1, home: 'parents', ed: { st: 'none', y: 0, lv: 0, gpa: 2.6, major: null },
     job: null, jh: [], tried: {}, P: {}, kids: [], gk: [], ex: [], love_st: 'sgl', loveA: 0, marA: 0, cd: null,
     fl: {}, seen: {}, q: [], sc: [], cur: null, log: [], ap: 0, acts: {}, cond: [], sso: 0, gov: 0, pens: 0, led: null, wealth: [],
@@ -1461,6 +1463,7 @@ function moneyYear() {
   if (D.stu && !G.inSchool() && S.age > 23) { const p = Math.min(D.stu * 1.01, Math.max(D.stu / 12, 7000 * kk)); D.stu = Math.max(0, D.stu * 1.01 - p); out('ผ่อน กยศ.', p); }
   if (D.house) { const b = D.house, p = Math.min(D.house * 1.055, S.hpay || D.house * .08); D.house = Math.max(0, D.house * 1.055 - p); G.lnScale('house', b, D.house); out('ผ่อนบ้าน', p); }
   if (D.car) { const b = D.car, p = Math.min(D.car * 1.05, S.cpay || D.car * .25); D.car = Math.max(0, D.car * 1.05 - p); G.lnScale('car', b, D.car); out('ผ่อนรถ', p); }
+  if (D.med) { const p = Math.min(D.med, Math.max(D.med / 6, 6000 * kk)); D.med = Math.max(0, D.med - p); out('ผ่อนค่ารักษา', p); }
   if (D.loan) { const p = Math.min(D.loan * 1.07, Math.max(D.loan * .17, 6000 * kk)); D.loan = Math.max(0, D.loan * 1.07 - p); out('ผ่อนเงินกู้', p); }
   if (D.card) { const p = Math.min(D.card * 1.16, D.card * .4); D.card = Math.max(0, D.card * 1.16 - p); out('บัตรเครดิต', p); }
   if (D.shark) { const p = D.shark * .5; out('ดอกเงินกู้นอกระบบ', p); S.str = clamp(S.str + 14, 0, 100); }
@@ -1918,7 +1921,7 @@ G.JOBS = {
     lad: [['คนงานใหม่', 48000, 2], ['แรงงานมีฝีมือ', 66000, 5], ['หัวหน้าคนงานไทย', 90000, 0]] },
   monk: { n: 'พระ', cat: 'ทางของตัวเอง', self: 1, st: 'bun', pen: 'none', sts: 0, notax: 1, odds: 1, out: 'monk', bg: 'temple', req: { min: 20, max: 58, g: 'm', faith: 'b' }, tr: { bun: 2.5, joy: 1 },
     d: 'บิณฑบาตเท้าเปล่าตอนฟ้ายังไม่สว่าง กับคำถามที่ใหญ่กว่าตัวเอง',
-    lad: [['พระบวชใหม่', 1, 3], ['พระลูกวัด', 1, 9], ['เจ้าอาวาส', 1, 0]] },
+    lad: [['พระบวชใหม่', 1, 3], ['พระลูกวัด', 1, 5], ['เจ้าอาวาส', 1, 4], ['เจ้าคณะตำบล', 1, 4], ['เจ้าคณะอำเภอ', 1, 5], ['เจ้าคณะจังหวัด', 1, 5], ['เจ้าคณะภาค', 1, 6], ['สมเด็จพระสังฆราช', 1, 0]] },
   seer: { n: 'หมอดู', cat: 'ทางของตัวเอง', self: 1, st: 'charm', pen: 'none', sts: 4, vary: .4, notax: 1, odds: .85, out: 'seer', bg: 'market', req: { min: 24, max: 52, st: { wit: 45 } },
     d: 'คนไม่ได้มาถามอนาคต เขามาหาคนฟัง',
     lad: [['หมอดูหน้าใหม่', 9500, 2], ['หมอดูประจำตลาด', 22000, 6], ['อาจารย์ที่ต้องจองคิว', 130000, 0]] },
@@ -3568,12 +3571,13 @@ function payPF(y, chips) {
 }
 const quit0 = G.quitJob, set0 = G.setJob, ret0 = G.retire, leave0 = G.leaveJob;
 G.quitJob = function (why, chips) {
-  const S = S_(), j = S.job; if (!j) return; const sal = G.salary(), pen = JB[j.id].pen, y = j.y, c = chips || CH; quit0(why, chips); S.hd = null;
+  const S = S_(), j = S.job; if (!j) return; const sal = G.salary(), pen = JB[j.id].pen, y = j.y, c = chips || CH, was = G.CV && G.CV.wf(); quit0(why, chips); S.hd = null;
+  if (was && !G.CV.wf()) { if (why === 'เปลี่ยนงาน') S.wfp = 1; else G.CV.wfLose(c); } // ออกจากราชการแล้วสิทธิรักษาหมดทันที
   if (why === 'ถูกให้ออก') S.fl.laid = S.age;
   if (pen === 'sso') { S.lso = S.age; payPF(y, c); if (yr() >= 2547 && S.age < 55 && S.sso >= 1 && why !== 'เปลี่ยนงาน') S.ub = { k: why === 'ถูกให้ออก' ? 1 : 0, w: Math.min(sal, G.ssoCap()), a: S.age }; }
 };
 G.setJob = function (id, lv, chips) {
-  const S = S_(), n = S.nj; set0(id, lv, chips); if (n >= 3) G.ach('w_gap'); S.nj = 0; S.ub = null; S.mor = 0; S.hd = null; if (JB[id].pen !== 'none') S.m39 = 0;
+  const S = S_(), n = S.nj; set0(id, lv, chips); if (S.wfp) { delete S.wfp; if (!G.CV.wf()) G.CV.wfLose(chips); } if (JB[id].pen === 'gov' && G.CV) G.CV.wfBack(); if (n >= 3) G.ach('w_gap'); S.nj = 0; S.ub = null; S.mor = 0; S.hd = null; if (JB[id].pen !== 'none') S.m39 = 0;
   const L = S.sm.filter(w => !SML[w.id].pas && w.id !== 'vhv'); if (L.length) { S.sm = S.sm.filter(w => !L.includes(w)); chips && chips.push({ n: 'หยุด' + SML[L[0].id].n, v: '' }); }
 };
 G.retire = function (chips) { CH = chips || null; ret0(chips); CH = null; };
@@ -3789,13 +3793,32 @@ G.VEH = {
   loma: { n: 'โลมา ไฟฟ้า', t: 'c', s: 'evc', p: 820000, y: [2564], run: 27000, st: 5, sp: 4, cm: 4, cg: 3, co: 4, sf: 4, dp: .76, cs: 'mwgkp', d: 'ออกตัวเงียบแต่หัวติดเบาะ แวะชาร์จทีได้กินข้าวครบมื้อ' },
   ngk: { n: 'นกเงือก', t: 'c', s: 'suv', p: 1250000, y: [2543], run: 64000, st: 7, sp: 3, cm: 4, cg: 4, co: 4, sf: 4, dp: .87, cs: 'dkwst', d: 'เจ็ดที่นั่ง ญาติทุกคนรู้ภายในวันเดียวกับที่ออกรถ' },
   wan: { n: 'ปลาวาฬ', t: 'c', s: 'van', p: 1550000, y: [2540], run: 72000, st: 11, sp: 2, cm: 4, cg: 5, co: 2, sf: 3, dp: .87, cs: 'wskbn', d: 'สิบเอ็ดที่นั่ง ถ้ามีคันนี้ คุณจะไม่ได้ไปเที่ยวคนเดียวอีกเลย' },
-  hong: { n: 'หงส์ดำ', t: 'c', s: 'lux', p: 3200000, y: [2515], run: 130000, st: 5, sp: 4, cm: 5, cg: 3, co: 5, sf: 5, dp: .82, cs: 'kswtb', d: 'ประตูปิดเสียงเดียว พนักงานโรงแรมวิ่งมาเปิดให้ก่อนจอด' },
-  nin: { n: 'นิลมังกร', t: 'c', s: 'race', p: 5800000, y: [2532], run: 170000, st: 2, sp: 5, cm: 2, cg: 1, co: 5, sf: 2, dp: .88, cs: 'rykob', d: 'สองที่นั่ง เตี้ยจนมองเห็นใต้ท้องรถคนอื่น ลูกระนาดคือศัตรูตลอดชีวิต' },
+  hong: { n: 'หงส์ดำ', t: 'c', x: 1, s: 'lux', p: 3200000, y: [2515], run: 130000, st: 5, sp: 4, cm: 5, cg: 3, co: 5, sf: 5, dp: .82, cs: 'kswtb', d: 'ประตูปิดเสียงเดียว พนักงานโรงแรมวิ่งมาเปิดให้ก่อนจอด' },
+  nin: { n: 'นิลมังกร', t: 'c', x: 1, s: 'race', p: 5800000, y: [2532], run: 170000, st: 2, sp: 5, cm: 2, cg: 1, co: 5, sf: 2, dp: .88, cs: 'rykob', d: 'สองที่นั่ง เตี้ยจนมองเห็นใต้ท้องรถคนอื่น ลูกระนาดคือศัตรูตลอดชีวิต' },
   khun: { n: 'รถคุณตา ปี 2510', t: 'c', s: 'classic', p: 380000, y: [2530], run: 38000, st: 4, sp: 1, cm: 2, cg: 2, co: 5, sf: 1, up: .018, cs: 'gmrty', d: 'สตาร์ตติดบ้างไม่ติดบ้าง แต่ทุกไฟแดงมีคนลดกระจกมาคุย' },
   tuk: { n: 'สามล้อเครื่อง', t: 'c', s: 'tuk', p: 290000, y: [2505], run: 26000, st: 4, sp: 2, cm: 1, cg: 3, co: 5, sf: 2, dp: .94, cs: 'bgyrp', d: 'ไม่มีประตู ไม่มีแอร์ มีแต่ลมกับเรื่องเล่า' },
   chang: { n: 'ช้างแคระ ตอนเดียว', t: 'p', s: 'pick1', p: 650000, y: [2510], run: 48000, st: 3, sp: 2, cm: 2, cg: 5, co: 2, sf: 3, dp: .9, cs: 'sywbr', d: 'ขนได้ทั้งข้าว ทั้งญาติ ทั้งหมา' },
   chang2: { n: 'ช้างป่า สี่ประตู', t: 'p', s: 'pick2', p: 980000, y: [2541], run: 58000, st: 5, sp: 3, cm: 3, cg: 5, co: 4, sf: 4, dp: .89, cs: 'tkwds', d: 'วันธรรมดารับลูก วันเสาร์ลงนา วันอาทิตย์ลากคนอื่นขึ้นจากหล่ม' },
-  khrua: { n: 'ครัวเคลื่อนที่', t: 'p', s: 'food', p: 850000, y: [2556], run: 52000, st: 2, sp: 1, cm: 2, cg: 5, co: 4, sf: 3, dp: .86, cs: 'oprgm', d: 'มีเตา มีหน้าต่าง มีกันสาด ไปจอดที่ไหนที่นั่นกลายเป็นร้าน' }
+  khrua: { n: 'ครัวเคลื่อนที่', t: 'p', s: 'food', p: 850000, y: [2556], run: 52000, st: 2, sp: 1, cm: 2, cg: 5, co: 4, sf: 3, dp: .86, cs: 'oprgm', d: 'มีเตา มีหน้าต่าง มีกันสาด ไปจอดที่ไหนที่นั่นกลายเป็นร้าน' },
+  // รถที่มีขายจริง ราคาใกล้เคียงราคาในไทยปี 2569 ภาพเป็นรถทรงทั่วไปที่วาดขึ้น x = อยู่ในหมวดหรูและสปอร์ต
+  civeg: { n: 'Honda Civic สามประตู ยุค 90', t: 'c', s: 'hatch', p: 690000, y: [2535, 2539], run: 46000, st: 5, sp: 4, cm: 3, cg: 2, co: 5, sf: 2, dp: .95, cs: 'rywkb', d: 'ท่อดังกว่าเครื่อง สติกเกอร์เยอะกว่าเงินเดือน ทุกปั๊มมีคนเดินมาถามว่าขายไหม' },
+  civic: { n: 'Honda Civic e:HEV RS', t: 'c', s: 'sed2', p: 1259000, y: [2564], run: 52000, st: 5, sp: 4, cm: 4, cg: 3, co: 4, sf: 5, dp: .86, cs: 'rwksb', d: 'ตัวท็อปของรุ่น เปลี่ยนเลนเปิดไฟเลี้ยวก่อนเสมอ เพราะเพิ่งออกรถและยังรักมันอยู่' },
+  camry: { n: 'Toyota Camry HEV Premium', t: 'c', s: 'sedan', p: 1859000, y: [2562], run: 60000, st: 5, sp: 3, cm: 5, cg: 4, co: 4, sf: 5, dp: .86, cs: 'kwst', d: 'นั่งหลังแล้วหลับทุกคน รวมถึงคนที่บอกว่าไม่ง่วง' },
+  fort: { n: 'Toyota Fortuner GR Sport', t: 'c', s: 'suv', p: 1959000, y: [2564], run: 72000, st: 7, sp: 4, cm: 4, cg: 5, co: 4, sf: 4, dp: .89, cs: 'wkrs', d: 'น้ำท่วมซอยก็ยังไปทำงาน ซึ่งเป็นข้อเสียข้อเดียว' },
+  typer: { n: 'Honda Civic Type R', t: 'c', x: 1, s: 'hot', p: 3990000, y: [2566], run: 118000, st: 4, sp: 5, cm: 2, cg: 3, co: 5, sf: 4, dp: .93, cs: 'wrbyk', d: 'เกียร์ธรรมดาหกสปีด ปีกหลังใหญ่พอให้แม่ถามว่าเอาไว้ตากผ้าหรือเปล่า' },
+  alph: { n: 'Toyota Alphard', t: 'c', x: 1, s: 'mpv', p: 4349000, y: [2546], run: 120000, st: 7, sp: 3, cm: 5, cg: 5, co: 4, sf: 5, dp: .88, cs: 'wk', d: 'ประตูเลื่อนเปิดเอง ม่านปิดเอง เหลือให้คุณเดินขึ้นเองอย่างเดียว' },
+  e30: { n: 'BMW ซีรีส์ 3 ยุค 80', t: 'c', x: 1, s: 'old3', p: 1950000, y: [2527, 2534], run: 98000, st: 5, sp: 4, cm: 3, cg: 3, co: 5, sf: 2, dp: .96, cs: 'rwksb', d: 'เหลี่ยมทั้งคัน ช่างประจำซอยรู้จักชื่อจริงของมันก่อนรู้จักชื่อคุณ' },
+  w124: { n: 'Mercedes-Benz E-Class ยุค 90', t: 'c', x: 1, s: 'old3', p: 2650000, y: [2530, 2538], run: 110000, st: 5, sp: 3, cm: 5, cg: 4, co: 5, sf: 4, dp: .95, cs: 'kswtb', d: 'รถที่คุณลุงรวย ๆ ทุกบ้านต้องมีหนึ่งคัน แล้ววันนี้คุณคือคุณลุงคนนั้น' },
+  b3: { n: 'BMW 320Li M Sport', t: 'c', x: 1, s: 'sp4', p: 2899000, y: [2562], run: 105000, st: 5, sp: 4, cm: 4, cg: 3, co: 5, sf: 5, dp: .81, cs: 'bwks', d: 'ฐานล้อยาว คนนั่งหลังเหยียดขาได้ คนนั่งหน้าไม่ยอมลุกจากพวงมาลัย' },
+  c350: { n: 'Mercedes-Benz C 350 e AMG', t: 'c', x: 1, s: 'lux', p: 3190000, y: [2558], run: 110000, st: 5, sp: 4, cm: 5, cg: 3, co: 5, sf: 5, dp: .8, cs: 'wksr', d: 'ไฟในห้องโดยสารเปลี่ยนได้หกสิบสี่สี คุณใช้สีเดียวมาตลอด แต่ชอบที่มีให้เลือก' },
+  s580: { n: 'Mercedes-Benz S 580 e', t: 'c', x: 1, s: 'lim', p: 7190000, y: [2564], run: 210000, st: 5, sp: 5, cm: 5, cg: 4, co: 5, sf: 5, dp: .78, cs: 'kwsb', d: 'เบาะหลังนวดได้ หลายคนซื้อเพื่อขับ แล้วลงเอยด้วยการไปนั่งข้างหลังในที่จอดรถ' },
+  i7: { n: 'BMW i7 xDrive60 M Sport', t: 'c', x: 1, s: 'lim', p: 8149000, y: [2565], run: 130000, st: 5, sp: 5, cm: 5, cg: 4, co: 5, sf: 5, dp: .74, cs: 'kwbt', d: 'ไฟฟ้าล้วน มีจอหนังยาวเต็มเบาะหลัง ลูกขอนั่งรถเล่นโดยไม่ต้องไปไหน' },
+  may: { n: 'Mercedes-Maybach S 580 e', t: 'c', x: 1, s: 'exec', p: 9900000, y: [2564], run: 280000, st: 4, sp: 4, cm: 5, cg: 3, co: 5, sf: 5, dp: .78, cs: 'ktwsb', d: 'สองสีบนล่าง แก้วเงินคู่ในตู้เย็นหลังเบาะ คนลงจากรถก่อนคือคนที่ทุกคนจำได้' },
+  m4: { n: 'BMW M4 Competition', t: 'c', x: 1, s: 'cpe', p: 9999000, y: [2564], run: 290000, st: 4, sp: 5, cm: 3, cg: 2, co: 5, sf: 4, dp: .82, cs: 'ygbkr', d: 'สองประตู ห้าร้อยกว่าแรงม้า ความเร็วเฉลี่ยในกรุงเทพยังสิบหกเท่าเดิม' },
+  p911: { n: 'Porsche 911 Carrera', t: 'c', x: 1, s: 'rnd', p: 12500000, y: [2532], run: 320000, st: 2, sp: 5, cm: 3, cg: 1, co: 5, sf: 4, dp: .9, cs: 'yrwsk', d: 'เครื่องอยู่ข้างหลัง ความฝันอยู่ข้างหน้า เบาะหลังมีไว้วางเสื้อคลุม' },
+  m5: { n: 'BMW M5', t: 'c', x: 1, s: 'sp4', p: 12999000, y: [2531], run: 360000, st: 5, sp: 5, cm: 5, cg: 4, co: 5, sf: 5, dp: .78, cs: 'bkwrg', d: 'หน้าตาเหมือนรถไปประชุม เสียงเหมือนมีประชุมที่ต้องหนี' },
+  xm: { n: 'BMW XM', t: 'c', x: 1, s: 'bsuv', p: 15900000, y: [2566], run: 420000, st: 5, sp: 5, cm: 4, cg: 4, co: 5, sf: 5, dp: .74, cs: 'krgbw', d: 'ใหญ่จนยามเลื่อนกรวยให้สองช่อง คุณไม่ได้ขอ แต่ก็ไม่ได้ปฏิเสธ' },
+  g63: { n: 'Mercedes-AMG G 63', t: 'c', x: 1, s: 'gbx', p: 18800000, y: [2556], run: 480000, st: 5, sp: 5, cm: 4, cg: 4, co: 5, sf: 5, dp: .9, cs: 'kwgysr', d: 'กล่องสี่เหลี่ยมที่ปิดประตูดังเหมือนตู้เซฟ ราคาก็ใกล้เคียงกับของในตู้เซฟ' },
 };
 G.VBAR = [['sp', 'แรง'], ['cm', 'สบาย'], ['cg', 'ขนของ'], ['co', 'เท่'], ['sf', 'ปลอดภัย']];
 G.VNICK = ['เจ้าเหลี่ยม', 'น้องส้ม', 'ไอ้แดง', 'คุณยายสมจิต', 'เจ้าถุงทอง', 'พี่ใหญ่', 'เจ้ามอม', 'น้องไข่ต้ม', 'ไอ้ถึก', 'ป้าแมว', 'เจ้าบ๊วย', 'ลุงเดช', 'น้องข้าวตัง', 'เจ้าฟ้าแลบ', 'ไอ้ดื้อ', 'น้องงาดำ', 'เจ้าใบเตย', 'คุณหญิง', 'เจ้าจุก', 'น้องทองหยอด', 'ไอ้เสือ', 'เจ้าบุญมี', 'น้องกะทิ', 'หนูแดง'];
@@ -4133,7 +4156,7 @@ G.licEnd = function (t, ok) { const S = S_(), chips = [], y = ok >= 4; if (y) { 
 G.vSlots = () => { const S = S_(), h = G.homeNow(), g = h && h.up.includes('gar') ? 3 : 0; return h ? (HSE[h.m].t === 'c' ? 2 : h.m === 'mansion' ? 8 : 4) + g : S.home === 'parents' ? 3 : 2; };
 const incY = () => { const S = S_(); return G.salary() * 12 + (S.love_st === 'mar' && S.P.sp ? S.P.sp.inc * 7 * k() : 0) + (S.pens || 0) * 12 * k(); };
 const dues = () => { const S = S_(); return (S.debt.house ? S.hpay || S.debt.house * .08 : 0) + (S.debt.car ? S.cpay || S.debt.car * .25 : 0); };
-G.vList = t => Object.keys(VEH).filter(m => (t === 'm' ? VEH[m].t === 'm' : VEH[m].t !== 'm') && era(VEH[m].y)).sort((a, b) => VEH[a].p - VEH[b].p);
+G.vList = t => Object.keys(VEH).filter(m => (t === 'm' ? VEH[m].t === 'm' : VEH[m].t !== 'm' && !!VEH[m].x === (t === 'x')) && era(VEH[m].y)).sort((a, b) => VEH[a].p - VEH[b].p);
 G.vWhy = function (m, mode, price) { // เหตุผลที่ยังซื้อไม่ได้
   const S = S_(), M = VEH[m], l = M.t === 'm' ? 'm' : 'c', p = price || G.vPrice(m); if (monk()) return 'พระไม่ต้องใช้'; if (S.rgc === 'abroad') return 'รอกลับไทยก่อน'; if (S.age < LMIN[l]) return 'รออายุ ' + LMIN[l]; if (!S.lic[l]) return 'ต้องมีใบขับขี่ก่อน';
   if (S.veh.length >= G.vSlots()) return 'ไม่มีที่จอดแล้ว'; if (mode !== 'loan') return S.cash < p ? 'เงินไม่พอ' : ''; if (S.age < 20) return 'ผ่อนได้ตอนอายุ 20'; if (S.age > 65) return 'ไฟแนนซ์ไม่รับอายุเท่านี้';
@@ -4142,7 +4165,7 @@ G.vWhy = function (m, mode, price) { // เหตุผลที่ยังซ�
 G.vBuy = function (m, c, mode, price, o) {
   const S = S_(), M = VEH[m], p = price || G.vPrice(m); if (G.vWhy(m, mode, p)) return null; const chips = [], down = mode === 'loan' ? round2(p * .2) : p, rest = p - down, first = !S.veh.some(v => (VEH[v.m].t === 'm') === (M.t === 'm')) && !(M.t === 'm' ? 'v1m' in S.fl : 'v1c' in S.fl);
   paid(down, chips); const v = mkV(m, c, o); if (rest > 0) { S.debt.car += rest; v.ln = rest; S.cpay = (S.debt.car > rest ? S.cpay || 0 : 0) + rest * .24; chips.push({ n: 'หนี้รถ', v: '+' + baht(rest), m: 1, bad: 1 }); } S.veh.push(v); (G.M.vh = G.M.vh || {})[m] = v.c; if (!S.vm || VEH[(G.vGet(S.vm) || { m: 'jib' }).m].t === 'm' && M.t !== 'm') S.vm = v.i;
-  G.syncOwn(); add('joy', first ? 9 : 5, chips); if (M.co > 3) add('charm', 2, chips); S.fl[M.t === 'm' ? 'v1m' : 'v1c'] = S.fl[M.t === 'm' ? 'v1m' : 'v1c'] || S.age; G.ach(M.t === 'm' ? 'b_moto' : 'b_car'); if (S.veh.length >= 5) G.ach('b_five'); if (m === 'nin' || m === 'hong') G.ach('b_lux'); if (m === 'khun') G.ach('b_old');
+  G.syncOwn(); add('joy', first ? 9 : 5, chips); if (M.co > 3) add('charm', 2, chips); S.fl[M.t === 'm' ? 'v1m' : 'v1c'] = S.fl[M.t === 'm' ? 'v1m' : 'v1c'] || S.age; G.ach(M.t === 'm' ? 'b_moto' : 'b_car'); if (S.veh.length >= 5) G.ach('b_five'); if (M.x) G.ach('b_lux'); if (M.p > 9e6) G.ach('b_top'); if (m === 'khun') G.ach('b_old');
   S.log.push({ a: S.age, y: yr(), t: 'ของชิ้นใหญ่', c: 'ซื้อ' + M.n, ...(first ? { k: 'ซื้อ' + (M.t === 'm' ? 'มอเตอร์ไซค์' : M.t === 'p' ? 'รถกระบะ' : 'รถ') + 'คันแรกในชีวิต ' + M.n + ' สี' + CC[v.c][0] } : {}) });
   S.cv = v.i; const L = G.VBUY[v.u ? M.t === 'm' ? 'um' : 'u' : first ? M.t === 'm' ? 'm1' : 'c1' : M.co > 4 ? 'big' : M.t === 'm' ? 'm' : 'c'], x = [G.tx(pk(L))]; if (G.vHook) G.vHook(v, x, chips); return { x, chips, v };
 };
@@ -4158,7 +4181,7 @@ G.vOffer = m => round2(G.vPrice(m) * (1 - (S_().acts['off:' + m] || 0) / 100));
 
 // ---------- เต็นท์รถมือสอง ----------
 G.usedLot = function () { // สี่คันต่อปี คนละสภาพ
-  const S = S_(); if (S.usd && S.usd.a === S.age) return S.usd.L; const L = [], ms = Object.keys(VEH).filter(m => !['khrua', 'nin'].includes(m) && yr() - 2 >= VEH[m].y[0]), fl = G.shuf(['good', 'good', R.pick(['flood', 'crash', 'meter']), R.pick(['flood', 'crash', 'meter'])]);
+  const S = S_(); if (S.usd && S.usd.a === S.age) return S.usd.L; const L = [], ms = Object.keys(VEH).filter(m => !['khrua', 'nin'].includes(m) && VEH[m].p < 5e6 && yr() - 2 >= VEH[m].y[0]), fl = G.shuf(['good', 'good', R.pick(['flood', 'crash', 'meter']), R.pick(['flood', 'crash', 'meter'])]);
   const mo = G.shuf(ms.filter(m => VEH[m].t === 'm')), ca = G.shuf(ms.filter(m => VEH[m].t !== 'm')); for (const [n, m] of [mo[0], ca[0], ca[1], R.ch(.5) ? mo[1] : ca[2]].filter(Boolean).entries()) {
     const M = VEH[m], f = fl[n], late = M.y[1] ? Math.max(0, yr() - M.y[1]) : 0, yo = Math.max(late, R.i(2, Math.min(12, Math.max(2, yr() - M.y[0])))), b = M.up ? .8 : Math.max(.13, .8 * Math.pow(M.dp, yo));
     L.push({ m, c: R.pick(M.cs.split('')), yo, f, cl: G.shuf([0, 1, 2, 3]).slice(0, 2), p: round2(M.p * k() * b * { good: 1, flood: .7, crash: .76, meter: .84 }[f] * R.f(.94, 1.06)), kn: 0 });
@@ -4287,7 +4310,7 @@ G.sellVal = id => THG[id] ? round2(THG[id].p * k() * .45) : 0;
 G.sellAsset = id => { const S = S_(); if (T0[id]) { const v = S.veh.find(v => VEH[v.m].t === T0[id]), r = v && G.vSell(v.i); return r ? 1 : null; } if (DEF[id]) { const h = S.prp.find(h => HSE[h.m].t === (id === 'condo' ? 'c' : 'h')), r = h && G.pSell(h.i); return r ? 1 : null; } if (!S.own.includes(id)) return null; const v = G.sellVal(id); S.own = S.own.filter(x => x !== id); S.cash += v; return v; };
 
 // ---------- เงื่อนไข ผล และคำที่ใช้ในบท ----------
-const vOf = v => { const L = String(v).split(','); return S_().veh ? S_().veh.filter(x => L.includes('any') || L.includes(x.m) || L.includes(VEH[x.m].t) || L.includes('4') && VEH[x.m].t !== 'm') : []; }, hOf = v => { const L = String(v).split(','); return S_().prp ? S_().prp.filter(x => L.includes('any') || L.includes(x.m) || L.includes(HSE[x.m].t) || L.includes('r') && x.r && x.tn) : []; }, cur = () => { const S = S_(); return G.vGet(S.cv) || G.vMain(); }, curT = () => G.ghV || cur();
+const vOf = v => { const L = String(v).split(','); return S_().veh ? S_().veh.filter(x => L.includes('any') || L.includes(x.m) || L.includes(VEH[x.m].t) || L.includes('4') && VEH[x.m].t !== 'm' || L.includes('lux') && VEH[x.m].x) : []; }, hOf = v => { const L = String(v).split(','); return S_().prp ? S_().prp.filter(x => L.includes('any') || L.includes(x.m) || L.includes(HSE[x.m].t) || L.includes('r') && x.r && x.tn) : []; }, cur = () => { const S = S_(); return G.vGet(S.cv) || G.vMain(); }, curT = () => G.ghV || cur();
 const yrs = f => v => { const r = rng(v); return () => inr(f(S_()), r); };
 Object.assign(G.CK, {
   vh: v => () => vOf(v).length > 0, nveh: yrs(S => (S.veh || []).length), vcd: yrs(() => { const v = cur(); return v ? v.cd : -1; }), vyr: v => { const r = rng(v); return () => S_().veh.some(x => inr(vA(x), r)); }, hm: v => () => hOf(v).length > 0, nprp: yrs(S => (S.prp || []).length), livin: v => () => { const h = G.homeNow && G.homeNow(); return !!h && (v === 'any' || v.split(',').includes(h.m)); }, upg: v => () => { const h = G.homeNow(); return !!h && v.split(',').some(u => h.up.includes(u)); },
@@ -4801,6 +4824,7 @@ G.GTRK = { p: { n: 'ส่วนภูมิภาค', L: { 4: 'ปลัดจ
 Object.assign(G.ACHS, {
   c_tkr: ['ตั๋วรุ่น', 'ได้ใบอนุญาตว่าความแบบตั๋วรุ่น'], c_tky: ['ตั๋วปี', 'ได้ใบอนุญาตว่าความหลังฝึกงานครบปี'], c_neti: ['สี่ขาครบ', 'จบเนติบัณฑิต'], c_judge: ['ผู้ที่ต้องฟังให้จบ', 'สอบได้เป็นผู้ช่วยผู้พิพากษา'], c_prosec: ['แฟ้มแรกมีชื่อคุณ', 'สอบได้เป็นอัยการผู้ช่วย'],
   c_amphoe: ['บ้านไม้หลังจวน', 'ได้เป็นนายอำเภอ'], c_pw: ['พ่อเมืองแม่เมือง', 'ได้เป็นผู้ว่าราชการจังหวัด'], c_dg: ['ทั้งกรมรอลายเซ็น', 'ได้เป็นอธิบดีกรม'], c_perm: ['ห้องสุดท้ายของตึก', 'ได้เป็นปลัดกระทรวง'],
+  k_nak: ['นักธรรมเอก', 'สอบนักธรรมได้ครบสามชั้น'], k_abb: ['กุญแจโบสถ์', 'ได้เป็นเจ้าอาวาส'], k_prov: ['ทุกวัดในจังหวัด', 'ได้เป็นเจ้าคณะจังหวัด'], k_top: ['ประมุขสงฆ์', 'ได้รับสถาปนาเป็นสมเด็จพระสังฆราช'], b_top: ['กุญแจหนักกว่าบ้าน', 'เป็นเจ้าของรถราคาเกินเก้าล้าน'], w_free: ['ใบเสร็จใบสุดท้าย', 'ผ่อนหนี้ค่ารักษาหมดหลังออกจากราชการ'],
   t_lic: ['ใบอนุญาตให้ยืนหน้าห้อง', 'สอบได้ใบประกอบวิชาชีพครู'], t_in: ['ครูคนใหม่มาแล้ว', 'สอบบรรจุเป็นครูผู้ช่วยได้'], t_exp: ['ชอล์กแท่งสุดท้าย', 'ได้เป็นครูเชี่ยวชาญ'], t_dir: ['คนถือกุญแจโรงเรียน', 'ได้เป็นผู้อำนวยการโรงเรียน'],
   c_spec: ['วุฒิบัตรใบแรก', 'เรียนแพทย์เฉพาะทางจนจบ'], c_long: ['ห้าปีในห้องผ่าตัด', 'จบสาขาที่เรียนห้าปี'], c_wut: ['ลายเซ็นที่หนักที่สุด', 'สอบได้วุฒิวิศวกร'], c_wf: ['ชื่อแม่ในช่องผู้ใช้สิทธิ', 'ให้สิทธิรักษาฟรีกับคนในครอบครัว'], c_dual: ['สองปริญญาบนบ่าเดียว', 'จบนายร้อยตำรวจพร้อมวุฒินิติศาสตร์'], c_law3: ['ครบสามฝั่งบัลลังก์', 'เคยเป็นทั้งทนาย อัยการ และผู้พิพากษา']
 });
@@ -5344,7 +5368,7 @@ const cv = C.st = () => S_().crr || (S_().crr = { v: 1 }), job = id => { const j
 
 // ---------- สถานะที่เก็บ ----------
 // cv: tk ตั๋วทนาย rn|yr  tka ได้เมื่ออายุ  th ผ่านทฤษฎีเมื่ออายุ  yt เริ่มนับตั๋วปีเมื่ออายุ  bar {on, leg{}, dn}  lx ปีที่ทำงานกฎหมาย  try {สนาม: ครั้ง}  sp สาขาแพทย์  res {id, y, n}  tr ทางสายปกครอง c|p  lic ใบวิศวกร  wf {r{}, sv}  std ติวปีนี้
-C.init = S => { if (G.M && !G.M.cv) G.M.cv = 2; S.crr = { v: 2, try: {}, wf: { r: {}, sv: 0 }, lx: 0, lic: 0 }; };
+C.init = S => { if (G.M && !G.M.cv) G.M.cv = 2; S.crr = { v: 3, nk: 0, try: {}, wf: { r: {}, sv: 0 }, lx: 0, lic: 0 }; };
 const OLDL = { doctor: [0, 1, 2, 4, 6], gov: [0, 0, 1, 1, 3], lawyer: [0, 1, 2, 4] };
 const conv = (id, l) => OLDL[id] ? OLDL[id][l] === undefined ? l : OLDL[id][l] : l;
 C.mig = function () { // เซฟก่อนมีระบบนี้ แปลงขั้นตำแหน่งให้ตรงของใหม่
@@ -5353,6 +5377,7 @@ C.mig = function () { // เซฟก่อนมีระบบนี้ แป
   if (S && !S.crr) old1(S); if (S && S.crr.v < 2) { // รุ่นที่สอง สายครูมีครูเชี่ยวชาญคั่นก่อนผู้อำนวยการ
     const c = S.crr, j = S.job, t = l => l > 4 ? 6 : l; for (const h of S.jh || []) if (h.id === 'teacher') { if (h.lv) c.tl = c.tl || h.a; h.lv = t(h.lv); } if (j && j.id === 'teacher') { if (j.lv) c.tl = c.tl || S.age - j.y; j.lv = t(j.lv); } if (S.end && S.end.main === 'teacher' && S.end.mlv !== undefined) S.end.mlv = t(S.end.mlv); c.v = 2;
   }
+  if (S && S.crr.v < 3) { const c = S.crr, h = Math.max(-1, ...(S.jh || []).filter(h => h.id === 'monk').map(h => h.lv)); c.nk = c.nk || (h > 1 ? 3 : h > 0 ? 1 : 0); c.v = 3; } // รุ่นที่สาม พระมีนักธรรม
 };
 function old1(S) {
   C.init(S); const c = S.crr, j = S.job; c.v = 1;
@@ -5373,7 +5398,7 @@ const NM = {
 for (const id in NM) JB[id].nm = NM[id];
 G.ladN = (id, i) => NM[id] ? NM[id](i) : JB[id].lad[i][0];
 const keep = () => { const S = S_(), h = S.jh[S.jh.length - 1]; if (S.job && h && NM[S.job.id]) h.nm = G.jobName(); }; // ชื่อตำแหน่งในประวัติ
-const set0 = G.setJob, pro0 = G.promote; G.setJob = function (id, lv, chips) { set0(id, lv, chips); keep(); }; G.promote = function (d, chips) { pro0(d, chips); keep(); const S = S_(), j = S.job; if (!j) return; if (j.id === 'gov') { if (j.lv === 3) G.ach('c_amphoe'); if (j.lv === 6) G.ach(cv().tr === 'c' ? 'c_dg' : 'c_pw'); if (j.lv === 8) G.ach('c_perm'); } if (j.id === 'teacher' && j.lv === 5) G.ach('t_exp'); if (j.id === 'teacher' && j.lv === 6) G.ach('t_dir'); };
+const set0 = G.setJob, pro0 = G.promote; G.setJob = function (id, lv, chips) { set0(id, lv, chips); keep(); }; G.promote = function (d, chips) { pro0(d, chips); keep(); const S = S_(), j = S.job; if (!j) return; if (j.id === 'gov') { if (j.lv === 3) G.ach('c_amphoe'); if (j.lv === 6) G.ach(cv().tr === 'c' ? 'c_dg' : 'c_pw'); if (j.lv === 8) G.ach('c_perm'); } if (j.id === 'monk' && j.lv === 2) G.ach('k_abb'); if (j.id === 'monk' && j.lv === 5) G.ach('k_prov'); if (j.id === 'monk' && j.lv === 7) G.ach('k_top'); if (j.id === 'teacher' && j.lv === 5) G.ach('t_exp'); if (j.id === 'teacher' && j.lv === 6) G.ach('t_dir'); };
 C.title = () => { const S = S_(), c = S.crr || {}; return job('doctor') ? (S.g === 'm' ? 'นพ.' : 'พญ.') + S.nm + ' ' + S.ln + (c.res ? ' กำลังเรียนปีที่ ' + (c.res.y + 1) + ' จาก ' + c.res.n : '') : ''; };
 
 // ---------- เงินเดือนและการเลื่อนขั้น ----------
@@ -5394,10 +5419,13 @@ JB.teacher.need = l => 54 + l * 3; JB.teacher.lad[1][3] = JB.teacher.lad[6][3] =
 JB.teacher.auto = (S, j) => { if (j.lv === 1 && j.ly >= 2) { S.sc.push('tc_two'); return true; } return false; };
 JB.teacher.lvf = () => { const p = S_().jh.filter(h => h.id === 'teacher'), m = p.length ? Math.max(...p.map(h => h.lv)) : 0; return m < 1 ? 0 : Math.max(1, Math.min(5, m - 1)); };
 C.newT = () => G.hasMaj('edu') && !S_().jh.some(h => h.id === 'teacher' && h.lv > 0); // จบครู ต้องเข้าทางสอบบรรจุ ไม่ผ่านอัตราจ้าง
+JB.monk.need = l => 48 + l * 3; JB.monk.few = [1, 1, .7, .5, .4, .32, .055]; JB.monk.lvf = () => 0; JB.monk.promo = (S, j) => 'mk_up' + (j.lv + 1);
+C.NK = ['ยังไม่ได้สอบ', 'นักธรรมตรี', 'นักธรรมโท', 'นักธรรมเอก']; const nk = () => (S_().crr || {}).nk || 0, MK = [null, null, () => nk() >= 2, () => nk() >= 3, null, null, null, S => S.age >= 65 && S.job.y >= 30 && S.st.bun >= 55]; MK.forEach((f, i) => { if (f) JB.monk.lad[i][3] = f; });
 JB.gov.few = [1, 1, 1, .75, .6, .42, .3, .22]; JB.judge.few = [1, 1, .9, .6, .3, .1]; JB.prosec.few = [1, 1, .9, .7, .45, .25, .14]; JB.doctor.few = [1, 1, 1, .8, .4, .25]; // ยอดพีระมิดมีเก้าอี้น้อย
 C.next = function () { // บอกทางไปขั้นต่อไปของขั้นที่ต้องสอบ
   const S = S_(), j = S.job, c = S.crr; if (!j) return ''; if (j.id === 'gov') return j.lv === 0 ? ' ขั้นต่อไปต้องสอบคัดเลือก' : j.lv === 1 ? ' ขั้นต่อไปต้องสอบเข้าโรงเรียนนายอำเภอ' : j.lv === 2 ? ' เรียนครบหนึ่งปีแล้วได้เป็นนายอำเภอ' : '';
   if (j.id === 'teacher') return j.lv === 0 ? ' ขั้นต่อไปต้องมีใบประกอบวิชาชีพ แล้วสอบครูผู้ช่วย' : j.lv === 1 ? ' ครบสองปีแล้วได้เป็นครู คศ.1' : j.lv === 5 ? ' ขั้นผู้อำนวยการต้องจบปริญญาโท แล้วสอบ' : '';
+  if (j.id === 'monk') return j.lv === 1 && nk() < 2 ? ' ขั้นเจ้าอาวาสต้องสอบได้นักธรรมโท' : j.lv === 2 && nk() < 3 ? ' ขั้นเจ้าคณะตำบลต้องสอบได้นักธรรมเอก' : j.lv === 6 ? ' ขั้นสูงสุดมีหนึ่งเดียวทั้งประเทศ ต้องอายุ 65 บวชครบ 30 พรรษา และบุญถึง 55' : '';
   if (j.id === 'lawyer' && !j.lv) return ' ต้องได้ใบอนุญาตว่าความก่อน จึงขึ้นเป็นทนายความประจำ'; if (j.id === 'doctor') return c.res ? ' ระหว่างเรียนเฉพาะทาง ตำแหน่งจะยังไม่ขยับ' : !j.lv ? ' ใช้ทุนครบสามปีแล้วเลื่อนเอง' : j.lv === 3 && !c.sp ? ' ขั้นหัวหน้าแผนกต้องจบเฉพาะทาง' : '';
   if (j.id === 'engineer' && G.EBR[C.br()].lic && (j.lv === 1 && c.lic < 1 || j.lv === 2 && c.lic < 2)) return ' ขั้นต่อไปต้องมีใบ' + G.ELIC[j.lv]; return '';
 };
@@ -5408,6 +5436,7 @@ G.YEAR.push(function (S) {
   if (j && C.law() && (j.id === 'lawyer' && c.tk || /^(judge|prosec|gov|police)$/.test(j.id) && j.lv)) c.lx = (c.lx || 0) + 1; else if (j && j.id === 'gov' && C.law()) c.lx = (c.lx || 0) + 1;
   if (c.res) { if (!job('doctor')) { c.res = null; S.note.push('ออกจากโรงพยาบาลกลางคัน ที่เรียนเฉพาะทางจึงเป็นของคนอื่น'); } else { c.res.y++; S.str = clamp(S.str + 7, 0, 100); if (c.res.y >= c.res.n) S.sc.unshift('md_board'); } }
   if (c.yt !== undefined && !c.tk && !job('lawyer')) { delete c.yt; S.note.push('ออกจากสำนักงานก่อนฝึกครบปี การนับตั๋วปีต้องเริ่มใหม่'); }
+  if (C.wfGone()) { const w = c.wf, d = S.debt.med || 0, y = S.age - w.out, id = y === 1 ? 'wx_desk' : d < 1 && !w.fr ? (w.fr = 1, 'wx_free') : y > 1 && y % 3 === 2 && d > 40000 * k() ? 'wx_call' : null; if (id && !S.sc.includes(id)) S.sc.push(id); }
   if (S.sc.length > 1) return; const due = (f, n) => !has(S.fl, f) || S.age - S.fl[f] >= (n || 4), call = (f, id) => { S.fl[f] = S.age; S.sc.push(id); };
   if (j && j.id === 'gov' && j.lv < 2 && !C.why('gov' + (j.lv + 1), 1) && due('cl_g' + j.lv, 3)) call('cl_g' + j.lv, 'gv_call' + (j.lv + 1));
   else if (job('lawyer') && !c.tk && c.yt === undefined && !c.th && due('cl_tk', 3)) call('cl_tk', 'lw_two');
@@ -5416,6 +5445,7 @@ G.YEAR.push(function (S) {
   else if (c.bar && c.bar.dn && !/^(judge|prosec)$/.test(j ? j.id : '') && !C.why('judge', 1) && due('cl_jp', 99)) call('cl_jp', 'lw_robe');
   else if (!j && C.newT() && S.age < 42 && !C.why('tch1', 1) && due('cl_t1', 3)) call('cl_t1', 'tc_lic');
   else if ((!j || job('teacher') && !j.lv) && !C.why('tch2', 1) && due('cl_t2', 3)) call('cl_t2', 'tc_open');
+  else if (job('monk') && nk() < 3 && j.y > nk() * 2 && due('cl_nk' + nk(), 3)) call('cl_nk' + nk(), 'mk_call');
   else if (job('teacher') && j.lv === 5 && due('cl_t3', 5)) call('cl_t3', 'tc_chair');
   else if (job('engineer') && G.EBR[C.br()].lic && !C.why('eng', 1) && due('cl_en' + c.lic, 5)) call('cl_en' + c.lic, 'ng_call');
 });
@@ -5427,9 +5457,10 @@ const X = C.X = {
   judge: { t: 'สอบผู้ช่วยผู้พิพากษา', fee: 1500, cut: 74, st: 'wit' }, prosec: { t: 'สอบอัยการผู้ช่วย', fee: 1500, cut: 71, st: 'wit' },
   gov1: { t: 'สอบคัดเลือกปลัดอำเภออาวุโส', fee: 400, cut: 57, st: 'wit' }, gov2: { t: 'สอบเข้าโรงเรียนนายอำเภอ', fee: 400, cut: 62, st: 'charm' },
   tch1: { t: 'สอบใบประกอบวิชาชีพครู', fee: 500, cut: 56, st: 'wit' }, tch2: { t: 'สอบแข่งขันครูผู้ช่วย', fee: 300, cut: 60, st: 'wit' }, tch3: { t: 'สอบคัดเลือกผู้อำนวยการโรงเรียน', fee: 500, cut: 64, st: 'charm' },
+  nak: { t: 'สอบนักธรรม', fee: 0, cut: 50, st: 'bun' },
   med: { t: 'สอบเรียนต่อเฉพาะทาง', fee: 2000, cut: 58, st: 'wit' }, board: { t: 'สอบวุฒิบัตร', fee: 0, cut: 52, st: 'wit' }, eng: { t: 'สอบใบอนุญาตวิศวกร', fee: 1500, cut: 52, st: 'wit' }
 };
-C.cut = key => key === 'med' ? G.SPEC[cv().ax].c : key === 'judge' && cv().ax === 'small' ? 70 : key === 'eng' ? 55 + cv().lic * 5 : X[key].cut;
+C.cut = key => key === 'med' ? G.SPEC[cv().ax].c : key === 'judge' && cv().ax === 'small' ? 70 : key === 'eng' ? 55 + cv().lic * 5 : key === 'nak' ? 50 + nk() * 5 : X[key].cut;
 C.bonus = key => { const S = S_(), c = cv(), t = (c.try || {})[key + (key === 'med' ? c.ax : '')] || 0; return clamp((G.stat(X[key].st) - 30) / 70 * 24 + S.luck * 1.5, 0, 26) + (c.std || 0) * 6 + Math.min(12, t * 4) + (/^(gov|tch3)/.test(key) && S.job ? (S.job.p - 50) / 8 : 0); };
 const agek = n => S_().age < n ? 'อายุ ' + n + ' ปีขึ้นไป' : '';
 C.why = function (key, soft, arg) { // เหตุผลที่ยังสอบไม่ได้ soft = ไม่ดูแรงกับเงิน
@@ -5443,6 +5474,7 @@ C.why = function (key, soft, arg) { // เหตุผลที่ยังส�
   if (key === 'tch1') w = S.ed.lv < 5 ? 'จบปริญญาตรี' : c.tl ? 'มีใบประกอบแล้ว' : !G.hasMaj('edu') && !(j && j.id === 'teacher' && j.y >= 1) ? 'จบครุศาสตร์ หรือเป็นครูอัตราจ้างครบ 1 ปี' : '';
   if (key === 'tch2') w = !c.tl ? 'มีใบประกอบวิชาชีพครู' : j && j.id === 'teacher' && j.lv ? 'บรรจุแล้ว' : S.age > 50 ? 'รับถึงอายุ 50' : '';
   if (key === 'tch3') w = !j || j.id !== 'teacher' ? 'เป็นครูอยู่' : j.lv > 5 ? 'เป็นอยู่แล้ว' : j.lv < 5 ? 'เป็นครูเชี่ยวชาญ' : S.ed.lv < 6 ? 'จบปริญญาโท' : '';
+  if (key === 'nak') w = !job('monk') ? 'บวชอยู่' : nk() >= 3 ? 'มีใบนักธรรมเอกแล้ว' : S.job.y < nk() ? 'บวชครบ ' + nk() + ' พรรษา' : '';
   if (key === 'med') w = !job('doctor') ? 'เป็นหมออยู่' : c.sp ? 'จบเฉพาะทางแล้ว' : c.res ? 'กำลังเรียนอยู่' : j.lv < 1 ? 'ใช้ทุนให้ครบสามปี' : S.age > 45 ? 'รับถึงอายุ 45' : '';
   if (key === 'eng') w = !job('engineer') ? 'เป็นวิศวกรอยู่' : !G.EBR[C.br()].lic ? 'สาขานี้ไม่ต้องใช้' : c.lic >= 3 ? 'ถึงขั้นสูงสุดแล้ว' : c.lic === 1 && G.yrsOf('engineer') < 3 ? 'ทำงานครบ 3 ปี' : c.lic === 2 && G.yrsOf('engineer') < 8 ? 'ทำงานครบ 8 ปี' : '';
   if (w || soft) return w; if (key === 'board') return ''; if (key !== 'bar' && S.acts['x:' + key]) return 'ปีนี้สอบแล้ว'; return S.ap < 1 ? 'แรงหมด' : S.cash < C.fee(key) ? 'เงินไม่พอ' : '';
@@ -5465,6 +5497,7 @@ const WIN = {
   bar: (S, c, ch) => { c.bar.leg[c.ax] = S.age; ch.push({ n: 'ผ่านขา' + G.BLEG[c.ax], v: '' }); if (Object.keys(G.BLEG).every(l => c.bar.leg[l])) { c.bar.dn = S.age; G.ach('c_neti'); S.sc.unshift('lw_grad'); } },
   judge: (S, c, ch) => { G.setJob('judge', 0, ch); G.ach('c_judge'); three(S); S.sc.unshift('jg_first'); }, prosec: (S, c, ch) => { G.setJob('prosec', 0, ch); G.ach('c_prosec'); three(S); S.sc.unshift('px_first'); },
   tch1: (S, c, ch) => { c.tl = S.age; G.ach('t_lic'); ch.push({ n: 'ได้ใบประกอบวิชาชีพครู', v: '' }); }, tch2: (S, c, ch) => { if (job('teacher')) G.promote(1 - S.job.lv, ch); else G.setJob('teacher', 1, ch); G.ach('t_in'); S.sc.unshift('tc_first'); }, tch3: (S, c, ch) => { G.promote(6 - S.job.lv, ch); S.sc.unshift('tc_dir'); },
+  nak: (S, c, ch) => { c.nk = nk() + 1; ch.push({ n: 'สอบได้' + C.NK[c.nk], v: '' }); if (c.nk === 3) G.ach('k_nak'); if (S.job) S.job.p = clamp(S.job.p + 8, 0, 100); },
   gov1: (S, c, ch) => G.promote(1, ch), gov2: (S, c, ch) => { G.promote(1, ch); S.sc.unshift('gv_school'); },
   med: (S, c, ch) => { c.res = { id: c.ax, y: 0, n: G.SPEC[c.ax].y }; keep(); ch.push({ n: 'เริ่มเรียน' + G.SPEC[c.ax].n + ' ' + c.res.n + ' ปี', v: '' }); S.sc.unshift('md_res1'); },
   board: (S, c, ch) => { c.sp = c.res.id; const n = c.res.n; c.res = null; keep(); G.ach('c_spec'); if (n >= 5) G.ach('c_long'); ch.push({ n: 'วุฒิบัตรสาขา' + G.SPEC[c.sp].n, v: '' }); if (S.job) S.job.p = clamp(S.job.p + 12, 0, 100); },
@@ -5480,32 +5513,41 @@ C.acLaw = ch => { const S = S_(), q = S.cad || {}; if (q.law && (q.lwy || 0) >= 
 
 // ---------- สวัสดิการรักษาพยาบาลข้าราชการ ----------
 // ใช้ได้กับตัวเอง พ่อแม่ คู่สมรสที่จดทะเบียน และลูกสามคนแรกที่ยังไม่บรรลุนิติภาวะ รับบำนาญแล้วสิทธิยังอยู่
-C.wf = function () { const S = S_(), j = S && S.job; if (!S) return false; if (S.pens > 0) return true; if (!j || JB[j.id].pen !== 'gov') return false; if (j.id === 'teacher' && !j.lv || 'private_doc' in S.fl && j.id === 'doctor') return false; return !(j.id === 'soldier' && S.mil && S.mil.in === 'dra' && !(j.lv > 2)); };
+C.wf = function () { const S = S_(), j = S && S.job; if (!S) return false; if (S.pens > 0 && (S.crr && S.crr.wf || {}).out === undefined) return true; if (!j || JB[j.id].pen !== 'gov') return false; if (j.id === 'teacher' && !j.lv || 'private_doc' in S.fl && j.id === 'doctor') return false; return !(j.id === 'soldier' && S.mil && S.mil.in === 'dra' && !(j.lv > 2)); };
 C.wfMem = function () {
   const S = S_(), r = cv().wf.r, o = [], add = (id, n, p, why) => o.push({ id, n, nk: p.nk, age: G.pAge(p), why, on: !!r[id] });
   if (G.alive('pa')) add('pa', 'พ่อ', S.P.pa); if (G.alive('ma')) add('ma', 'แม่', S.P.ma); if (G.alive('sp') && S.love_st === 'mar') add('sp', 'คู่สมรส', S.P.sp);
   S.kids.filter(c => c.a).slice(0, 3).forEach(c => { if (G.pAge(c) < 20) add('k' + c.id, 'ลูก', c); }); return o;
 };
 C.wfCov = w => { if (!C.wf()) return false; if (w === 'me') return true; const r = cv().wf.r; if (w === 'kid') { const c = G.who('kid'); return !!c && !!r['k' + c.id]; } return !!r[w]; };
+// ออกจากราชการก่อนเกษียณ สิทธิของทุกคนหายพร้อมกัน แล้วมีใบเรียกเก็บส่วนที่เบิกไม่ทันตามมา
+C.wfBill = () => { const S = S_(), r = cv().wf.r || {}; let v = 12000 + S.cond.length * 30000; for (const m of C.wfMem()) if (r[m.id]) v += /^(pa|ma)$/.test(m.id) ? m.age > 74 ? 48000 : m.age > 59 ? 28000 : 9000 : 9000; return round2(v * k()); };
+C.wfLose = function (ch) { const S = S_(), w = cv().wf; if (S.dead) return; const v = C.wfBill(), n = Object.keys(w.r || {}).filter(x => C.wfMem().some(m => m.id === x)); w.was = n; w.r = {}; w.out = S.age; delete w.bt; delete w.ck; S.debt.med = (S.debt.med || 0) + v; (ch || []).push({ n: 'สิทธิรักษาพยาบาลหมด' + (n.length ? ' รวมคนในบ้าน ' + n.length + ' คน' : ''), v: '', bad: 1 }, { n: 'หนี้ค่ารักษา', v: '+' + baht(v), m: 1, bad: 1 }); S.note.push('พ้นราชการแล้ว สิทธิรักษาพยาบาลของคุณกับคนในบ้านหมดลง มีใบเรียกเก็บค่ารักษาตามมา ' + baht(v) + ' บาท'); S.fl.wfout = S.fl.wfout || S.age; };
+C.wfBack = () => { const w = cv().wf; if (w && w.out !== undefined && C.wf()) { delete w.out; delete w.bt; delete w.was; } };
+C.wfGone = () => { const S = S_(), w = S.crr && S.crr.wf; return !!w && w.out !== undefined && !C.wf(); };
+C.btWhy = () => yr() < 2545 ? 'บัตรทองเริ่มปี 2545' : cv().wf.bt ? 'ย้ายสิทธิแล้ว' : ''; C.btOn = () => { const w = cv().wf; if (!C.wfGone() || C.btWhy()) return null; w.bt = S_().age; return { x: ['เจ้าหน้าที่ถามว่าเมื่อก่อนใช้สิทธิอะไร คุณบอกว่าข้าราชการ เขาพยักหน้าแล้วเลื่อนกล่องทิชชูมาใกล้ ๆ'], chips: [{ n: 'ย้ายสิทธิไปใช้บัตรทอง ค่ารักษาปีต่อ ๆ ไปลดลงมาก', v: '' }] }; };
 C.save = v => { const w = cv().wf; w.sv = Math.round((w.sv || 0) + v / k()); w.y = S_().age; };
 C.wfAdd = function (id) { const S = S_(), w = cv().wf; if (!C.wf()) return null; const L = C.wfMem().filter(m => !m.on && (id === 'all' || m.id === id)); if (!L.length) return null; L.forEach(m => { w.r[m.id] = S.age; const p = m.id[0] === 'k' ? S.kids.find(c => 'k' + c.id === m.id) : S.P[m.id]; if (p) p.c = clamp(p.c + 4, 0, 100); }); G.ach('c_wf'); return { x: [R.pick(['เจ้าหน้าที่ขอสำเนาทะเบียนบ้านสองชุด คุณเตรียมมาสาม เขามองคุณด้วยความนับถือ', '“ต่อไปไม่ต้องควักแล้วนะ” ปลายสายเงียบไปพักหนึ่ง แล้วถามว่ากินข้าวหรือยัง', 'ช่องความสัมพันธ์มีให้เขียนนิดเดียว คุณเขียนพอดีบรรทัด'])], chips: L.map(m => ({ n: 'สิทธิรักษาของ' + (m.id === 'pa' || m.id === 'ma' ? m.n : m.nk), v: '' })) }; };
 C.wfCheck = function () { const S = S_(), w = cv().wf; if (!C.wf() || S.acts.wfc) return null; const L = C.wfMem().filter(m => m.on); if (!L.length) return null; S.acts.wfc = 1; w.ck = S.age; L.forEach(m => { const p = m.id[0] === 'k' ? S.kids.find(c => 'k' + c.id === m.id) : S.P[m.id]; if (p) { p.c = clamp(p.c + 3, 0, 100); p.ck = S.age; } }); const v = L.length * 1800 * k(); C.save(v); return { x: [G.tx(R.pick(G.alive('ma') && w.r.ma ? ['แม่แต่งตัวเสร็จตั้งแต่ตีห้าครึ่ง ใส่เสื้อตัวที่ใส่ไปงานแต่ง หมอบอกว่าความดันดี แม่บอกว่าเพราะวันนี้มีคนมาด้วย', 'แม่ถือใบนัดเหมือนถือใบประกาศ อ่านทุกบรรทัดให้คุณฟังในรถ รวมถึงเบอร์โทรโรงพยาบาล'] : ['ทั้งบ้านงดข้าวเช้าพร้อมกัน แล้วกินโจ๊กหน้าโรงพยาบาลพร้อมกัน อร่อยกว่าทุกวัน', 'หมอยื่นผลตรวจมาเป็นปึก ทุกคนในบ้านชี้ให้คุณอ่านคนแรก']))], chips: G.fx(['joy+4', 'bun+2']).concat([{ n: 'ตรวจสุขภาพ ' + L.length + ' คน เบิกได้', v: baht(round2(v)), m: 1 }]) }; };
 C.wfQ = kx => { const S = S_(), w = S.crr && S.crr.wf; if (!w || !/^(pa|ma|sp)$/.test(kx) || !w.r[kx] || !C.wf()) return 1; return S.age - (w.ck === undefined ? -99 : w.ck) <= 2 ? .72 : .86; }; // รักษาเร็วขึ้น อยู่ด้วยกันนานขึ้น
 G.MONEY.push(function (S, inc, out, kk) { // ค่าหมอของพ่อแม่วัยชรา
   if (S.age < 22) return; let v = 0, f = 0; for (const x of ['pa', 'ma']) if (G.alive(x)) { const a = G.pAge(S.P[x]); if (a < 60) continue; const m = (a > 74 ? 5200 : 2600) * (yr() >= 2545 ? 1 : 1.8) * kk; if (C.wfCov(x)) f += m; else v += m * (S.kids.length || S.P.sib && S.P.sib.a ? .6 : 1); } if (f) C.save(f); if (v && (S.job || S.pens)) out('ค่าหมอพ่อแม่', v);
+  if (C.wfGone() && S.age > cv().wf.out) { // เคยเบิกได้ ตอนนี้ค้างโรงพยาบาลไว้ก่อน
+    const w = cv().wf; let d = S.cond.length * 14000; for (const x of ['pa', 'ma']) if (G.alive(x) && G.pAge(S.P[x]) > 57) d += G.pAge(S.P[x]) > 72 ? 22000 : 11000; d *= kk * (w.bt ? .2 : 1) * R.f(.6, 1.3); if (d > 500 && (S.debt.med || 0) < 1.2e6 * kk) { d = round2(d); S.debt.med = (S.debt.med || 0) + d; S.note.push('ค่ารักษาปีนี้ไม่มีสิทธิเบิกแล้ว ค้างโรงพยาบาลเพิ่ม ' + baht(d) + ' บาท'); }
+  }
 });
 
 // ---------- คำที่บทใช้ ----------
 const tst = f => () => !!S_().crr && f(S_().crr, S_());
 Object.assign(G.CK, {
-  tl: () => tst(c => !!c.tl), tk: v => tst(c => v ? c.tk === v : !!c.tk), neti: () => tst(c => !!(c.bar && c.bar.dn)), barin: () => tst(c => !!c.bar && !c.bar.dn), spc: v => tst(c => v ? v.split(',').includes(c.sp) : !!c.sp), res: v => tst(c => !!c.res && (!v || v.split(',').includes(c.res.id))), sprs: v => tst(c => v.split(',').includes(c.sp || c.res && c.res.id)),
+  tl: () => tst(c => !!c.tl), nk: v => { const r = G.rng(v); return tst(c => G.inr(c.nk || 0, r)); }, wfx: v => { const r = G.rng(v || '0-99'); return () => C.wfGone() && G.inr(S_().age - cv().wf.out, r); }, nobt: () => () => C.wfGone() && !C.btWhy(), tk: v => tst(c => v ? c.tk === v : !!c.tk), neti: () => tst(c => !!(c.bar && c.bar.dn)), barin: () => tst(c => !!c.bar && !c.bar.dn), spc: v => tst(c => v ? v.split(',').includes(c.sp) : !!c.sp), res: v => tst(c => !!c.res && (!v || v.split(',').includes(c.res.id))), sprs: v => tst(c => v.split(',').includes(c.sp || c.res && c.res.id)),
   trk: v => tst(c => c.tr === v), lic: v => { const r = G.rng(v); return tst(c => G.inr(c.lic || 0, r)); }, ebr: v => () => v.split(',').includes(C.br()), wf: () => () => C.wf(), wfr: v => () => C.wf() && !!cv().wf.r[v], maj2: v => () => S_().ed.m2 === v, haslaw: () => () => C.law(), dlaw: () => () => !!(S_().cad && S_().cad.law && S_().ed.st === 'cad')
 });
 Object.assign(G.TXX, {
-  spec: S => { const c = S.crr || {}, i = c.sp || c.res && c.res.id || c.ax; return G.SPEC[i] ? G.SPEC[i].n : 'เฉพาะทาง'; }, br: () => G.EBR[C.br()].n, trk: S => G.GTRK[(S.crr || {}).tr || 'p'].n, bleg: S => G.BLEG[(S.crr || {}).ax] || 'กฎหมาย', resn: S => S.crr && S.crr.res ? String(S.crr.res.n) : '3', lic: S => G.ELIC[(S.crr || {}).lic || 0], licn: S => G.ELIC[Math.min(3, ((S.crr || {}).lic || 0) + 1)], tkn: S => (S.crr || {}).tk === 'rn' ? 'ตั๋วรุ่น' : 'ตั๋วปี', dr: S => S.g === 'm' ? 'นพ.' : 'พญ.'
+  nkn: S => C.NK[Math.min(3, ((S.crr || {}).nk || 0) + 1)], spec: S => { const c = S.crr || {}, i = c.sp || c.res && c.res.id || c.ax; return G.SPEC[i] ? G.SPEC[i].n : 'เฉพาะทาง'; }, br: () => G.EBR[C.br()].n, trk: S => G.GTRK[(S.crr || {}).tr || 'p'].n, bleg: S => G.BLEG[(S.crr || {}).ax] || 'กฎหมาย', resn: S => S.crr && S.crr.res ? String(S.crr.res.n) : '3', lic: S => G.ELIC[(S.crr || {}).lic || 0], licn: S => G.ELIC[Math.min(3, ((S.crr || {}).lic || 0) + 1)], tkn: S => (S.crr || {}).tk === 'rn' ? 'ตั๋วรุ่น' : 'ตั๋วปี', dr: S => S.g === 'm' ? 'นพ.' : 'พญ.'
 });
 G.FXX.push([/^cvwin:(\w+)$/, (m, ch) => { const S = S_(), c = cv(); (c.try = c.try || {}); WIN[m[1]](S, c, ch); }], [/^cvno:(\w+)$/, m => { const c = cv(), q = m[1] + (m[1] === 'med' ? c.ax : ''); (c.try = c.try || {})[q] = (c.try[q] || 0) + 1; if (m[1] === 'board' && c.res) c.res.y = c.res.n - 1; }],
-  [/^cvgo:(\w+)(?::(\w+))?$/, m => { C.go(m[1], m[2], 1); }], [/^cvyear$/, (m, ch) => { const r = C.yearOn(); if (r) ch.push(...r.chips); }], [/^cvbar$/, (m, ch) => { const c = cv(); if (!c.bar && C.law()) { c.bar = { on: S_().age, leg: {} }; ch.push({ n: 'เริ่มเรียนเนติบัณฑิต', v: '' }); } }],
+  [/^wfbt$/, (m, ch) => { const r = C.btOn(); if (r) ch.push(...r.chips); }], [/^cvgo:(\w+)(?::(\w+))?$/, m => { C.go(m[1], m[2], 1); }], [/^cvyear$/, (m, ch) => { const r = C.yearOn(); if (r) ch.push(...r.chips); }], [/^cvbar$/, (m, ch) => { const c = cv(); if (!c.bar && C.law()) { c.bar = { on: S_().age, leg: {} }; ch.push({ n: 'เริ่มเรียนเนติบัณฑิต', v: '' }); } }],
   [/^trk:([cp])$/, (m, ch) => { cv().tr = m[1]; G.promote(1, ch); if (m[1] === 'c' && S_().rgc !== 'bkk') G.move('bkk', ch); else if (m[1] === 'p') G.move('rand', ch); }], [/^aclaw$/, (m, ch) => { if (C.acSet(1)) ch.push({ n: 'เรียนนิติศาสตร์ควบคู่', v: '' }); }], [/^wfall$/, (m, ch) => { const r = C.wfAdd('all'); if (r) ch.push(...r.chips); }]);
 
 // ---------- เนื้อข้อสอบ ----------
@@ -5526,12 +5568,13 @@ C.exam = function (key) {
     : key === 'tch1' ? [P('วิชาชีพครู', 'จิตวิทยา การวัดผล หลักสูตร และจรรยาบรรณ', qs('tch', 5)), P('สถานการณ์ในห้องเรียน', 'ข้อสอบเขียนมาสามบรรทัด เด็กในนั้นเหมือนคนจริง', kk1('room'))]
     : key === 'tch2' ? [P('ภาค ก', 'ความรอบรู้และกฎหมายการศึกษา', [...qs('tlaw', 3), ...qs('gov', 1)]), P('ภาค ข', 'วิชาการศึกษา', qs('tch', 4)), P('ภาค ค สอนสาธิต', 'กรรมการสามท่านนั่งเป็นนักเรียน ท่านหนึ่งแกล้งหลับ', kk1('room')), P('ภาค ค สัมภาษณ์', 'แฟ้มสะสมงานวางอยู่ตรงหน้ากรรมการ', vv('tch', 2))]
     : key === 'tch3' ? [P('ข้อเขียน', 'กฎหมายการศึกษากับการบริหาร', [...qs('tlaw', 3), ...qs('gov', 1)]), P('แฟ้มโรงเรียนจำลอง', 'สมมติว่าคุณเป็นผู้อำนวยการเช้านี้', kk1('head')), P('สัมภาษณ์', 'กรรมการถามถึงโรงเรียน ไม่ได้ถามถึงผลงาน', vv('head', 2))]
+    : key === 'nak' ? [P(C.NK[nk() + 1], ['ธรรมะ วินัย และพุทธประวัติ ห้องสอบคือศาลาวัดเจ้าคณะอำเภอ', 'ธรรมวิภาค กับเรื่องที่พระต้องเจอจริง', 'ชั้นสูงสุดของนักธรรม โต๊ะข้าง ๆ คือหลวงตาอายุเจ็ดสิบ'][nk()] || '', qs('tham', 5)), ...(nk() ? [P('เรื่องในวัด', 'ข้อสอบเล่าเรื่อง แล้วถามว่าพระจะทำอย่างไร', kk1('wat'))] : []), ...(nk() > 1 ? [P('สอบปากเปล่า', 'พระเถระสามรูปนั่งเรียงกัน พัดลมหมุนช้า', vv('wat', 2))] : [])]
     : key === 'gov1' ? [P('ข้อเขียน', 'กฎหมายปกครองกับงานที่ทำอยู่ทุกวัน', qs('gov', 5)), P('สัมภาษณ์', 'รองผู้ว่าฯ นั่งกลาง อ่านแฟ้มประวัติคุณอยู่', vv('gov', 2))]
     : key === 'gov2' ? [P('ข้อเขียน', 'ผู้สมัครพันกว่าคน ที่นั่งไม่ถึงร้อย', qs('gov', 4)), P('แฟ้มอำเภอจำลอง', 'สมมติว่าคุณเป็นนายอำเภอเช้านี้', kk1('amph')), P('วิสัยทัศน์', 'ห้านาที ไม่มีสไลด์', vv('gov', 2))]
     : key === 'med' ? [P('ข้อเขียน', 'ความรู้แพทย์ทั่วไปกับสาขา' + G.SPEC[l].n, [...qs('med', 3), ...qs('m_' + l, 2)]), P('ภาคปฏิบัติ', 'คนไข้จำลองหนึ่งคน เวลาแปดนาที', kk1('osce')), P('สัมภาษณ์ภาควิชา', 'อาจารย์สี่ท่านในห้องประชุมเล็ก', vv('med', 3))]
     : key === 'board' ? [P('สอบวุฒิบัตร', 'สิ่งที่คุณทำมาทุกวันตลอด ' + (c.res ? c.res.n : 3) + ' ปี', [...qs('m_' + (c.res ? c.res.id : l), 2), ...qs('med', 1)]), P('คนไข้จริงหนึ่งคน', 'กรรมการยืนอยู่ปลายเตียง ไม่พูดอะไร', kk1('osce'))]
     : [P(['ความรู้พื้นฐานวิศวกรรม', 'ผลงานและความรู้เฉพาะสาขา', 'สัมภาษณ์ระดับวุฒิ'][c.lic], c.lic ? 'กรรมการเปิดแบบที่คุณเคยเซ็นไว้' : 'ห้องสอบคอมพิวเตอร์ เครื่องคิดเลขหนึ่งเครื่อง', c.lic < 2 ? [...qs('e_' + C.br(), 3), ...(c.lic ? vv('eng', 2) : qs('eng', 2))] : [...qs('e_' + C.br(), 2), ...vv('eng', 3)])];
-  return { key, t: X[key].t + (key === 'judge' ? l === 'small' ? ' สนามเล็ก' : ' สนามใหญ่' : key === 'med' ? ' สาขา' + G.SPEC[l].n : key === 'eng' ? ' ระดับ' + G.ELIC[c.lic + 1] : ''), parts, cut: C.cut(key), bonus: C.bonus(key) };
+  return { key, t: X[key].t + (key === 'judge' ? l === 'small' ? ' สนามเล็ก' : ' สนามใหญ่' : key === 'med' ? ' สาขา' + G.SPEC[l].n : key === 'eng' ? ' ระดับ' + G.ELIC[c.lic + 1] : key === 'nak' ? ' ชั้น' + ['ตรี', 'โท', 'เอก'][nk()] : ''), parts, cut: C.cut(key), bonus: C.bonus(key) };
 };
 if (G.CARQ) { G.CARQ(C); delete G.CARQ; }
 C.score = (items, got, bonus) => clamp(got / (items.length * 2) * 74 + bonus, 0, 100);
@@ -16580,7 +16623,7 @@ const GOVJ = /^(police|soldier|teacher|gov|nurse|doctor|headman)$/;
 PL.mustQuit = () => { const j = S_().job; return !!j && GOVJ.test(j.id); };
 PL.run = function (kd) {
   const S = S_(), p = P(); if (PL.runWhy(kd)) return null; const c = PL.fee(kd), chips = [], x = []; S.cash -= c; chips.push(money('ค่าสมัคร', -c)); p.run = { k: kd, y: yr() + 1 }; p.pv = S.cpv;
-  if (PL.mustQuit()) { const nm = G.jobName(), sj = S.job.id; if (S.gov >= 10 && JB[sj].pen === 'gov') { G.retire(null); delete S.fl.retired; chips.push({ n: 'ลาออกจากราชการ ได้บำนาญ', v: '' }); } else { G.quitJob('ลาออกไปลงสมัคร', null); chips.push({ n: 'ลาออกจากราชการ', v: '' }); } x.push(G.tx(R.pick(G.PLX.quit)).replace(/\{q\}/g, nm)); }
+  if (PL.mustQuit()) { const nm = G.jobName(), sj = S.job.id; if (S.gov >= 10 && JB[sj].pen === 'gov') { G.retire(null); delete S.fl.retired; chips.push({ n: 'ลาออกจากราชการ ได้บำนาญ', v: '' }); G.CV.wfLose(chips); } else { G.quitJob('ลาออกไปลงสมัคร', null); chips.push({ n: 'ลาออกจากราชการ', v: '' }); } x.push(G.tx(R.pick(G.PLX.quit)).replace(/\{q\}/g, nm)); }
   if (!S.job) { G.setJob('politic', 0); delete S.fl.retired; } if (p.k && LOC.includes(p.k) && !LOC.includes(kd)) { p.k = null; if (S.job.id === 'politic') lvTo(0); chips.push({ n: 'ลาออกจากเก้าอี้เดิม', v: '' }); }
   if (G.CMD) { const L = G.CMD.call2(); if (L.length) x.push(L.map(q => q.nk).join(' ') + ' ลูกน้องเก่าขอมาช่วยหาเสียง ไม่เอาค่าแรง ขอข้าวกลางวัน'); }
   x.unshift(G.tx(R.pick(G.PLX.run[kd] || G.PLX.run.mp))); memo('ลงสมัคร' + PL.kn(kd)); S.log.push({ a: S.age, y: yr(), t: 'สมัครรับเลือกตั้ง', c: PL.kn(kd), k: 'ลงสมัคร' + PL.kn(kd) }); return { x, chips };
@@ -16833,11 +16876,11 @@ const { R, clamp, tx, EV, EVL } = G, S_ = () => G.S, yr = () => G.yr(), PL = G.P
 // ---------- ทะเบียนเรื่องยาว ----------
 // รหัส | ชื่อเรื่อง | ช่อง | จำนวนตอน | เงื่อนไขเริ่ม   ช่อง: pm soldier police life
 G.SAGA = []; G.SAGAX = {}; G.SAGAS = src => G.LINES(src, 4).forEach(o => { const [id, n, k, len] = o.a, d = { id, n, k, len: +len, c: o.c, ct: o.ct }; G.SAGA.push(d); G.SAGAX[id] = d; });
-const IDR = /^(z[pmkljdgne]\d)_(\d)[a-z]?$/, parts = {};
+const IDR = /^(z[pmkljdgnew]\d)_(\d)[a-z]?$/, parts = {};
 SG.of = id => { const m = IDR.exec(id || ''); return m ? [G.SAGAX[m[1]], +m[2]] : null; };
 const eps = (id, i) => { const k = id + '_' + i; return parts[k] || (parts[k] = EVL.filter(e => { const m = IDR.exec(e.id); return m && m[1] === id && +m[2] === i; }).sort((a, b) => b.id.length - a.id.length)); }; // ตอนที่มีทางแยกมาก่อน ตอนกลางเป็นตัวสำรอง
 const st = () => { const S = S_(); return S.sg || (S.sg = { on: {}, dn: {}, mk: {}, h: {} }); }; SG.st = st;
-const slotOf = S => !S.job ? null : S.job.id === 'politic' ? (PL && PL.lv() === 11 ? 'pm' : null) : /^(soldier|police|doctor|gov|engineer|teacher)$/.test(S.job.id) ? S.job.id : /^(lawyer|judge|prosec)$/.test(S.job.id) ? 'law' : null;
+const slotOf = S => !S.job ? null : S.job.id === 'politic' ? (PL && PL.lv() === 11 ? 'pm' : null) : /^(soldier|police|doctor|gov|engineer|teacher|monk)$/.test(S.job.id) ? S.job.id : /^(lawyer|judge|prosec)$/.test(S.job.id) ? 'law' : null;
 const fits = d => d.k === 'life' ? !(S_().job && S_().job.id === 'monk') : slotOf(S_()) === d.k;
 SG.live = () => { const S = S_(); if (!S || !S.sg) return []; return Object.values(S.sg.on).map(c => Object.assign({ d: G.SAGAX[c.id], fit: G.SAGAX[c.id] && fits(G.SAGAX[c.id]) }, c)).filter(c => c.d); };
 SG.last = id => { const h = S_().sg && S_().sg.h[id]; return h && h.length ? h[h.length - 1][1] : ''; };
@@ -16908,6 +16951,11 @@ G.YEAR.push(function (S) { // ผลประจำปีของคนที�
 // บันทึกการอัปเดตของเกม ใหม่สุดอยู่บนสุด: [เลขรุ่น, วันที่, หัวเรื่อง, [[หัวข้อ, รายละเอียด], ...]]
 (function (G) {
 G.NEWS = [
+  [12, '30 ธันวาคม 2569', 'บาตร ใบแจ้งหนี้ และกุญแจรถ', [
+    ['สายพระแปดตำแหน่ง', 'พระบวชใหม่ พระลูกวัด เจ้าอาวาส เจ้าคณะตำบล อำเภอ จังหวัด ภาค จนถึงสมเด็จพระสังฆราช สอบนักธรรมตรี โท เอก ในหน้างาน'],
+    ['เรื่องใหม่ในวัด', 'ฉากเลื่อนตำแหน่งครบทุกขั้น เรื่องสั้นสิบเรื่อง และเรื่องยาวสองเรื่อง กุฏิท้ายวัด กับต้นโพธิ์กับทางด่วน'],
+    ['ออกจากราชการแล้วสิทธิรักษาหาย', 'ทั้งของคุณและคนในบ้าน มีหนี้ค่ารักษาตามมา ผ่อนได้ หรือย้ายไปใช้บัตรทองให้หนี้โตช้าลง อยู่จนเกษียณรับบำนาญ สิทธิยังอยู่'],
+    ['โชว์รูมใหม่ 18 คัน', 'Civic ถึง Type R, BMW ถึง M5 กับ XM, Mercedes-Benz ถึง Maybach กับ G 63 และอีกหลายคัน อยู่ในหน้าเงิน ส่วนของรถ หมวดรถหรู']]],
   [11, '30 ธันวาคม 2569', 'หน้ากระดาน และกล่องเซฟ', [
     ['สายครูใหม่', 'จบครุศาสตร์ไม่ต้องเริ่มจากอัตราจ้าง สอบใบประกอบวิชาชีพ แล้วสอบครูผู้ช่วย ไต่ ครู คศ.1 ชำนาญการ ชำนาญการพิเศษ เชี่ยวชาญ'],
     ['ผู้อำนวยการโรงเรียน', 'เป็นครูเชี่ยวชาญและจบปริญญาโทแล้วสอบได้ เส้นทางครูดูได้ในหน้างาน'],
@@ -30224,6 +30272,521 @@ S(`
 })(window.NNP);
 </script>
 <script>
+// ---------- data/car-11monk.js ----------
+'use strict';
+// สายพระ: พระบวชใหม่ พระลูกวัด เจ้าอาวาส เจ้าคณะตำบล อำเภอ จังหวัด ภาค สมเด็จพระสังฆราช วัดและคนแต่งขึ้นทั้งหมด
+(function (G) {
+const C = G.CV, S = G.STORY;
+C.QUIZ('tham', `
+อริยสัจสี่ ข้อแรกคืออะไร | ทุกข์ | สุข | บุญ | รู้ก่อนว่าเจ็บตรงไหน จึงรักษาได้
+ศีลของพระภิกษุมีกี่ข้อ | 227 ข้อ | 10 ข้อ | 108 ข้อ | สิบข้อเป็นของสามเณร
+อิทธิบาทสี่ เริ่มที่ข้อใด | ฉันทะ | วิมังสา | อุเบกขา | ชอบสิ่งที่ทำก่อน แล้วเพียร ใส่ใจ และทบทวน
+พรหมวิหารข้อที่ยินดีเมื่อคนอื่นได้ดี | มุทิตา | กรุณา | อุเบกขา | ยากที่สุดเมื่อคนได้ดีคือคนข้าง ๆ
+วันที่พระสงฆ์ 1,250 รูปมาประชุมโดยไม่ได้นัดหมาย ตรงกับวันใด | วันมาฆบูชา | วันเข้าพรรษา | วันสารท | ในวันนั้นทรงแสดงโอวาทปาติโมกข์
+ปฐมเทศนาชื่อว่าอะไร | ธัมมจักกัปปวัตตนสูตร | มงคลสูตร | รัตนสูตร | แสดงแก่ปัญจวัคคีย์
+พระจำพรรษานานเท่าไร | สามเดือน | หนึ่งเดือน | หกเดือน | เริ่มวันแรมหนึ่งค่ำเดือนแปด
+สติปัฏฐานสี่ คือ กาย เวทนา จิต และอะไร | ธรรม | ศีล | ทาน | ดูสิ่งที่เกิดขึ้นตามที่มันเป็น
+อาบัติปาราชิกมีกี่ข้อ | สี่ข้อ | สิบข้อ | สองข้อ | ต้องแล้วขาดจากความเป็นพระ
+กฐินทอดได้ช่วงใด | หนึ่งเดือนหลังออกพรรษา | ตลอดทั้งปี | ช่วงเข้าพรรษา | ปีหนึ่งวัดหนึ่งรับได้ครั้งเดียว
+ไตรสิกขา คือ ศีล สมาธิ และอะไร | ปัญญา | วิริยะ | ศรัทธา | สามอย่างค้ำกันเหมือนขาหม้อ
+พระฉันอาหารได้ถึงเวลาใด | เที่ยงวัน | บ่ายสาม | พระอาทิตย์ตก | หลังจากนั้นฉันได้แต่น้ำปานะ
+โยมบริจาคเงินระบุว่าให้ซ่อมหลังคา ควรใช้อย่างไร | ซ่อมหลังคา และทำบัญชีให้ตรวจได้ | แล้วแต่เจ้าอาวาส | เอาไปซื้อรถของวัด | เจตนาของคนให้ติดมากับเงิน
+`);
+C.CASE(`
+@ wat เสียงระฆังตีสี่
+คอนโดใหม่ข้างวัดร้องเรียนว่าระฆังตีสี่ดังเกินไป ชาวบ้านเก่าโกรธมาก บอกว่าวัดอยู่มาก่อนร้อยปี สองฝ่ายนั่งคนละฝั่งศาลา
+? เริ่มอย่างไร
+2 ถามแต่ละฝ่ายว่าตื่นกี่โมง และทำงานอะไร | พยาบาลเวรดึกกับคนขายปาท่องโก๋เพิ่งรู้จักกัน
+1 อ่านกฎหมายเรื่องเสียงให้ฟัง | ทุกคนพยักหน้าแล้วยังโกรธเท่าเดิม
+0 บอกว่าวัดอยู่มาก่อน | ฝั่งหนึ่งปรบมือ อีกฝั่งลุกกลับ
+? ทางออก
+2 ตีเบาลง หันระฆังเข้าหาทุ่ง และเชิญคอนโดมาลองตี | เขาตีแล้วเข้าใจว่าทำไมมันต้องดัง
+1 เลื่อนเป็นตีห้า | ปาท่องโก๋ไหม้ไปหนึ่งกระทะ
+0 เลิกตี | หมาวัดหอนแทนตอนตีสี่
+? ปีต่อมา
+2 พยาบาลคนนั้นมาขอตีระฆังวันเกิดลูก | ทั้งซอยตื่น ไม่มีใครบ่น
+1 ไม่มีเรื่องร้องเรียนอีก | ก็ดี
+0 ตั้งกล้องไว้ที่ระฆัง | ได้ภาพนกพิราบ
+@ wat กล่องบริจาคที่หนักไป
+กรรมการวัดนับเงินเสร็จแล้วยอดหายไปสามหมื่น คนถือกุญแจคือไวยาวัจกรที่ช่วยวัดมายี่สิบปี เมียเขาเพิ่งเข้าโรงพยาบาล
+? คุณทำอะไรก่อน
+2 ปิดบัญชีไว้ก่อน แล้วคุยกับเขาสองคนต่อหน้าพยานหนึ่งคน | เขาร้องไห้ก่อนคุณพูดจบ
+1 แจ้งความทันที | ถูกต้องตามขั้นตอน
+0 ปล่อยผ่าน เพราะสงสาร | เดือนหน้าหายอีก
+? เขารับว่าหยิบไปจ่ายค่าผ่าตัด
+2 ให้ทำบันทึกคืนเงิน เปลี่ยนคนถือกุญแจ และหาทุนรักษาให้เมียเขา | สามอย่างพร้อมกัน ไม่มีอย่างไหนแทนกันได้
+1 ให้คืนเงินแล้วจบ | เขาไปกู้นอกระบบมาคืน
+0 ประกาศชื่อเขาหน้าศาลา | เงินคืนมา คนไม่คืน
+? ต่อไปจะกันอย่างไร
+2 นับเงินสามคน และติดยอดไว้หน้าศาลาทุกเดือน | คนบริจาคเพิ่มขึ้นหนึ่งเท่า
+1 ซื้อตู้เซฟ | ใบเสร็จตู้เซฟหาย
+0 เลิกตั้งกล่อง | หลังคาเริ่มรั่ว
+@ wat พระใหม่ที่ไม่ยอมออกจากกุฏิ
+พระนวกะอายุยี่สิบเอ็ดไม่ลงทำวัตรมาห้าวัน บอกว่าปวดหัว เพื่อนพระบอกว่าเขาร้องไห้ตอนกลางคืน
+? ไปหาอย่างไร
+2 เอาน้ำปานะไปสองแก้ว นั่งหน้าประตู ไม่เคาะ | ชั่วโมงที่สองประตูเปิดเอง
+1 ให้พระพี่เลี้ยงไปถาม | ได้คำว่าสบายดีกลับมา
+0 เคาะแล้วเตือนเรื่องระเบียบ | เขาลงทำวัตรเช้าวันรุ่งขึ้น ตาบวม
+? เขาเล่าว่าบวชเพราะแม่เพิ่งเสีย และไม่อยากอยู่แล้ว
+2 อยู่ด้วย บอกว่าจะไปหาหมอด้วยกัน และให้มีคนอยู่ใกล้ทุกคืน | เขาถามว่าหลวงพี่ไปด้วยจริงหรือ
+1 สอนเรื่องความไม่เที่ยง | เขารู้อยู่แล้ว ดีกว่าใครในวัด
+0 บอกให้สวดมนต์เยอะ ๆ | เขาพยักหน้า แล้วปิดประตู
+? ออกพรรษาเขาสึก
+2 ให้เบอร์โทรวัดไว้ บอกว่าโทรได้ทุกเวลา แม้ตีสาม | เขาโทรมาครั้งแรกเพื่อถามวิธีหุงข้าว
+1 ให้พรแล้วส่งขึ้นรถ | เขาหันมาสองครั้ง
+0 บอกว่าเสียดาย | เขาก้มหน้า
+`);
+C.VIVA('wat', `
+? ถ้าโยมถามเลขหวย ท่านจะตอบว่าอย่างไร
+2 ถามกลับว่าเดือดร้อนเรื่องอะไรอยู่ | พระเถระรูปกลางลืมตา
+1 บอกว่าไม่รู้ | จริง
+0 ให้ไปดูทะเบียนรถอาตมา | มีเสียงไอพร้อมกันสามรูป
+? วัดที่ดีต้องมีอะไร
+2 มีที่ให้คนไม่มีที่ไปมานั่งได้ | พัดลมหมุนช้าลง หรือคุณคิดไปเอง
+1 มีพระที่รักษาศีล | “ก็ถูก” ท่านว่า
+0 มีโบสถ์สวย | ท่านมองเพดานที่มีรอยน้ำ
+? ท่านโกรธครั้งสุดท้ายเมื่อไร
+2 เมื่อเช้า แล้วเล่าว่ารู้ตัวตอนไหน | ท่านยิ้ม “อาตมาเมื่อกี้นี้เอง”
+1 นานมากแล้ว | ท่านรอ คุณเริ่มโกรธ
+0 ไม่เคยโกรธ | ท่านจดยาวมาก
+? ถ้ารู้ว่าพระผู้ใหญ่ทำผิด
+2 ว่าไปตามพระวินัยและกฎหมาย โดยไม่ประจาน | ทั้งสามรูปนิ่งไปพักหนึ่ง
+1 ปรึกษารูปอื่นก่อน | ท่านถามว่ารูปไหน
+0 ท่านคงมีเหตุผล | ท่านพลิกหน้าต่อไปทันที
+`);
+G.SAGAS(`
+zw1 | กุฏิท้ายวัด | monk | 5 | jy:2-
+zw2 | ต้นโพธิ์กับทางด่วน | monk | 5 | jlv:2-7
+`);
+S(`
+=== xam_nak | rep:1 sys bg:sala cast:me,x:monk:m:70,x:monk:m:19
+พัดลมเพดานกับกระดาษสามแผ่น
+สอบ{nkn}ที่ศาลาใหญ่ เณรอายุสิบเก้านั่งซ้าย หลวงตาอายุเจ็ดสิบนั่งขวา หลวงตาสอบมาเป็นปีที่สิบเอ็ด ท่านบอกว่าชอบบรรยากาศ
+* ลงมือทำข้อสอบ | mini:cvx
++ มีชื่อคุณในประกาศ หลวงตาก็มี ท่านดูงงเล็กน้อย แล้วถามว่าปีหน้าจะไปนั่งที่ไหนดี [cvwin:nak joy+12 wit+4]
+> สอบนักธรรมได้อีกหนึ่งชั้น
+- หลวงตาตบบ่าคุณเบา ๆ “ปีหน้านั่งที่เดิมนะ” [cvno:nak joy-3 grit+5 bun+3]
+=== xam_nak@2 | sys bg:sala cast:me,x:monk:m:71
+ที่นั่งเดิม
+หลวงตาจองที่ไว้ให้ด้วยย่าม ในย่ามมีลูกอมสองเม็ด เม็ดหนึ่งของคุณ
+* ลงมือทำข้อสอบ | mini:cvx
++ คุณสอบ{nkn}ได้ หลวงตาให้ลูกอมอีกเม็ดเป็นรางวัล ท่านเก็บไว้ในย่ามตั้งแต่เช้า [cvwin:nak joy+14 bun+4]
+> สอบนักธรรมได้ในการสอบอีกครั้ง
+- ลูกอมรสมะนาว ท่านบอกว่าซื้อผิด [cvno:nak joy-2 grit+5 wit+3]
+
+=== mk_call | rep:3 sys job:monk bg:temple@dusk cast:me,x:monk:m:68
+หนังสือปกเหลืองบนอาสนะ
+หลวงพ่อวางหนังสือปกเหลืองไว้บนอาสนะคุณ ไม่พูดอะไร หน้าแรกเขียนด้วยดินสอว่า {nkn} สอบเดือนหน้า
+* อ่าน แล้วไปสอบ
+= คุณอ่านใต้ไฟหน้าโบสถ์จนแมงเม่าตกลงมาเป็นที่คั่นหนังสือ [cvgo:nak wit+4]
+> สมัครสอบนักธรรม
+* วางไว้ก่อน ปีนี้อยากกวาดลานวัดให้ดี
+= หลวงพ่อพยักหน้า เช้ามาหนังสือย้ายไปอยู่บนด้ามไม้กวาด [bun+5 joy+5]
+
+=== mk_up1 | sys promo job:monk bg:temple@dawn cast:me,x:monk:m:66
+ที่นั่งในแถว
+ครบสามพรรษา หลวงพ่อขยับอาสนะของคุณขึ้นมาหนึ่งที่ จากปลายแถวที่ลมโกรก มานั่งข้างเสาที่พิงไม่ได้แต่อุ่นกว่า
+* นั่งลงตรงนั้น
+= มีพระใหม่มานั่งที่เดิมของคุณ เขาหนาว คุณเลื่อนผ้าของตัวเองไปให้โดยไม่ได้คิด หลวงพ่อเห็น แต่ทำเป็นไม่เห็น [jobup bun+9 joy+9]
+> จากพระบวชใหม่ เป็นพระลูกวัด
+* ถามว่าขยับแล้วต้องทำอะไรเพิ่ม
+= “ล้างส้วม” ท่านตอบ “พระใหม่ยังล้างไม่สะอาด” [jobup joy+11 grit+5 bun+5]
+> เป็นพระลูกวัด ได้รับหน้าที่ล้างห้องน้ำ
+
+=== mk_up2 | sys promo job:monk bg:temple cast:me,x:elder:m:71,x:elder:f:68
+กุญแจพวงสีเขียว
+หลวงพ่อเจ้าอาวาสมรณภาพตอนตีสี่ ในท่านั่ง เช้าวันนั้นท่านยังบิณฑบาตไม่ครบบ้าน ชาวบ้านทั้งตำบลเดินมาที่กุฏิคุณ ถือกุญแจโบสถ์มาด้วย
+* รับกุญแจ
+= คืนแรกคุณเดินปิดประตูทุกบานเอง ถึงประตูหน้าวัดคุณยืนอยู่นาน แล้วนึกได้ว่าท่านไม่เคยปิดมันเลย [jobup bun+14 joy+5 str+5]
+> ได้เป็นเจ้าอาวาส และไม่เคยปิดประตูหน้าวัด
+* ขอเดินบิณฑบาตบ้านที่ท่านเดินไม่ถึงก่อน
+= เหลือเจ็ดหลัง ทุกหลังยังยืนรออยู่ ข้าวเย็นหมดแล้ว ไม่มีใครเข้าบ้าน คุณให้พรจนเสียงแหบ กลับมาถึงวัดจึงรับกุญแจ [jobup bun+17 joy+7]
+> เดินบิณฑบาตเจ็ดหลังสุดท้ายแทนหลวงพ่อ แล้วเป็นเจ้าอาวาส
+
+=== mk_up3 | sys promo job:monk bg:temple@dusk cast:me,x:monk:m:58,x:monk:m:41
+สิบเอ็ดวัดกับจักรยานหนึ่งคัน
+คุณได้เป็นเจ้าคณะตำบล ดูแลสิบเอ็ดวัด วัดที่ไกลที่สุดมีพระรูปเดียว ท่านไม่ได้ลงปาติโมกข์กับใครมาสี่ปี
+* ไปวัดที่ไกลที่สุดก่อน
+= ท่านต้มน้ำขิงไว้สองแก้วทุกเย็นตลอดสี่ปี วันนี้ใช้ครบสองแก้วเป็นครั้งแรก [jobup bun+15 joy+13]
+> เป็นเจ้าคณะตำบล ไปเยี่ยมวัดที่มีพระรูปเดียว
+* เรียกประชุมทั้งสิบเอ็ดวัด
+= มาครบสิบ รูปที่สิบเอ็ดโทรมาว่ารถไม่มี ทุกรูปเลยย้ายไปประชุมที่วัดท่าน นั่งกันบนรถขนทราย [jobup joy+13 charm+5 bun+9]
+> ย้ายที่ประชุมไปหาวัดที่ไกลที่สุด
+
+=== mk_up4 | sys promo job:monk bg:office_gov cast:me,x:gov:m:50,x:monk:m:55
+โต๊ะที่มีคนมานั่งทุกวัน
+เจ้าคณะอำเภอมีแฟ้มสามกอง กองซ้ายขอสร้าง กองขวาขอซ่อม กองกลางเป็นเรื่องที่พระทะเลาะกัน กองกลางสูงที่สุด
+* เริ่มกองกลาง
+= คุณให้สองฝ่ายมากวาดลานวัดเดียวกันก่อนคุย กว่าจะกวาดเสร็จ ลืมไปแล้วเรื่องหนึ่ง [jobup joy+11 wit+7 bun+9]
+> เป็นเจ้าคณะอำเภอ แก้เรื่องทะเลาะด้วยไม้กวาด
+* เริ่มกองขวา
+= ส้วมมาก่อนเจดีย์ คุณเขียนไว้บนปกแฟ้ม ปีนั้นทั้งอำเภอมีห้องน้ำใหม่สี่สิบห้อง ไม่มีใครมาตัดริบบิ้นสักห้อง [jobup bun+15 wit+5 joy+7]
+> เป็นเจ้าคณะอำเภอ อนุมัติส้วมก่อนเจดีย์
+
+=== mk_up5 | sys promo job:monk bg:sala cast:me,x:monk:m:62,x:monk:m:49,x:office:f:38
+เจ็ดร้อยวัด
+เจ้าคณะจังหวัด เจ็ดร้อยสิบสองวัด เลขาถามว่าอยากให้ทำป้ายชื่อขนาดไหน เธอมีตัวอย่างมาให้เลือกหกแบบ
+* เอาเงินค่าป้ายไปทำรถรับส่งพระป่วย
+= รถตู้เก่าหนึ่งคัน คนขับเป็นคนที่เคยบวชกับคุณ เดือนแรกรับไปโรงพยาบาลหกสิบรูป หลายรูปเพิ่งรู้ว่าตัวเองเป็นเบาหวานมาสิบปี [jobup bun+17 wit+7 joy+9]
+> เป็นเจ้าคณะจังหวัด มีรถรับพระป่วยแทนป้ายชื่อ
+* เลือกแบบที่เล็กที่สุด
+= เล็กจนคนมาหาผิดห้องบ่อย ๆ คุณเลยได้คุยกับคนที่ไม่ได้ตั้งใจมาหาคุณ วันละสองสามคน [jobup joy+15 bun+9]
+> เป็นเจ้าคณะจังหวัด ป้ายชื่อเล็กจนคนเข้าห้องผิด
+
+=== mk_up6 | sys promo job:monk bg:sala@dusk cast:me,x:monk:m:70,x:monk:m:66
+ภาคที่กว้างกว่าเท้าเดิน
+เจ้าคณะภาคดูแลหลายจังหวัด พระเถระรูปก่อนส่งย่ามใบเก่ามาให้ ในย่ามมีรองเท้าแตะคู่หนึ่ง พื้นสึกจนบางเท่ากระดาษ
+* ใส่คู่นั้นเดินเยี่ยมวัดแรก
+= ครึ่งทางรองเท้าขาด คุณเดินเท้าเปล่าต่อ เด็กวัดวิ่งมาถามว่าหลวงปู่เป็นพระใหม่เหรอ คุณบอกว่าใช่ [jobup bun+15 joy+17]
+> เป็นเจ้าคณะภาค เดินเท้าเปล่าจนเด็กนึกว่าพระใหม่
+* เก็บรองเท้าไว้บนโต๊ะทำงาน
+= ทุกครั้งที่มีคนเสนอให้นั่งรถคันใหญ่กว่าเดิม คุณมองรองเท้าคู่นั้น [jobup bun+17 grit+7]
+> เป็นเจ้าคณะภาค วางรองเท้าสึกไว้บนโต๊ะ
+
+=== mk_up7 | sys promo job:monk bg:temple@dawn cast:me,x:monk:m:81,x:monk:m:72
+เช้าวันสถาปนา
+ข่าวมาถึงก่อนฟ้าสาง คุณได้รับสถาปนาเป็นสมเด็จพระสังฆราช ประมุขของสงฆ์ทั้งประเทศ ตอนนั้นคุณถือไม้กวาดอยู่ ใบโพธิ์ยังร่วงไม่หมดลาน
+* กวาดให้เสร็จก่อน
+= พระทั้งวัดเดินลงมาทีละรูป หยิบไม้กวาดคนละด้าม ไม่มีใครพูด เสียงกวาดดังพร้อมกันทั้งลาน พอสว่างใบสุดท้ายก็ร่วงลงมา ไม่มีใครกวาดใบนั้น [jobup bun+25 joy+25 fame+30 ach:k_top]
+> ได้รับสถาปนาเป็นสมเด็จพระสังฆราช ขณะกวาดลานวัด
+* เดินไปบิณฑบาตเหมือนทุกเช้า
+= บ้านหลังสุดท้ายเคยเป็นกระต๊อบ ตอนนี้หลานของยายคนนั้นยืนรออยู่ ใส่ข้าวหนึ่งช้อน บอกว่ายายสั่งไว้ คุณให้พรนานกว่าทุกบ้าน เหมือนเช้าแรก [jobup bun+25 joy+27 fame+30 ach:k_top]
+> เช้าวันสถาปนาเป็นสมเด็จพระสังฆราช ยังบิณฑบาตเส้นเดิม
+`);
+S(`
+=== mo_shoe | jlv:0-1 w:9 bg:village@rain cast:me,x:kid:m:9
+เด็กวัดที่ไม่ยอมใส่รองเท้า
+ฝนตกหนัก เด็กวัดเดินตามหลังคุณ ถอดรองเท้าถือไว้ “หลวงพี่ไม่ใส่ ผมก็ไม่ใส่” กรวดคมมาก
+* อุ้มเขาข้ามช่วงกรวด
+= เขาถือบาตรให้คุณ คุณถือเขา ยายที่รอใส่บาตรหัวเราะจนข้าวหก [bun+9 joy+15 grit+5]
+> อุ้มเด็กวัดข้ามถนนกรวด โดยเด็กวัดอุ้มบาตร
+* บอกว่ารองเท้ามีไว้ให้เด็กโต
+= เขาใส่ทันที แล้วถามว่าหลวงพี่จะโตเมื่อไร [joy+13 wit+5]
+
+=== mo_phone | yr:2555- jlv:0-3 w:9 bg:temple@night cast:me,x:monk:m:22,x:monk:m:24
+แสงสีฟ้าในกุฏิ
+ตีหนึ่ง กุฏิพระใหม่มีแสงสีฟ้าลอดออกมา มีเสียงกระซิบว่า ซ้าย ซ้าย ข้างหลัง
+* เคาะ แล้วนั่งดูด้วย
+= สองรูปตัวแข็งทื่อ คุณถามว่าทำไมไม่มีใครช่วยรูปที่ล้มอยู่ เช้ามาทั้งสองขอฝากโทรศัพท์ไว้ในตู้พระธรรมเอง [joy+13 wit+7 bun+7]
+> จับพระใหม่เล่นเกมตอนตีหนึ่ง แล้วถามว่าทำไมไม่ช่วยเพื่อน
+* กระแอมหนึ่งที
+= แสงดับ เงียบสนิท แล้วมีเสียงเบา ๆ ว่า ตายแล้ว ซึ่งไม่รู้หมายถึงใคร [joy+15]
+
+=== mo_loud | jlv:1-4 w:9 bg:temple@dusk cast:me,x:casual:m:55,x:creator:m:30
+งานวัดกับลำโพงสิบสองตู้
+กรรมการวัดจ้างรถเครื่องเสียงมางานปิดทอง ลำโพงสูงกว่าโบสถ์ กระเบื้องหลังคาเริ่มเต้นเป็นจังหวะ
+* ให้ดับเครื่อง แล้วเปิดวงลำตัดของคนแก่ในตำบล
+= คนแก่เก้าคน อายุรวมกันหกร้อยเจ็ดสิบปี ด่ากันเป็นกลอนจนเด็กวัยรุ่นหยุดไถโทรศัพท์ ปีหน้ามีคนมาจากต่างอำเภอ [joy+17 bun+9 perf+11 charm+5]
+> ลำตัดคนแก่เก้าคน เอาชนะลำโพงสิบสองตู้
+* ขอให้เบาลงครึ่งหนึ่ง
+= ครึ่งหนึ่งของสิบสองตู้ยังทำให้พระพุทธรูปองค์เล็กเดินได้สามเซนติเมตร [joy+9 perf+3]
+
+=== mo_school | jlv:2-5 w:10 bg:school cast:me,x:teacher:f:35,x:school:m:12
+โรงเรียนวัดที่เหลือเด็กเก้าคน
+เขตจะยุบโรงเรียนในวัด เด็กเหลือเก้าคน ครูเหลือหนึ่งคน เธอสอนหกชั้นพร้อมกันในห้องเดียว
+* เปิดศาลาเป็นห้องเรียน แล้วชวนช่างกับแม่ครัวมาสอน
+= ช่างไม้สอนเศษส่วน แม่ครัวสอนชั่งตวง หลวงตาสอนอ่านหนังสือพิมพ์เก่า เทอมหน้ามีเด็กย้ายมาสิบสี่คน [bun+17 perf+13 joy+13 wit+5]
+> ศาลาวัดกลายเป็นห้องเรียน ช่างไม้สอนเศษส่วน
+* จัดรถส่งเด็กไปโรงเรียนใหญ่
+= รถสองแถวออกหกโมงครึ่งทุกวัน คุณยืนโบกมือ เด็กเก้าคนโบกตอบจนสุดโค้ง [bun+11 perf+9 joy-3]
+
+=== mo_amulet | jlv:2-6 w:10 bg:temple cast:me,x:boss:m:48,x:casual:f:44
+พระเครื่องรุ่นรวยทันที
+นายทุนขอชื่อคุณไปทำพระเครื่อง เขาออกแบบกล่องมาแล้ว มีคำว่ารวยสามครั้งในหนึ่งบรรทัด วัดจะได้ส่วนแบ่งสิบล้าน
+* บอกว่าไม่มีรุ่นนั้น มีแต่รุ่นขยัน
+= เขาหัวเราะ คุณไม่ได้หัวเราะ คุณยื่นเมล็ดผักให้หนึ่งซอง เขียนว่า รุ่นขยัน เขากลับมาอีกปีหนึ่ง เอาฟักทองมาให้สองลูก [bun+17 joy+15 perf+7]
+> พระเครื่องรุ่นขยัน เป็นเมล็ดฟักทองหนึ่งซอง
+* อนุญาต
+= วัดได้หลังคาใหม่ มีคนมาทวงคุณที่หน้ากุฏิว่ายังไม่รวย วันละหลายคน [perf+7 fame+7 bun-17 joy-9]
+
+=== mo_prison | jlv:3-7 w:10 bg:prison cast:me,x:casual:m:34,x:guard:m:45
+เทศน์ที่ไม่มีใครฟัง
+คุณไปเทศน์ในเรือนจำ คนสองร้อยนั่งหลับตา ไม่ใช่เพราะสงบ คนแถวหน้ากรนเป็นจังหวะเดียวกับไมค์หอน
+* หยุดเทศน์ แล้วถามว่าคิดถึงกับข้าวใคร
+= เงียบไปสิบวินาที แล้วมีคนพูดว่า แกงส้มแม่ครับ จากนั้นไม่มีใครหลับอีกเลย ผู้คุมก็พูดของเขาด้วย [bun+17 joy+15 charm+7 perf+9]
+> เทศน์ในเรือนจำเรื่องแกงส้มของแม่
+* เทศน์ต่อจนจบ
+= คนที่กรนเดินมากราบ บอกว่าเป็นหนึ่งชั่วโมงแรกในรอบเดือนที่นอนหลับ [bun+13 joy+11]
+
+=== mo_power | jlv:4-7 w:10 bg:office_gov cast:me,x:boss:m:57,x:monk:m:60
+ซองที่วางไว้ใต้พานดอกไม้
+มีตำแหน่งเจ้าอาวาสวัดใหญ่ว่าง ผู้ใหญ่คนหนึ่งมากราบพร้อมพานดอกไม้ ใต้พานมีซองหนามาก กับชื่อพระรูปหนึ่ง
+* คืนซอง ต่อหน้าพระทุกรูปในห้อง
+= คุณเลือกพระที่ชาวบ้านเดินมาขอให้เลือก ท่านกำลังซ่อมท่อน้ำอยู่ตอนที่ไปแจ้ง ปีนั้นไม่มีใครเอาพานดอกไม้มาหาคุณอีก แต่มีคนเอาดอกไม้มา [bun+21 grit+9 perf+13 joy+7]
+> คืนซองใต้พานดอกไม้ต่อหน้าทุกคน
+* รับพาน แล้วบอกว่าจะพิจารณา
+= คุณไม่ได้เปิดซอง แต่ก็ไม่ได้คืน มันอยู่ในลิ้นชัก หนักขึ้นทุกวัน [bun-15 joy-11 str+7]
+
+=== mo_ma | up:ma jy:5- w:10 bg:temple@dawn cast:me,ma
+แม่มาใส่บาตร
+แม่เดินช้าลงมาก แต่ยังมาทุกวันพระ แม่ยกมือไหว้คุณ คุณยังไม่ชินเลยสักครั้ง
+“หลวงลูก ฉันข้าวได้ไหม” แม่ถาม แล้วรีบแก้ว่า “ฉันได้ไหมคะ”
+* บอกว่าคิดถึงแกงฟักของโยมแม่
+= วันพระหน้ามีแกงฟักหม้อใหญ่ พระทั้งวัดได้ฉัน แม่ยืนมองอยู่หลังเสา ปาดน้ำตาด้วยชายผ้าถุงแล้วบอกว่าควันเข้าตา [bun+13 joy+15 rel:ma+13]
+> แม่ทำแกงฟักมาถวายพระทั้งวัด
+* เดินไปส่งแม่ที่ประตูวัด
+= เดินห่างกันสองก้าวตามที่ควร ลมพัดชายจีวรไปโดนแขนแม่ แม่ไม่ปัดออก [bun+15 joy+13 rel:ma+11]
+> เดินไปส่งแม่ที่ประตูวัด ห่างกันสองก้าว
+
+=== mo_letter | jlv:7 w:16 bg:temple@dusk cast:me,x:kid:f:8
+จดหมายที่จ่าหน้าผิด
+จดหมายถึงคุณวันละหลายกระสอบ ฉบับหนึ่งเขียนด้วยสีเทียน ถามว่าหมาหนูตายแล้วไปไหน
+* เขียนตอบด้วยมือเอง
+= “หลวงตาไม่รู้แน่ แต่หลวงตาคิดว่ามันยังจำเสียงหนูเรียกได้” เดือนต่อมามีจดหมายสีเทียนมาอีกฉบับ บอกว่าหนูลองเรียกแล้ว [bun+21 joy+21]
+> เขียนตอบจดหมายสีเทียนเรื่องหมาที่ตาย
+* ให้เลขาช่วยตอบ
+= คำตอบถูกต้องตามหลักทุกบรรทัด เด็กเอาไปพับนก [bun+5 joy+7]
+
+=== mo_sweep | jlv:5-7 w:12 bg:temple@dawn cast:me,x:tourist:m:36
+ฝรั่งที่ถามทาง
+นักท่องเที่ยวเดินมาหาพระแก่ที่กวาดลานอยู่ ถามว่าจะพบพระผู้ใหญ่ของที่นี่ได้อย่างไร ต้องนัดล่วงหน้ากี่วัน
+* ยื่นไม้กวาดให้ แล้วบอกว่าท่านเพิ่งว่างพอดี
+= เขากวาดอยู่ครึ่งชั่วโมงก่อนเห็นรูปคุณบนผนังศาลา เขาหน้าแดง แล้วกวาดต่อจนเสร็จ ปีต่อมาส่งโปสการ์ดมาว่าที่บ้านก็กวาดเองแล้ว [joy+21 bun+13 charm+5]
+> นักท่องเที่ยวกวาดลานวัดด้วยกัน โดยไม่รู้ว่าคุยกับใคร
+* บอกว่าไม่ต้องนัด
+= “แค่นั้นเองหรือครับ” เขาถาม คุณชี้ที่ว่างข้าง ๆ บนม้าหิน [joy+15 bun+9]
+`, 'job:monk cat:job');
+S(`
+=== zw1_1 | sys bg:temple@night cast:me,x:monk:m:78
+กุฏิท้ายวัด
+กุฏิหลังสุดท้ายใกล้ป่าช้าปิดมาสามสิบปี หลวงตาบอกทุกคนว่าอย่าไป คืนนี้มีไฟเทียนลอดออกมาจากหน้าต่าง
+* เดินไปดู
+= ในกุฏิไม่มีใคร มีเทียนเล่มใหม่กับข้าวหนึ่งจาน ยังอุ่น จานที่เป็นของวัด [grit+9 mk:wplate]
+> กุฏิที่ปิดมาสามสิบปีมีข้าวอุ่นหนึ่งจาน
+* ถามหลวงตาก่อน
+= ท่านหยุดกวาด “มีคนอยู่” ท่านว่า “แต่ไม่ใช่แบบที่เขาลือกัน” [wit+7 mk:wask]
+> หลวงตายอมรับว่ากุฏิท้ายวัดมีคนอยู่
+
+=== zw1_2 | sys bg:temple@night cast:me,x:elder:f:74
+ผู้หญิงในกุฏิท้ายวัด
+{mk:wplate?คุณนั่งรอข้างจานข้าวจนตีสอง|หลวงตาพาคุณเดินไปเงียบ ๆ} หญิงชราคนหนึ่งเดินออกมาจากป่าช้า ถือไม้กวาดเก่ากว่าอายุคุณ เธอไม่มีบ้าน ไม่มีบัตร และไม่มีใครรู้ว่าอยู่มากี่ปี
+* ถามว่าชื่ออะไร
+= เธอคิดอยู่นาน “ไม่มีใครถามมานานแล้ว” เธอว่า “น่าจะชื่อละม่อม” [bun+13 mk:wname]
+> หญิงชราในป่าช้าชื่อละม่อม
+* ถามว่ากวาดหลุมให้ใคร
+= “ทุกคนที่ไม่มีใครมา” เธอชี้ไปในความมืด เธอจำได้ทุกหลุม [bun+13 mk:wgrave]
+> ละม่อมกวาดหลุมที่ไม่มีญาติมาสามสิบปี
+
+=== zw1_3 | sys bg:office_gov cast:me,x:elder:f:74,x:gov:f:40
+คนที่ไม่มีในทะเบียน
+เจ้าหน้าที่เปิดคอมพิวเตอร์แล้วบอกว่า ไม่มีบุคคลนี้ค่ะ ละม่อมพยักหน้า เหมือนได้ยินเรื่องที่รู้อยู่แล้ว
+* ขอเป็นพยานรับรอง
+= ต้องมีพยานสามคน คุณ หลวงตา กับสัปเหร่อที่บอกว่ารู้จักเธอดีกว่าญาติตัวเอง สิบเอ็ดเดือนต่อมาเธอได้บัตร เธอถือกลับหัว [bun+19 joy+13 mk:wcard]
+> ละม่อมได้บัตรประชาชนใบแรกตอนอายุเจ็ดสิบกว่า
+* ไล่หาญาติจากสมุดทะเบียนศพ
+= ชื่อพี่ชายเธออยู่ในหลุมที่สิบสอง เธอกวาดหลุมนั้นมาตลอดโดยไม่รู้ เธอลูบป้ายอยู่ทั้งบ่าย [bun+17 joy+7 mk:wbro]
+> พบว่าหลุมที่สิบสองเป็นพี่ชายของละม่อม
+
+=== zw1_4 | sys bg:temple cast:me,x:elder:f:75,x:casual:m:50
+คนที่มาขอให้ย้ายเธอออก
+กรรมการวัดบอกว่าผู้หญิงอยู่ในวัดไม่เหมาะ คนนอกจะพูด วัดกำลังจะได้งบสร้างศาลาใหม่
+* สร้างบ้านหลังเล็กให้นอกกำแพง ติดประตูป่าช้า
+= ช่างในตำบลสร้างเสร็จในเจ็ดวัน กรรมการที่คัดค้านเป็นคนยกคานเอง เขาบอกว่าหลุมที่ยี่สิบเป็นลูกสาวเขา เธอกวาดให้มาตลอด [bun+21 joy+15 perf+11 mk:whouse]
+> สร้างบ้านให้ละม่อมข้างประตูป่าช้า
+* พากรรมการเดินดูหลุมทีละหลุม
+= เธอเล่าเรื่องของแต่ละหลุมเท่าที่รู้ เดินไปได้ครึ่งทาง กรรมการถอดรองเท้า ไม่มีใครพูดเรื่องย้ายอีก [bun+19 wit+7 joy+11]
+> กรรมการวัดถอดรองเท้าเดินตามละม่อม
+
+=== zw1_5 | sys bg:temple@dawn cast:me,x:monk:m:80,x:casual:f:45,x:casual:m:48
+หลุมที่ไม่ต้องมีป้าย
+ละม่อมตายตอนเช้ามืด ไม้กวาดพิงอยู่ข้างประตู คุณคิดว่าจะสวดกันสามรูปเหมือนทุกครั้ง แต่คนเริ่มเดินเข้ามาทางประตูป่าช้า
+* ถามว่าทุกคนเป็นญาติฝ่ายไหน
+= “ญาติของหลุมที่สี่ครับ” “หลุมที่เก้าค่ะ” “หลุมที่สามสิบเอ็ด” ไล่ไปจนครบ เช้าวันรุ่งขึ้นมีคนมากวาดป่าช้าอยู่ก่อนคุณแล้วสองคน [bun+27 joy+21 perf+11]
+> ญาติของทุกหลุมมางานศพละม่อม
+* วางไม้กวาดของเธอไว้บนโลง
+= {mk:wcard?บัตรประชาชนของเธอวางอยู่ข้างกัน คราวนี้คุณวางให้ไม่กลับหัว|ไม่มีใครรู้วันเกิดเธอ ป้ายจึงเขียนแค่ว่า คนที่จำทุกคนได้} ฝนตกเบา ๆ ใบไม้ร่วงลงบนลานที่สะอาดที่สุดในวัด [bun+27 joy+17]
+> วางไม้กวาดไว้บนโลงของละม่อม
+
+=== zw2_1 | sys bg:temple cast:me,x:office:m:42,x:labor:m:38
+เสาสีแดงปักกลางลาน
+เช้าวันหนึ่งมีหมุดสีแดงปักรอบต้นโพธิ์อายุสองร้อยปี วิศวกรหนุ่มพนมมือบอกว่าทางด่วนต้องผ่านตรงนี้พอดีครับ
+* ขอดูแบบ
+= แบบใหญ่กว่าศาลา คุณใช้หินทับสี่มุม ต้นโพธิ์ในแบบเป็นวงกลมเล็ก ๆ เขียนว่า สิ่งกีดขวางหมายเลข 14 [wit+9 mk:wplan]
+> ต้นโพธิ์สองร้อยปีเป็นสิ่งกีดขวางหมายเลข 14
+* ชวนเขานั่งใต้ต้นก่อน
+= เขานั่งครู่หนึ่งแล้วหลับไป สองชั่วโมง ตื่นมาบอกว่าไม่ได้หลับแบบนี้ตั้งแต่เริ่มโครงการ [bun+7 joy+7 mk:wsleep]
+> วิศวกรทางด่วนหลับใต้ต้นโพธิ์สองชั่วโมง
+
+=== zw2_2 | sys bg:sala cast:me,x:casual:f:52,x:casual:m:44,x:gov:m:50
+คนที่อยากได้ทางด่วน
+ในที่ประชุมหมู่บ้าน ครึ่งหนึ่งจะล่ามตัวเองกับต้นไม้ อีกครึ่งเป็นคนที่ลูกเคยคลอดบนรถเพราะรถติด ไม่มีใครผิดเลยสักคน
+* ให้แต่ละฝ่ายพูดแทนอีกฝ่าย
+= แม่ที่ลูกคลอดบนรถพูดเรื่องต้นโพธิ์ได้ดีที่สุดในห้อง เธอเคยผูกผ้าสามสีขอให้ลูกรอด [charm+11 wit+9 bun+9 mk:wtalk]
+> ให้สองฝ่ายพูดแทนกันเรื่องทางด่วน
+* ถามว่าขยับแบบได้กี่เมตร
+= วิศวกรตอบว่าสิบเอ็ดเมตรครับ ถ้ามีคนยอมเสียที่ ทุกคนมองไปที่กำแพงวัด [wit+11 mk:wmove]
+> รู้ว่าถ้าวัดยอมเสียที่ ทางด่วนขยับได้สิบเอ็ดเมตร
+
+=== zw2_3 | sys bg:temple@dusk cast:me,x:office:m:43,x:monk:m:64
+สิบเอ็ดเมตร
+{mk:wmove?กำแพงวัดต้องถอยสิบเอ็ดเมตร|วิศวกรกลับมาพร้อมแบบใหม่ กำแพงวัดต้องถอยสิบเอ็ดเมตร} ตรงนั้นเป็นเมรุที่เศรษฐีบริจาค มีชื่อเขาตัวใหญ่ติดอยู่
+* ไปหาเศรษฐีด้วยตัวเอง
+= เขาเงียบนาน แล้วพาคุณไปดูรูปแม่ที่ถ่ายใต้ต้นโพธิ์ตอนอายุสิบหก “ย้ายชื่อผมไปไว้ที่ส้วมก็ได้ครับ” เขาว่า [charm+9 bun+15 joy+11 mk:wrich]
+> เศรษฐียอมย้ายเมรุ เพราะรูปแม่ใต้ต้นโพธิ์
+* ขอประชามติทั้งตำบล
+= ผลออกมาเก้าสิบสองเปอร์เซ็นต์ให้ย้ายเมรุ อีกแปดเปอร์เซ็นต์คือครอบครัวเศรษฐี ซึ่งเปลี่ยนใจในสัปดาห์ถัดมา [perf+11 wit+7 bun+7 mk:wvote]
+> ทั้งตำบลลงคะแนนให้ย้ายเมรุ เก็บต้นโพธิ์
+
+=== zw2_4 | sys bg:temple@night cast:me,x:labor:m:40,x:labor:m:29
+คืนเทปูน
+คืนที่ตอกเสาเข็ม ต้นโพธิ์สั่นทั้งต้น คนงานหยุดงานพร้อมกันโดยไม่มีใครสั่ง พวกเขาไม่กล้าทำต่อ
+* นั่งพิงต้นโพธิ์จนกว่าจะเสร็จ
+= คุณรู้สึกถึงทุกครั้งที่เสาลงดิน ตีสี่หัวหน้าคนงานเอาน้ำเต้าหู้มาถวายผิดเวลา แล้วเก็บไว้ให้ตอนหกโมง [bun+17 grit+11 joy+7 mk:wsat]
+> นั่งพิงต้นโพธิ์ทั้งคืนที่ตอกเสาเข็ม
+* ชวนคนงานผูกผ้าสามสีก่อนทำงาน
+= สามสิบคนผูกคนละผืน ภาษาพม่า ลาว เขมร ไทย ปนกันอยู่รอบลำต้น เสาลงตรงทุกต้น [bun+15 joy+15 mk:wtie]
+> คนงานทางด่วนผูกผ้าสามสีรอบต้นโพธิ์
+
+=== zw2_5 | sys bg:road@dusk cast:me,x:office:m:45,x:casual:f:53
+โค้งที่ไม่มีเหตุผล
+ทางด่วนเปิดใช้ มีโค้งเล็ก ๆ อยู่หนึ่งโค้ง คนขับรถสงสัยว่าทำไม ป้ายจราจรตรงนั้นเขียนว่า โค้งต้นโพธิ์ วิศวกรเป็นคนขอเอง
+* นั่งรถผ่านโค้งนั้นหนึ่งรอบ
+= {mk:wsleep?เขาขับช้าลงตรงนั้น บอกว่าง่วงทุกทีที่ผ่าน|ใบโพธิ์สูงเท่าขอบทางพอดี ปลิวเข้ามาในรถหนึ่งใบ} คุณเก็บใบนั้นไว้ในหนังสือสวดมนต์ [joy+23 bun+21 perf+13]
+> ทางด่วนมีโค้งหนึ่งโค้ง ชื่อโค้งต้นโพธิ์
+* อยู่ใต้ต้น ฟังเสียงรถข้างบน
+= เสียงรถเหมือนเสียงคลื่น เด็กที่เคยคลอดบนรถวิ่งเล่นอยู่รอบต้น แม่เขาตะโกนว่าอย่าปีน เขาปีนไปแล้ว [joy+23 bun+23]
+> ฟังเสียงทางด่วนใต้ต้นโพธิ์ที่ยังอยู่
+`);
+})(window.NNP);
+</script>
+<script>
+// ---------- data/car-12gone.js ----------
+'use strict';
+// หลังออกจากราชการ: วันที่สิทธิรักษาหมด หนี้ค่ารักษา และเรื่องของคนมีรถหรู
+(function (G) {
+const S = G.STORY;
+S(`
+=== wx_desk | rep:3 sys must bg:hospital cast:me,x:nurse:f:41
+ช่องเบิกตรง
+คุณยื่นบัตรที่ช่องเดิม เจ้าหน้าที่พิมพ์เลข แล้วพิมพ์อีกครั้ง “สิทธิข้าราชการสิ้นสุดแล้วค่ะ” เธอพูดเบา เหมือนกลัวคนข้างหลังได้ยิน
+ใบแจ้งหนี้ใบแรกยาวกว่าที่คิด มันพับได้สามทบ
+* ขอผ่อน แล้วถามเรื่องบัตรทอง | ?nobt
+= เธอเขียนเลขห้องให้บนหลังใบเสร็จ เส้นทางไปห้องนั้นไม่มีป้าย แต่มีคนนั่งรออยู่ก่อนแล้วสี่สิบคน [wfbt owe:med+9000 wit+7 str+4]
+> สิทธิข้าราชการหมด ย้ายไปใช้บัตรทอง
+* จ่ายไปก่อน เรื่องอื่นค่อยว่ากัน
+= คุณเซ็นชื่อในช่องผู้รับผิดชอบหนี้ เป็นครั้งแรกที่ลายเซ็นคุณไม่มีตำแหน่งต่อท้าย [owe:med+24000 joy-7 str+7]
+> สิทธิข้าราชการหมด เซ็นรับหนี้ค่ารักษา
+=== wx_desk@2 | sys must bg:hospital cast:me,x:nurse:f:50
+ช่องเดิม คนเดิม
+เจ้าหน้าที่คนเดิมจำคุณได้ “ออกอีกแล้วเหรอคะ” เธอถาม แล้วรีบเอามือปิดปาก
+* หัวเราะ แล้วขอแบบฟอร์มผ่อน
+= เธอกรอกให้ครึ่งหนึ่งจากความจำ [owe:med+15000 joy+3 str+4]
+> สิทธิข้าราชการหมดเป็นครั้งที่สอง
+* ขอย้ายไปบัตรทอง | ?nobt
+= “คราวที่แล้วกว่าจะย้ายได้ตั้งครึ่งวัน” เธอว่า “คราวนี้รู้แล้วว่าห้องไหน” [wfbt owe:med+6000 wit+4]
+
+=== wx_call | rep:3 sys bg:room@night cast:me
+เบอร์โรงพยาบาล
+โทรศัพท์จากฝ่ายการเงินโรงพยาบาล เสียงสุภาพมาก ถามว่าสะดวกชำระยอดค้างเมื่อไร เธอมีรายชื่ออีกสองร้อยคนที่ต้องโทรคืนนี้
+* ขอทำแผนผ่อนรายเดือน
+= เธอถอนหายใจอย่างโล่งใจ “ส่วนใหญ่วางสายค่ะ” ยอดบางส่วนโรงพยาบาลช่วยตัดให้ [owe:med-18000 wit+5 str-4]
+> ทำแผนผ่อนหนี้ค่ารักษากับโรงพยาบาล
+* ขายของในบ้านไปโปะ
+= ตู้โชว์ โล่รางวัล และเครื่องแบบที่ไม่ได้ใส่แล้ว คนรับซื้อชั่งโล่เป็นกิโล [owe:med-30000 joy-9 grit+7]
+> ชั่งโล่รางวัลขายเป็นกิโล ไปใช้หนี้ค่ารักษา
+* ปล่อยให้ดังจนเงียบ
+= มันเงียบไปหนึ่งวัน [str+11 owe:med+4000]
+
+=== wx_free | rep:3 sys bg:hospital@dawn cast:me,x:nurse:f:44
+ใบเสร็จใบสุดท้าย
+ยอดค้างเป็นศูนย์ เจ้าหน้าที่ประทับตราว่า ชำระครบแล้ว หมึกเลอะนิดหน่อย เธอขอโทษ คุณบอกว่าไม่เป็นไร สวยแล้ว
+* ใส่กรอบ
+= แขวนไว้ข้างรูปวันบรรจุ คนมาบ้านถามเสมอว่าใบไหนได้มายากกว่ากัน [joy+17 str-14 ach:w_free]
+> ใช้หนี้ค่ารักษาครบ เอาใบเสร็จใส่กรอบ
+* พับเก็บ แล้วไปกินโจ๊กหน้าโรงพยาบาล
+= สั่งใส่ไข่สองฟองเป็นครั้งแรกในรอบหลายปี [joy+19 str-12 ach:w_free]
+> ใช้หนี้ค่ารักษาครบ ฉลองด้วยโจ๊กใส่ไข่สองฟอง
+
+=== wx_ma | wfx:1-12 up:ma age:28-65 rep:5 must pr:2 bg:ward cast:me,ma,x:doctor:f:39
+เตียงที่ไม่มีใครออกให้
+แม่เข้าโรงพยาบาลสี่คืน แม่ถามคำเดียวตั้งแต่เข้ามา “คืนละเท่าไรลูก” คุณบอกว่าไม่เท่าไร แม่รู้ว่าคุณโกหก เพราะคุณเหมือนแม่
+* บอกตัวเลขจริง แล้วคุยกันว่าจะผ่อนยังไง
+= แม่ฟังจบ แล้วบอกรหัสตู้เก็บเงินในถังข้าวสาร คุณไม่รับ แม่ยัดใส่กระเป๋าคุณตอนคุณหลับข้างเตียง [owe:med+38000 rel:ma+13 str+7 bun+5]
+> แม่นอนโรงพยาบาลหลังสิทธิเบิกหมด เงินอยู่ในถังข้าวสาร
+* ขอย้ายไปโรงพยาบาลที่ใช้บัตรทองได้
+= รถส่งต่อมาตอนตีห้า แม่นั่งหน้าข้างคนขับ คุยเรื่องเลี้ยงไก่ไปตลอดทาง [owe:med+12000 rel:ma+5 wit+7 str+5]
+> พาแม่ย้ายโรงพยาบาลไปใช้บัตรทอง
+
+=== wx_pa | wfx:1-12 up:pa age:28-65 rep:6 w:14 bg:hospital@dusk cast:me,pa
+ยาที่พ่อแบ่งครึ่ง
+พ่อหักยาความดันกินทีละครึ่งเม็ดมาสองเดือน ไม่ได้บอกใคร คุณเห็นเพราะเศษผงสีขาวบนโต๊ะ พ่อบอกว่าครึ่งเดียวก็อยู่
+* ไปซื้อยาให้ครบทั้งปี
+= คุณวางถุงยาลงบนโต๊ะ พ่อนับเม็ดแล้วนับใบเสร็จ “ทีหลังไม่ต้อง” พ่อว่า แล้วกินเต็มเม็ดต่อหน้าคุณ [owe:med+21000 rel:pa+13 bun+7]
+> ซื้อยาให้พ่อทั้งปี หลังพ่อแอบหักครึ่งเม็ด
+* พาไปรับยาที่อนามัยใกล้บ้านทุกเดือน
+= ยาฟรี คิวยาว พ่อได้เพื่อนใหม่สามคนจากม้านั่งตัวเดิม เดือนต่อมาพ่อไปก่อนเวลานัดชั่วโมงหนึ่ง [rel:pa+11 joy+9 wit+4]
+> พาพ่อไปรับยาที่อนามัย ได้เพื่อนใหม่สามคน
+
+=== wx_old | wfx:2-20 age:30-70 rep:9 w:9 bg:stall@dusk cast:me,x:gov:m:48
+เพื่อนร่วมรุ่นที่ยังอยู่
+เพื่อนที่บรรจุวันเดียวกันนั่งกินก๋วยเตี๋ยวกับคุณ เขาเพิ่งผ่าตัดหัวใจ จ่ายไปศูนย์บาท “เสียดายไหมที่ออก” เขาถาม
+* บอกตามตรงว่าเสียดายตอนเห็นใบเสร็จ
+= เขาพยักหน้า แล้วบอกว่าเขาก็เสียดายทุกเช้าที่ต้องไปเซ็นชื่อ คุณสองคนแลกลูกชิ้นกัน [joy+11 wit+5 str-4]
+* บอกว่าไม่เสียดาย
+= เขามองคุณนาน “เออ หน้าแกดีขึ้น” เขาว่า แล้วจ่ายค่าก๋วยเตี๋ยวให้ [joy+13 grit+4]
+`);
+S(`
+=== vx_first | vh:lux age:20-80 w:26 bg:village@dusk cast:me,x:home:f:58,x:casual:m:61
+วันแรกที่{vh}เข้าซอย
+คุณขับ{vh}เข้าซอยช้า ๆ ป้าข้างบ้านออกมารดน้ำต้นไม้ที่เพิ่งรดไปเมื่อครู่ ลุงตรงข้ามออกมากวาดใบไม้ที่ไม่มี
+* ลดกระจกทักทุกบ้าน
+= ใช้เวลาสี่สิบนาทีกว่าจะถึงประตูบ้านตัวเอง ระยะทางเก้าสิบเมตร [joy+13 charm+7]
+> ขับ{vhm}เข้าซอยเก้าสิบเมตร ใช้เวลาสี่สิบนาที
+* พาป้าข้างบ้านไปตลาดหนึ่งรอบ
+= ป้านั่งหลังตรง ถือตะกร้าไว้บนตัก ลงรถช้ากว่าปกติมาก เพื่อให้แผงปลาเห็นครบทุกแผง [bun+9 joy+15]
+> พาป้าข้างบ้านไปตลาดด้วย{vhm}
+
+=== vx_civic | vh:civic,civeg,typer age:18-70 w:24 bg:citynight@night cast:me,x:rider:m:26,x:kid:m:19
+ไฟแดงแยกรัชดา
+รถอีกคันเทียบข้าง เด็กหนุ่มลดกระจก เบิ้ลเครื่องสองที แล้วมองไฟแดงที่เหลือยี่สิบสองวินาที
+* ถามเขาว่ากินข้าวหรือยัง
+= เขางง แล้วบอกว่ายังพี่ ไฟเขียวแล้วสองคันขับช้า ๆ ไปร้านข้าวต้มด้วยกัน เขากำลังจะโดนไล่ออก คุณให้เบอร์ช่างที่รู้จัก [bun+13 joy+13 charm+5]
+> ชวนคนที่จะแข่งรถไปกินข้าวต้ม
+* ปล่อยเขาไปก่อน
+= เขาพุ่งออกไป แล้วติดไฟแดงแยกหน้าเหมือนกัน คุณจอดเทียบข้าง ๆ พยักหน้าให้ [joy+15 wit+4]
+
+=== vx_fix | vh:lux age:22-80 rep:9 w:18 bg:garage cast:me,x:mechanic:m:52
+ใบเสนอราคาสองหน้า
+{vh}มีไฟรูปอะไรสักอย่างขึ้นหน้าปัด ศูนย์ส่งใบเสนอราคามาสองหน้า หน้าที่สองมีไว้สำหรับเลขศูนย์
+* ให้ช่างประจำซอยลองดูก่อน
+= เขาเสียบเครื่องอ่าน เงียบ แล้วดึงถุงขนมออกมาจากช่องแอร์ คิดค่าแรงสองร้อย [cash-200 joy+17 vcd+4]
+> ไฟเตือนของ{vhm}เกิดจากถุงขนม
+* เข้าศูนย์
+= กาแฟในห้องรับรองอร่อยมาก คุณดื่มสามแก้วเพื่อเฉลี่ยราคา [cash-38000 vcd+22 joy+5]
+
+=== vx_wedding | vh:lux age:24-78 rep:9 w:14 bg:village@dawn cast:me,x:wedding:m:28,x:wedding:f:27
+ขอยืมเป็นรถเจ้าบ่าว
+หลานของคนในซอยมายืนหน้าบ้าน ถือพานธูปเทียน ขอยืม{vh}แห่ขันหมากครึ่งวัน เขาซ้อมคำพูดมาตั้งแต่เมื่อคืน
+* ขับให้เอง
+= คุณใส่ชุดคนขับรถ มีหมวกด้วย เจ้าสาวให้ซองคนขับร้อยหนึ่ง คุณเก็บซองนั้นไว้ในช่องเก็บของจนวันนี้ [bun+15 joy+19 charm+5]
+> ขับ{vhm}แห่ขันหมาก ได้ซองคนขับร้อยหนึ่ง
+* ให้กุญแจไป
+= คืนมาตอนเย็น ล้างสะอาด เติมน้ำมันเต็มถัง มีกลีบกุหลาบติดอยู่ในช่องแอร์ พัดออกมาทีละกลีบอยู่สองปี [bun+17 joy+13 vcd+3]
+> กลีบกุหลาบในช่องแอร์ของ{vhm}
+
+=== vx_pa | vh:lux up:pa age:24-65 rel:pa>20 w:18 bg:road cast:me,pa
+พ่อขอขับ
+พ่อเดินรอบ{vh}สามรอบ เคาะฝากระโปรงเบา ๆ “ตอนหนุ่มพ่อเคยล้างรถแบบนี้ให้เถ้าแก่ ไม่เคยได้นั่ง”
+* ยื่นกุญแจให้
+= พ่อขับสี่สิบกิโลเมตรต่อชั่วโมงบนถนนที่ว่างทั้งเส้น ไม่ยอมแตะปุ่มอะไรเลย กลับถึงบ้านพ่อหยิบถังน้ำออกมาล้าง “ล้างเป็นอยู่แล้ว” [rel:pa+19 joy+21 bun+9]
+> พ่อได้ขับรถแบบที่เคยล้างให้เถ้าแก่
+* เปิดประตูหลังให้พ่อนั่ง
+= พ่อนั่งหลังตรง มองออกนอกหน้าต่างตลอดทาง ขอให้ขับผ่านหน้าร้านเก่าของเถ้าแก่ช้า ๆ หนึ่งรอบ ร้านปิดไปนานแล้ว [rel:pa+17 joy+17 bun+9]
+> พาพ่อนั่ง{vhm}ผ่านหน้าร้านเถ้าแก่
+
+=== vx_big | vh:g63,xm,may,m5,p911,m4,s580,i7 age:24-80 rep:12 w:16 bg:lobby@night cast:me,x:guard:m:47
+ช่องจอดหน้าสุด
+ยามโรงแรมยกกรวยออกให้คุณจอดหน้าสุดทุกครั้ง คืนนี้มีรถเก่าคันหนึ่งพาคนท้องมาจอดซ้อนอยู่ข้างหลัง ยามทำท่าจะไล่
+* ถอยออก แล้วให้เขาจอด
+= เด็กคลอดในอีกสี่สิบนาทีที่โรงพยาบาลฝั่งตรงข้าม พ่อเด็กจำยี่ห้อรถคุณได้ แต่จำหน้าคุณไม่ได้ เขาตั้งชื่อเล่นลูกตามรุ่นรถ [bun+19 joy+15 fame+2]
+> มีเด็กคนหนึ่งชื่อเล่นตามรุ่นรถของคุณ
+* ให้เขาขึ้นรถคุณไปเลย
+= {vhw}ของคุณไม่เคยใช้แรงที่มีคุ้มเท่าคืนนั้น เบาะเปื้อน คุณไม่เคยเปลี่ยนมัน [bun+21 joy+17 vcd-6]
+> พาคนท้องไปคลอดทันด้วย{vhm}
+`);
+})(window.NNP);
+</script>
+<script>
 // ---------- data/end-1.js ----------
 'use strict';
 // ฉากสุดท้าย คำไว้อาลัย ฉายา และบ้านของแม่
@@ -31018,7 +31581,7 @@ G.FACTS.push(
 // เงิน รถ บ้าน และเพื่อน: ตราสะสม คำไว้อาลัย ฉายา คำของแม่ และข้อมูลจริงที่ใช้
 (function (G) {
 Object.assign(G.ACHS, {
-  b_moto: ['สตาร์ตติดในครั้งที่สาม', 'ซื้อมอเตอร์ไซค์คันแรก'], b_car: ['สี่ล้อ หนึ่งพวงมาลัย', 'ซื้อรถยนต์คันแรก'], b_five: ['กุญแจพวงใหญ่', 'มีรถพร้อมกันห้าคัน'], b_lux: ['คนวิ่งมาเปิดประตูให้', 'ซื้อหงส์ดำหรือนิลมังกร'], b_old: ['ปี 2510 ยังวิ่งดี', 'รับช่วงต่อรถคุณตา'],
+  b_moto: ['สตาร์ตติดในครั้งที่สาม', 'ซื้อมอเตอร์ไซค์คันแรก'], b_car: ['สี่ล้อ หนึ่งพวงมาลัย', 'ซื้อรถยนต์คันแรก'], b_five: ['กุญแจพวงใหญ่', 'มีรถพร้อมกันห้าคัน'], b_lux: ['คนวิ่งมาเปิดประตูให้', 'ซื้อรถหรูหรือรถสปอร์ตคันแรก'], b_old: ['ปี 2510 ยังวิ่งดี', 'รับช่วงต่อรถคุณตา'],
   b_hag: ['ลดอีกนิดนะเฮีย', 'ต่อราคาสำเร็จเต็มที่สามครั้ง'], b_eye: ['ตาช่าง', 'ซื้อรถมือสองแล้วได้คันที่ดีจริง'], b_mod: ['ไม่เหลือของเดิมสักชิ้น', 'แต่งรถคันเดียวครบห้าอย่าง'], b_earn: ['ล้อที่หาเลี้ยงตัวเอง', 'เอารถออกหารายได้แปดปี'], b_road: ['แปดเส้นทาง', 'ขับไปเที่ยวครบแปดเส้นทาง'],
   b_home: ['กุญแจดอกแรกของตัวเอง', 'ซื้อบ้านหรือห้องเป็นของตัวเอง'], b_land: ['สามหลังคา', 'มีที่อยู่สามแห่งพร้อมกัน'], b_man: ['ห้องที่สิบสี่', 'เป็นเจ้าของคฤหาสน์'], b_reno: ['ช่างประจำบ้านคือคุณเอง', 'ต่อเติมบ้านหลังเดียวหกอย่าง'], b_stuff: ['บ้านที่ไม่มีที่วางแก้ว', 'มีของสะสมสิบสองอย่าง'], b_exp: ['จ่ายเป็นความทรงจำ', 'ลองประสบการณ์สิบแบบ'],
   b_give: ['มือที่แบออก', 'ให้คนอื่นครบสิบสองครั้ง'], b_vnt: ['หยอดเหรียญแรก', 'ลงเงินทำกิจการเล็ก ๆ'], b_teak: ['ยี่สิบปีของต้นไม้', 'รอจนสักโตเต็มไร่'],
@@ -32158,13 +32721,39 @@ const C = {
   food: (c, o) => p('M36 -14 V-52 H50 Q58 -52 62 -42 L66 -32 Q74 -31 74 -23 V-14 Q74 -10 69 -10 H36Z', '#f4f1e8') + win('M44 -33 V-46.6 H49 Q55 -46.6 58 -40 L60.6 -33Z', 'M48 -33 L53 -46 L56 -43 L52 -33Z') + r(-76, -74, 114, 62, c, 4) + r(-76, -26, 114, 14, dk(c, .2)) + rep(12, i => i % 2 ? r(-76 + i * 9.5, -26, 9.5, 14, '#ffffff', 0, op(.7)) : '') + r(-60, -56, 66, 26, lit('#5a4a44', '#ffe2a0')) + r(-64, -31, 74, 4.4, '#f4f1e8', 1) + p('M-66 -58 H12 L20 -46 H-74Z', '#f4f1e8') + rep(6, i => p(`M${-66 + i * 13} -58 h6.5 l${-4 + i * 1.6} 12 h-7.4Z`, dk(c, .06)))
     + e(-44, -38, 5, 6, '#d9a27a') + p('M-52 -31 Q-51 -36 -44 -36 Q-37 -36 -36 -31Z', '#ffffff') + p('M-50 -42 Q-50 -48 -44 -48 Q-38 -48 -38 -42Z', '#ffffff') + r(-24, -39, 9, 8, '#c2473e', 1) + r(-13, -37, 9, 6, '#e8b53a', 1) + r(16, -56, 18, 26, '#2f3b38', 1) + rep(4, i => l(`M19 ${-50 + i * 5} h${[11, 8, 12, 7][i]}`, '#f4f1e2', 1.2)) + tx(-19, -63, 'ครัวเคลื่อนที่', '#ffffff', 9.6, 'font-weight="700"') + shade('M-76 -14 H74 Q74 -10 69 -10 H-76Z', .3) + arch(-46, 12.5, -10) + arch(52, 12.5, -10) + p('M64 -30 Q72 -29 73 -23 L65 -24Z', '!#fff4c9') + TLT(-77, -24, 4, 9) + wh(-46, 12.5, o) + wh(52, 12.5, o)
 };
+
+// ---------- รถรุ่นใหม่ ทรงทั่วไป ไม่มีตรายี่ห้อ ----------
+const BLK = '#26242f', slim = (d1, d2) => p(d1, '!#f3f9ff') + p(d2, '!#ff4a40');
+const low = (c, o, q) => p('M-76 -15 L-77 -28 Q-76 -34 -66 -36 L-53 -38.6 Q-35 -50.6 -13 -52 Q6 -52 20 -45.6 L38 -35 L62 -31 Q76 -28 78 -19.6 L78 -12.6 Q77 -8 70 -8 H-70 Q-76 -8 -76 -15Z', c) + (q.rf ? p('M-49 -38.6 Q-33 -50.4 -13 -52 Q6 -52 20 -45.6 L34 -37.6 L28 -37.4 L17 -43 Q6 -48.6 -13 -48.8 Q-30 -48.4 -45 -38.6Z', BLK) : '') + arch(-47, 13, -8) + arch(50, 13, -8) + shade('M-77 -19 H78 V-12.6 Q77 -8 70 -8 H-70 Q-76 -8 -76 -15Z', .2)
+  + win('M-47 -38.4 Q-32 -47.6 -14 -48.2 H-8.6 V-37.4Z') + win('M-5 -37.4 V-48.2 Q8 -48 17 -43 L29 -36Z', 'M0 -37.4 L8 -47.6 L13 -45.6 L5 -37.2Z') + shine('M-73 -31.6 Q-60 -35.4 -48 -35.6 L36 -33 L60 -28.8 L57 -27.8 L34 -31 L-50 -33 Q-62 -32.4 -72 -29.6Z', .38)
+  + door('M-6.8 -48 V-14 M24 -36 V-27 Q24 -17 18 -13 M-37 -38 Q-32 -30 -34 -21') + l('M-1 -32.4 h8 M-30 -33.4 h8', dk(c, .4), 1.5) + p('M26 -40 l8 -1.4 v5 h-7Z', q.rf ? BLK : dk(c, .16)) + p('M-30 -10.6 H34 L32 -7.4 H-28Z', BLK) + p('M66 -18.6 L78 -17.6 V-11 L64 -10.6Z', BLK) + (q.kit ? p('M58 -8.6 H79 L78 -6 H56Z', BLK) + p('M-77 -14 L-62 -12 L-62 -7.4 H-73Z', BLK) + l('M-73 -8.6 H-79 M-70 -10.8 H-78', '#c2c8d1', 2.4) : l('M-70 -9 H-78', '#c2c8d1', 2.4))
+  + slim('M58 -31 Q71 -28.6 76.6 -22.6 L62 -25.4Z', 'M-77 -32.6 Q-68 -35.6 -57 -36 L-60 -31 L-77 -28Z') + (q.wing ? l('M-66 -37 V-47 M-56 -38.4 V-47', BLK, 2.4) + p('M-76 -50 Q-62 -47.6 -48 -48.6 L-49 -45.2 Q-62 -44.4 -75 -46.4Z', BLK) : '') + (q.fl ? p('M-61 -26 Q-60 -36 -47 -36 Q-34 -36 -31 -24Z', dk(c, .07)) + arch(-47, 13, -8) : '') + r(-78, -21, 4.6, 5.4, '#f4f4ee', .6) + wh(-47, 13, Object.assign({ n: q.n || 5, rim: q.rim }, o.rim ? o : {})) + wh(50, 13, Object.assign({ n: q.n || 5, rim: q.rim }, o.rim ? o : {}));
+Object.assign(C, {
+  sed2: (c, o) => low(c, o, { n: 5 }), sp4: (c, o) => low(c, o, { kit: 1, n: 10, rim: '#8f95a3' }), hot: (c, o) => low(c, o, { kit: 1, wing: 1, fl: 1, n: 7, rim: '#5b5a68' }),
+  cpe: (c, o) => p('M-74 -14 L-75 -28 Q-74 -34 -62 -36 L-50 -38 Q-34 -48.6 -14 -50 Q3 -50 17 -43 L32 -35 L62 -31 Q77 -28 79 -18 L78 -11 Q77 -7 70 -7 H-68 Q-74 -7 -74 -14Z', c) + p('M-46 -38 Q-32 -48 -14 -50 Q3 -50 17 -43 L30 -36 L24 -36 L14 -41.6 Q3 -47 -13 -47 Q-29 -46 -42 -37.6Z', BLK) + p('M-64 -25 Q-62 -37 -48 -37 Q-34 -37 -31 -24Z', dk(c, .06)) + arch(-48, 13.6, -7) + arch(51, 13.6, -7) + shade('M-75 -17 H79 L78 -11 Q77 -7 70 -7 H-68 Q-74 -7 -74 -14Z', .2)
+    + win('M-42 -37.4 Q-28 -45.8 -13 -46.4 Q3 -46.4 13 -41 L22 -36Z', 'M-16 -37 L-6 -46.4 L2 -46 L-8 -36.8Z') + l('M-22 -46 V-37.4', BLK, 1.8) + shine('M-71 -31 Q-58 -34.6 -46 -34.8 L32 -32.6 L61 -28.6 L58 -27.4 L30 -30.6 L-48 -32.4 Q-60 -31.8 -70 -29Z', .4) + door('M-24 -37 Q-28 -26 -24 -13 M20 -36 V-26 Q20 -16 14 -12') + l('M-18 -32 h8', dk(c, .4), 1.5) + p('M19 -40.4 l8 -1.4 v5 h-7Z', BLK) + p('M66 -17 L79 -16 L78 -9.6 L62 -8.6Z', BLK) + p('M-34 -9.4 H36 L33 -6 H-32Z', BLK) + l('M-72 -8.6 H-79 M-69 -10.6 H-78', '#c2c8d1', 2.6)
+    + p('M-78 -39 Q-68 -39.6 -58 -37.6 L-60 -35.6 L-76 -36Z', BLK) + slim('M58 -31 Q72 -28.4 77.6 -21.6 L62 -25Z', 'M-75 -32 Q-66 -35 -56 -35.4 L-58 -30.6 L-75 -27.6Z') + r(-77, -20, 4.6, 5.4, '#f4f4ee', .6) + wh(-48, 13.6, Object.assign({ n: 10, rim: '#5b5a68' }, o.rim ? o : {})) + wh(51, 13.6, Object.assign({ n: 10, rim: '#5b5a68' }, o.rim ? o : {})),
+  rnd: (c, o) => p('M-70 -14 Q-75 -27 -64 -33 Q-48 -43 -31 -47.6 Q-13 -51 3 -46 Q16 -41.6 28 -33.6 L50 -32 Q67 -31 71 -20 L71 -11 Q70 -7 64 -7 H-64 Q-69 -7 -70 -14Z', c) + p('M-62 -24 Q-60 -35 -46 -35 Q-32 -35 -29 -23Z', dk(c, .06)) + arch(-46, 13, -7) + arch(45, 12.6, -7) + shade('M-72 -17 H71 V-11 Q70 -7 64 -7 H-64 Q-69 -7 -70 -14Z', .18) + win('M-38 -36 Q-28 -43.6 -14 -45.4 H-10 V-35Z') + win('M-7 -35 V-45.6 Q8 -44 22 -34Z', 'M-2 -35 L5 -44 L10 -42 L3 -34.8Z') + shine('M-66 -28 Q-54 -36 -38 -39 L-36 -37 Q-52 -33 -64 -26Z', .4) + shine('M-30 -31.4 L48 -29.6 L46 -28.2 L-28 -29.6Z', .34)
+    + door('M-8.4 -45 V-13 M18 -34 V-25 Q18 -16 13 -12') + l('M-4 -30 h8', dk(c, .4), 1.5) + e(20, -37, 3.4, 2.8, dk(c, .16)) + e(60, -26, 5, 5.6, '!#f8fbff', strk('#d9dee6', 1)) + p('M-72 -28 Q-66 -32 -58 -33 L-59 -30.4 Q-66 -29.4 -72 -25.6Z', '!#ff4a40') + p('M58 -14.6 H71 V-9.6 H56Z', BLK) + p('M-34 -9 H32 L30 -6.4 H-32Z', dk(c, .3)) + l('M-65 -8.4 H-73', '#c2c8d1', 3) + r(-73, -20, 4.4, 5.4, '#f4f4ee', .6) + wh(-46, 13, Object.assign({ n: 5, rim: '#d9dee6' }, o.rim ? o : {})) + wh(45, 12.6, Object.assign({ n: 5, rim: '#d9dee6' }, o.rim ? o : {})),
+  bsuv: (c, o) => p('M-76 -18 L-77 -38 Q-76 -44 -68 -47 L-56 -59 Q-52 -63 -44 -63.6 H2 Q16 -63 26 -54 L38 -44 L64 -40 Q76 -38 78 -27 V-16 Q77 -10 70 -10 H-70 Q-76 -10 -76 -18Z', c) + p('M-77 -20 H78 V-16 Q77 -10 70 -10 H-70 Q-76 -10 -76 -18Z', BLK) + arch(-48, 15.6, -10) + arch(50, 15.6, -10) + win('M-62 -46 L-52 -56.6 Q-49 -59 -44 -59.2 H-39 V-45Z') + win('M-35.6 -45 V-59.2 H-9 V-44.4Z', 'M-30 -45 L-22 -59.2 H-15 L-24 -45Z') + win('M-5.4 -44.4 V-59.2 H1 Q13 -58.6 21 -51.6 L29 -43.6Z', 'M0 -44.4 L8 -58.6 L13 -56.8 L6 -44Z') + l('M-64 -44.4 L-52 -44.2 L31 -42.6', '#e2c47a', 1.8)
+    + shine('M-73 -40 L36 -39 L62 -35.6 L59 -34 L34 -37 H-73Z', .3) + door('M-37.4 -59 V-20 M-7.2 -59 V-17 M24 -43 V-31 Q24 -21 18 -18') + l('M-1 -36.6 h8 M-31 -37 h8', dk(c, .4), 1.7) + p('M27 -48 l9 -1.4 v6 h-8Z', BLK) + r(72, -34, 6.4, 15, BLK, 1) + l('M73 -35 H78 M73 -18.6 H78', '#e2c47a', 1.4) + slim('M58 -38.6 Q70 -37 75 -32.6 L60 -34.4Z', 'M-77 -42 L-64 -45 L-65 -40.6 L-77 -37Z') + l('M-70 -13 H-79 M-70 -17 H-79', '#c2c8d1', 2.6) + r(-79, -30, 4.6, 6, '#f4f4ee', .6) + wh(-48, 15.6, Object.assign({ n: 7, rim: '#7d7b8a' }, o.rim ? o : {})) + wh(50, 15.6, Object.assign({ n: 7, rim: '#7d7b8a' }, o.rim ? o : {})),
+  gbx: (c, o) => r(-73, -56, 8, 26, BLK, 2) + r(-74.6, -52, 4, 18, '#c2c8d1', 1.6) + p('M-65 -18 V-68 Q-65 -72 -60 -72 H13 Q18 -72 20 -68 L30 -48 H61 Q67 -48 67 -42 V-18 Q67 -13 62 -13 H-60 Q-65 -13 -65 -18Z', c) + r(-65, -21, 132, 8, BLK, 2) + arch(-42, 15.4, -12) + arch(43, 15.4, -12) + p('M-62 -29 L-57 -34 H-29 L-23 -21 H-62Z M23 -21 L28 -34 H57 L64 -27 V-21Z', dk(c, .2)) + arch(-42, 15.4, -12) + arch(43, 15.4, -12) + win('M-60 -49 V-66 H-39 V-49Z') + win('M-35.6 -49 V-66 H-12.6 V-49Z', 'M-31 -49 L-23 -66 H-17 L-25 -49Z') + win('M-9 -49 V-66 H11 Q14 -66 15.4 -63 L22 -49Z', 'M-4 -49 L4 -66 H9 L1 -49Z')
+    + l('M-64 -42 H66', dk(c, .3), 2) + shine('M-63 -46 H64 V-44.6 H-63Z', .34) + door('M-37.4 -66 V-23 M-10.8 -66 V-22 M21 -48 V-23') + l('M-5 -38 h8 M-31 -38 h8 M-56 -38 h6', BLK, 2) + p('M20 -54 l9 -1.4 v7 h-8Z', BLK) + l('M-60 -73 H12', BLK, 2) + r(61, -41, 6.6, 9, '!#f8fbff', 2) + r(56, -51, 6, 3.4, '!#f7a93a', 1) + r(66, -30, 4, 10, BLK, 1) + r(-67, -40, 4, 9, '!#ff4a40', 1) + l('M-24 -10 H20', '#8a93a0', 3) + l('M-20 -8 H-10 M-20 -11 H-10', '#d9dee6', 2.4) + r(-69, -27, 4, 5.6, '#f4f4ee', .6) + wh(-42, 15.4, Object.assign({ n: 10, rim: '#5b5a68' }, o.rim ? o : {})) + wh(43, 15.4, Object.assign({ n: 10, rim: '#5b5a68' }, o.rim ? o : {})),
+  mpv: (c, o) => p('M-77 -15 V-59 Q-77 -68 -67 -68.6 H18 Q34 -68 45 -56 L58 -41 L72 -36 Q79 -33 79 -26 V-14 Q79 -8 72 -8 H-71 Q-77 -8 -77 -15Z', c) + arch(-49, 12.6, -8) + arch(52, 12.6, -8) + shade('M-77 -19 H79 V-14 Q79 -8 72 -8 H-71 Q-77 -8 -77 -15Z', .16) + p('M-74 -42 V-58 Q-74 -63.6 -67 -64 H18 Q31 -63.4 41 -53 L51 -41Z', BLK) + win('M-71 -44 V-57 Q-71 -60.8 -66 -61 H-46 V-44Z') + win('M-42.6 -44 V-61 H-8 V-44Z', 'M-36 -44 L-26 -61 H-18 L-28 -44Z') + win('M-4.4 -44 V-61 H17 Q28 -60.6 37 -51.4 L43 -43.4Z', 'M4 -44 L12 -61 L19 -60.4 L11 -43.8Z') + rep(5, i => l(`M${-40 + i * 2.6} -60 V-45`, '#f1e6cf', 1.4, op(.75)))
+    + l('M-76 -38 H-40 M-44 -31 H-6', '#e6eaef', 1.4) + shine('M-75 -37 H56 L70 -32 L68 -31 L54 -35 H-75Z', .3) + door('M-44 -62 V-13 M-6.2 -62 V-12 M34 -44 V-30 Q34 -18 28 -13') + l('M-12 -34 h-8 M0 -34 h8', dk(c, .4), 1.6) + p('M40 -48 l8 -1 v6 h-7Z', BLK) + r(74, -33, 5.4, 18, '#d9dee6', 1) + rep(4, i => l(`M74.6 ${-30 + i * 4.2} h4.4`, '#8a93a0', 1)) + slim('M58 -39.6 Q70 -37 73.6 -31 L60 -33.6Z', 'M-77 -52 h4.4 v18 h-4.4Z') + r(-78.6, -22, 4.6, 6, '#f4f4ee', .6) + wh(-49, 12.6, Object.assign({ n: 12, rim: '#d9dee6' }, o.rim ? o : {})) + wh(52, 12.6, Object.assign({ n: 12, rim: '#d9dee6' }, o.rim ? o : {})),
+  lim: (c, o) => C.exec(c, o, 1),
+  exec: (c, o, one) => { const t = one ? c : c === '#34343f' ? '#b99a6a' : c === '#eceae4' ? '#8f95a3' : '#d8d3c6'; return p('M-85 -15 L-86 -28 Q-85 -35 -73 -36.4 L-56 -39 Q-40 -53 -20 -54.6 H6 Q22 -54 38 -39.6 L70 -36 Q85 -33 86 -23 V-13 Q86 -8 80 -8 H-80 Q-85 -8 -85 -15Z', c) + p('M-86 -27 Q0 -31 86 -25 V-13 Q86 -8 80 -8 H-80 Q-85 -8 -85 -15Z', t) + arch(-53, 13.4, -8) + arch(56, 13.4, -8) + shade('M-85 -17 H86 V-13 Q86 -8 80 -8 H-80 Q-85 -8 -85 -15Z', .2) + p('M-51 -39.4 Q-37 -51.6 -19 -52.4 H6 Q20 -52 33 -39.4Z', '#d9dee6') + win('M-47 -40.2 Q-35 -49.8 -19 -50 H-10 V-40.2Z') + win('M-6.4 -40.2 V-50 H6 Q18 -49.6 29 -40.2Z', 'M-1 -40.2 L8 -50 L14 -49 L5 -40.2Z') + rep(4, i => l(`M${-17 + i * 2.2} -49.4 V-41`, '#f1e6cf', 1.3, op(.7)))
+    + l('M-85 -27.4 Q0 -31 86 -25.4', '#eef1f4', 1.6) + shine('M-82 -32.6 Q-70 -35.6 -54 -36.4 H36 L69 -33.4 L66 -32.2 L36 -34.6 H-56 Q-70 -33.8 -81 -31Z', .34) + door('M-8.2 -50 V-13 M25 -39 V-28 Q25 -17 19 -13') + l('M-3 -33 h9 M-34 -33 h9', '#eef1f4', 1.6) + p('M27 -43.6 l8 -1 v5 h-7Z', '#d9dee6') + r(80, -30, 6, 15, '#e6eaef', 1) + rep(3, i => l(`M${81.4 + i * 1.7} -29 v13`, '#8a93a0', .8)) + slim('M69 -35 Q80 -33 83 -28 L70 -29.6Z', 'M-86 -31 Q-84 -34.6 -74 -35.4 L-73 -30.6 L-86 -28Z') + r(-87, -21, 4.6, 5.4, '#f4f4ee', .6) + wh(-53, 13.4, Object.assign(one ? { n: 5, rim: '#aeb4c0' } : { n: 16, rim: '#e6eaef' }, o.rim ? o : {})) + wh(56, 13.4, Object.assign(one ? { n: 5, rim: '#aeb4c0' } : { n: 16, rim: '#e6eaef' }, o.rim ? o : {})); },
+  old3: (c, o) => p('M-72 -15 V-34 L-69 -37 L-45 -38.6 L-34 -53 Q-32 -55.6 -28 -55.6 H6 Q10 -55.6 12.4 -53 L27 -38.6 L67 -36 Q72 -35.4 72 -30 V-13 Q72 -10 68 -10 H-68 Q-72 -10 -72 -15Z', c) + arch(-43, 11.6, -9) + arch(44, 11.6, -9) + shade('M-72 -18 H72 V-13 Q72 -10 68 -10 H-68 Q-72 -10 -72 -15Z', .18) + win('M-39 -39 L-30 -51 Q-29 -52 -27 -52 H-13 V-39Z') + win('M-9.6 -39 V-52 H5 Q8 -52 9.6 -50.4 L20 -39Z', 'M-5 -39 L4 -52 L8 -51.6 L0 -39Z') + l('M-71 -25 H71', BLK, 3) + l('M-71 -26.6 H71', '#e6eaef', .9) + shine('M-68 -34.6 H26 L66 -33 V-31.6 L26 -33 H-68Z', .34)
+    + door('M-11.4 -52 V-14 M17 -39 V-28 Q17 -19 12 -14') + l('M-6 -32 h8 M-32 -32 h8', BLK, 1.7) + p('M18 -43 l7 -1 v5 h-6Z', BLK) + r(68, -35, 4, 8, '#d9dee6', 1) + r(64, -34, 4.6, 6.4, '!#fff4c9', 1) + r(-73, -35, 4, 9, '!#ff4a40', 1) + r(-76, -17, 9, 4.4, '#c9ced6', 1) + r(67, -17, 9, 4.4, '#c9ced6', 1) + r(-74, -24, 4, 5.4, '#f4f4ee', .6) + wh(-43, 11.6, Object.assign({ n: 8, rim: '#d9dee6' }, o.rim ? o : {})) + wh(44, 11.6, Object.assign({ n: 8, rim: '#d9dee6' }, o.rim ? o : {}))
+});
 A.VM = M; A.VC = C;
 A.isMoto = k => !!M[k];
 // วาดรถหนึ่งคัน k รูปทรง c สี o = { rim, dirt }
 A.ride = (k, c, o) => { const w = M[k] ? 46 : 78; return e(0, 0, k === 'side' ? 70 : w, 4.6, '#1a1430', op(.2)) + (M[k] || C[k] || C.sedan)(c, o || {}); };
 const card = (vb, s, bg) => { A.setT('day', 'b'); return `<svg viewBox="${vb}" aria-hidden="true" class="vp">${bg ? bg : ''}${s()}</svg>`; };
 A.rideCard = function (k, c, o) { // ภาพในโชว์รูมหรือโรงรถ
-  o = o || {}; const m = !!M[k], W = 200, H = 116, s = m ? { adv: 1.24, cruise: 1.3, retro: 1.34 }[k] || 1.4 : 1.13, d = o.cd === undefined ? 100 : o.cd;
+  o = o || {}; const m = !!M[k], W = 200, H = 116, s = m ? { adv: 1.24, cruise: 1.3, retro: 1.34 }[k] || 1.4 : { exec: 1.05, lim: 1.05, low: 1.1 }[k] || 1.13, d = o.cd === undefined ? 100 : o.cd;
   return card(`0 0 ${W} ${H}`, () => { const wall = o.wall || '#e9e4da';
     return r(0, 0, W, H, wall) + r(0, 82, W, 34, dk(wall, .1)) + p(`M0 82 H${W} V86 H0Z`, dk(wall, .22)) + (o.lot ? rep(3, i => l(`M${20 + i * 64} 12 q32 12 64 0`, '#b9b1a0', 1)) + rep(15, i => p(`M${22 + i * 13} ${15 + (i % 5 === 2 ? 5 : i % 5 === 1 || i % 5 === 3 ? 4 : 1)} h7 l-3.5 8Z`, ['#d2473e', '#f2c230', '#3f8fc0'][i % 3])) : e(100, 98, 88, 12, lt(wall, .35)) + p('M52 0 L28 82 H172 L148 0Z', '#ffffff', op(.24)))
       + g(A.ride(k, c, o), k === 'side' ? 88 : 100, 102, k === 'side' ? 1.12 : k === 'food' ? 1 : s) + (d < 45 ? g(e(-20, -20, 9, 4, '#8a6a4a', op(.5)) + e(16, -16, 11, 4, '#8a6a4a', op(.45)) + e(34, -30, 6, 3, '#8a6a4a', op(.4)), 100, 102, s) : '') + (d > 88 ? g(l('M0 -5 V5 M-5 0 H5', '#ffffff', 1.6) + l('M12 7 v5 M9.5 9.5 h5', '#ffffff', 1.2), 174, 26) : ''); });
@@ -32638,6 +33227,7 @@ Object.assign(O, {
   surg: Object.assign({}, O.doctor, { t: '#4f9f94', bc: '#478f85', s: 1, x: 'watch', hat: 'surgc', hc: '#4f9f94', sh: '#e9efef' })
 });
 A.HAT.surgc = c => p('M-17.6 -103 C-20 -123 20 -123 17.6 -103 Q0 -110 -17.6 -103Z', c) + l('M-17 -103.6 Q0 -110.4 17 -103.6', dk(c, .2), 1.8);
+A.SC.sala = o => { const d = A.SC.pavil(o), f = x => typeof x === 'string' ? x.replace('ชมรมผู้สูงอายุ', 'ศาลาการเปรียญ') : x; return Object.assign({}, d, { b: f(d.b) }, d.f ? { f: f(d.f) } : {}); }; // ศาลาวัด ใช้โครงเดียวกับศาลาชมรม
 })(window.NNP);
 </script>
 <script>
@@ -33126,7 +33716,7 @@ const oldJob = act.job;
 Object.assign(act, {
   job(v) { const S = G.S, V = ui.itv; if (/^(police|soldier)/.test(v) || !G.itvGrp(v)) return oldJob(v); if (!(V && V.id === v && V.age === S.age && V.no === S.id)) ui.itv = G.itvMake(v); if (ui.itv) { G.snd('page'); show(1); } },
   itva(v) { if (!ui.itv) return; G.itvAns(ui.itv, +v); const s = ui.itv.q[ui.itv.i].a[+v][1]; G.snd(s > 0 ? 'coin' : s < 0 ? 'bad' : 'tick'); show(); G.flushAch(); }, itvnext() { if (!ui.itv) return; ui.itv.i++; ui.itv.pick = null; show(); }, itvend() { fin(G.itvAdd(ui.itv)); }, itvskip() { fin(0); },
-  quit() { G.sure('quit', () => { const r = G.leaveJob(); G.snd('page'); if (r) G.tabDone('ออกจากงานแล้ว', r); else re(); }); },
+  quit() { const S = G.S; if (ui.sure !== 'quit' && G.CV.wf() && S.job && JB[S.job.id].pen === 'gov') G.toast('ออกแล้วสิทธิรักษาหายทั้งบ้าน', 'หนี้ค่ารักษาจะตามมาราว ' + G.baht(G.CV.wfBill()) + ' บาท'); G.sure('quit', () => { const r = G.leaveJob(); G.snd('page'); if (r) G.tabDone('ออกจากงานแล้ว', r); else re(); }); },
   ub() { const r = G.ubTake(); if (r) { G.snd('coin'); G.tabDone('ขึ้นทะเบียนว่างงาน', r); } }, m39(v) { G.setM39(+v); G.snd('tick'); re(); }, pfr(v) { G.S.pfr = +v; G.snd('tick'); re(); }, nsr(v) { G.S.nsr = +v; G.snd('tick'); re(); },
   sms(v) { const n = G.SML[v].n, r = G.smStart(v); if (r) { G.snd('good'); G.tabDone(n, r); } }, smx(v) { if (G.smStop(v)) { G.snd('page'); G.toast('เลิก' + G.SML[v].n + 'แล้ว'); re(); } },
   learn(v) { const r = G.learn(v); if (r) { G.snd(r.ok ? 'good' : 'bad'); G.tabDone(r.ok ? 'ได้ใบประกาศ' + G.SKL[v].n : 'ยังเรียนไม่จบ', r); } },
@@ -33720,7 +34310,7 @@ function over() {
   o.push(`<div class="sec"><h3>นิสัยการใช้</h3><p class="lb" style="margin-top:4px">กินอยู่แบบไหน</p>${seg('lf', [[0, 'ประหยัด'], [1, 'พอดี'], [2, 'ตามใจ']], S.lf, 'การกินอยู่')}<p class="lb">ส่งให้พ่อแม่</p>${seg('give', [[0, 'ไม่ส่ง'], [1, 'นิดหน่อย'], [2, 'พอควร'], [3, 'เยอะ']], S.give, 'ส่งเงินให้พ่อแม่')}</div>`);
   o.push(G.wkPlan());
   const inv = Object.keys(G.INVS).filter(w => G.canInv(w) || S.inv[w] > 0); if (inv.length) o.push(`<div class="sec"><h3>เก็บเงินไว้กับอะไร</h3>${inv.map(w => { const v = G.invVal(w), q = S.inv[w]; return `<div class="it"><div><h4>${esc(G.INVN[w])}</h4><p>${esc(G.INVS[w].d)}</p></div><div style="text-align:right"><b>${v ? baht(v) : '0'}</b>${q && /gold|land/.test(w) ? `<p>${(+q.toFixed(2))} ${w === 'gold' ? 'บาททอง' : 'ไร่'}</p>` : ''}</div><div class="row wide">${bt('inv', w + ':.25', 'ซื้อ 1 ใน 4', S.cash < 40 * k() ? ' ' : '')}${bt('inv', w + ':.6', 'ซื้อเกินครึ่ง', S.cash < 40 * k() ? ' ' : '')}${v > 1 ? bt('div', w + ':.5', 'ขายครึ่งหนึ่ง') + bt('div', w + ':1', 'ขายหมด') : ''}</div></div>`; }).join('')}</div>`);
-  const ds = Object.keys(D).filter(d => D[d] > 0), lm = G.loanMax(), sm = G.sharkMax(); if (S.age >= 18) o.push(`<div class="sec"><h3>หนี้ <span>${ds.length ? baht(G.debtSum()) : 'ไม่มีเลย'}</span></h3>${ds.map(d => `<div class="it"><div><h4>หนี้${esc(G.DEBTN[d])}</h4><p>${{ stu: 'ดอกเบี้ยร้อยละ 1 ต่อปี', card: 'ดอกเบี้ยร้อยละ 16 ต่อปี', loan: 'ดอกเบี้ยร้อยละ 7 ต่อปี', shark: 'ดอกเบี้ยครึ่งหนึ่งของเงินต้นทุกปี เงินต้นไม่ลด', house: 'ดอกเบี้ยร้อยละ 5.5 ต่อปี', car: 'ดอกเบี้ยร้อยละ 5 ต่อปี' }[d]}</p></div><b>${baht(D[d])}</b><div class="row wide">${bt('rep', d + ':.5', 'คืนครึ่งหนึ่ง', S.cash < D[d] / 2 ? 'เงินไม่พอ' : '')}${bt('rep', d + ':1', 'ปิดหนี้', S.cash < D[d] ? 'เงินไม่พอ' : '')}</div></div>`).join('')}<div class="row" style="margin-top:8px">${lm > 1000 ? bt('bor', 'loan', 'กู้ในระบบ ' + baht(r2(lm / 2))) : ''}${sm > 1000 * k() ? bt('bor', 'shark', 'กู้นอกระบบ ' + baht(r2(sm / 2))) : ''}</div></div>`);
+  const ds = Object.keys(D).filter(d => D[d] > 0), lm = G.loanMax(), sm = G.sharkMax(); if (S.age >= 18) o.push(`<div class="sec"><h3>หนี้ <span>${ds.length ? baht(G.debtSum()) : 'ไม่มีเลย'}</span></h3>${ds.map(d => `<div class="it"><div><h4>หนี้${esc(G.DEBTN[d])}</h4><p>${{ stu: 'ดอกเบี้ยร้อยละ 1 ต่อปี', card: 'ดอกเบี้ยร้อยละ 16 ต่อปี', loan: 'ดอกเบี้ยร้อยละ 7 ต่อปี', shark: 'ดอกเบี้ยครึ่งหนึ่งของเงินต้นทุกปี เงินต้นไม่ลด', house: 'ดอกเบี้ยร้อยละ 5.5 ต่อปี', car: 'ดอกเบี้ยร้อยละ 5 ต่อปี', med: 'ค้างโรงพยาบาล ผ่อนได้ ไม่มีดอกเบี้ย' }[d]}</p></div><b>${baht(D[d])}</b><div class="row wide">${bt('rep', d + ':.5', 'คืนครึ่งหนึ่ง', S.cash < D[d] / 2 ? 'เงินไม่พอ' : '')}${bt('rep', d + ':1', 'ปิดหนี้', S.cash < D[d] ? 'เงินไม่พอ' : '')}</div></div>`).join('')}<div class="row" style="margin-top:8px">${lm > 1000 ? bt('bor', 'loan', 'กู้ในระบบ ' + baht(r2(lm / 2))) : ''}${sm > 1000 * k() ? bt('bor', 'shark', 'กู้นอกระบบ ' + baht(r2(sm / 2))) : ''}</div></div>`);
   if (S.age >= 20) o.push(`<div class="sec"><h3>หวย</h3><p class="lead">ใบละ ${G.lotPrice()} บาท โอกาสถูกเลขท้ายสองตัวต่อใบคือ 1 ใน 100${S.lot ? ' ซื้อมาแล้ว ' + S.lot.n + ' ใบทั้งชีวิต' : ''}</p><div class="row" style="margin-top:8px">${bt('lot', '', 'เลือกเลขที่แผง', S.acts.lotto ? 'ปีนี้ซื้อแล้ว' : S.cash < G.lotPrice() ? 'เงินไม่พอ' : '')}</div></div>`);
   return o.join('');
 }
@@ -33735,7 +34325,7 @@ function car() {
     const w = S.ap < 1 ? 'แรงหมด' : S.rgc === 'abroad' ? 'รอกลับไทยก่อน' : ''; o.push(`<button class="ch" data-a="trip" data-v="${L[0].i}" ${w ? 'disabled' : ''} style="margin-top:10px">ขับออกไปเที่ยว<small>${w || `ใช้หนึ่งแรง เลือกเส้นทางกับคนนั่งข้าง ไปมาแล้ว ${Object.keys(S.rts).length} จาก ${G.ROUTE.length} เส้น`}</small></button>`);
   } else o.push(`<p class="lead" style="margin-top:12px">ที่จอดหน้าบ้านยังว่าง มีแต่แมวส้มของข้างบ้านมานอนจองไว้</p>`);
   o.push(licRow());
-  const ms = G.vList(t); o.push(`<div class="sec"><h3>โชว์รูม</h3>${G.chips('vt', [['m', 'มอเตอร์ไซค์'], ['c', 'รถยนต์กับกระบะ']], t, 'ประเภทรถ')}<div class="cg">${ms.map(m => { const M = VEH[m], p = G.vOffer(m), why = G.vWhy(m, 'cash', p), wl = why && G.vWhy(m, 'loan', p); return `<button class="cc ${why && wl ? 'no' : ''}" data-a="vsh" data-v="${m}">${rideM(m, M.cs[(S.age + hash(m)) % M.cs.length])}<b>${esc(M.n)}</b><span>${baht(p)}</span>${why && !wl ? '<small>ผ่อนได้</small>' : ''}</button>`; }).join('')}</div></div>`);
+  const ms = G.vList(t); o.push(`<div class="sec"><h3>โชว์รูม</h3>${G.chips('vt', [['m', 'มอเตอร์ไซค์'], ['c', 'รถทั่วไป'], ['x', 'รถหรู']], t, 'ประเภทรถ')}<div class="cg">${ms.map(m => { const M = VEH[m], p = G.vOffer(m), why = G.vWhy(m, 'cash', p), wl = why && G.vWhy(m, 'loan', p); return `<button class="cc ${why && wl ? 'no' : ''}" data-a="vsh" data-v="${m}">${rideM(m, M.cs[(S.age + hash(m)) % M.cs.length])}<b>${esc(M.n)}</b><span>${baht(p)}</span>${why && !wl ? '<small>ผ่อนได้</small>' : ''}</button>`; }).join('')}</div></div>`);
   if (G.S.rgc !== 'abroad') o.push(`<button class="ch" data-a="used" style="margin-top:16px">เต็นท์รถมือสองหน้าอำเภอ<small>ปีนี้มีสี่คัน ราคาดี สภาพต้องดูเอง</small></button>`);
   return o.join('');
 }
@@ -34208,7 +34798,7 @@ const A = G.art, ui = G.ui, act = G.actions, esc = G.esc, T = s => esc(G.tx(s)),
 SG.head = e => { const o = SG.of(e.id); if (!o || !o[0]) return ''; const h = (G.S.sg.h[o[0].id] || []), done = ui.ph === 'res', pv = h[h.length - (done ? 2 : 1)]; return `<div class="sgh"><p><b>${esc(o[0].n)}</b> <span>ตอนที่ ${o[1]} จาก ${o[0].len}</span></p><i class="sgb" aria-hidden="true">${Array.from({ length: o[0].len }, (_, i) => `<u class="${i < o[1] ? 'on' : ''}"></u>`).join('')}</i>${pv && !done ? `<p class="sm">ความเดิม ${esc(pv[1])}</p>` : ''}</div>`; };
 SG.foot = e => { const o = SG.of(e.id); if (!o || !o[0]) return ''; return `<p class="sgend">${o[1] >= o[0].len ? 'จบเรื่อง' + esc(o[0].n) : 'เรื่องนี้ยังไม่จบ'}</p>`; };
 SG.box = () => { const L = SG.live().filter(c => c.i > 0); if (!L.length) return ''; return `<div class="sec"><h3>เรื่องที่ยังไม่จบ</h3>${L.map(c => `<button class="sgl" data-a="ov" data-v="sagas"><b>${esc(c.d.n)}</b><span>${c.i} จาก ${c.d.len} ตอน</span><small>${esc(SG.last(c.id))}${c.fit ? '' : ' พักไว้จนกว่าจะกลับไปทำงานเดิม'}</small></button>`).join('')}</div>`; };
-const KN = { pm: 'นายกรัฐมนตรี', soldier: 'ทหาร', police: 'ตำรวจ', life: 'ชีวิต', doctor: 'หมอ', gov: 'ปลัดอำเภอ', engineer: 'วิศวกร', teacher: 'ครู', law: 'กฎหมาย' };
+const KN = { pm: 'นายกรัฐมนตรี', soldier: 'ทหาร', police: 'ตำรวจ', life: 'ชีวิต', doctor: 'หมอ', gov: 'ปลัดอำเภอ', engineer: 'วิศวกร', teacher: 'ครู', monk: 'พระ', law: 'กฎหมาย' };
 G.OV.sagas = () => { const g = G.S && G.S.sg, ids = g ? Object.keys(g.h) : []; if (!ids.length) return ['เรื่องยาวของชีวิตนี้', '<p style="margin-top:14px">ยังไม่มีเรื่องยาวเริ่ม พออายุยี่สิบขึ้นไป เรื่องหนึ่งจะเริ่มเอง แล้วเดินต่อปีละตอน คนที่เป็นทหาร ตำรวจ หรือนายกฯ จะมีเรื่องของงานตัวเองเพิ่มอีก</p>']; return ['เรื่องยาวของชีวิตนี้', ids.reverse().filter(id => G.SAGAX[id]).map(id => { const d = G.SAGAX[id], end = id in g.dn; return `<div class="sec"><h3>${esc(d.n)}</h3><p class="sm">${KN[d.k]} ${end ? 'จบแล้วตอนอายุ ' + g.dn[id] : 'ถึงตอนที่ ' + g.h[id].length + ' จาก ' + d.len}</p><ol class="sgt">${g.h[id].map(x => `<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('')}</ol></div>`; }).join('')]; };
 
 // ---------- มีอะไรใหม่ ----------
@@ -34242,7 +34832,7 @@ Object.assign(act, {
 (function (G) {
 const ui = G.ui, act = G.actions, esc = G.esc, baht = G.baht, bt = G.bt, seg = G.seg, C = G.CV, mini = G.mini, R = G.R, $ = s => document.querySelector(s);
 const it = (h, p, b) => `<div class="it"><div><h4>${h}</h4><p>${p}</p></div>${b || ''}</div>`, cv = () => G.S.crr;
-const no = t => `<span class="no">${esc(t)}</span>`, SHORT = /^(ผ่านแล้ว|จบแล้ว|ปีนี้|แรงหมด|เงินไม่พอ|เป็นอยู่แล้ว|มีใบ|กำลังเรียน)/;
+const no = t => `<span class="no">${esc(t)}</span>`, SHORT = /^(ผ่านแล้ว|จบแล้ว|ปีนี้|แรงหมด|เงินไม่พอ|เป็นอยู่แล้ว|มีใบ|ย้ายสิทธิแล้ว|กำลังเรียน)/;
 const xb = (key, arg, n) => { const w = C.why(key, 0, arg); return w && !SHORT.test(w) ? '' : bt('cvx', key + (arg ? ':' + arg : ''), n || 'สอบ', w); }, need = (key, arg) => { const w = C.why(key, 1, arg); return w && !SHORT.test(w) ? '<br>ยังขาด ' + esc(w) : ''; };
 const fee = key => { const f = C.fee(key); return f ? ' ค่าสมัคร ' + baht(f) : ''; };
 const mark = (ok, t) => `<li class="${ok === 2 ? 'dn' : ok ? 'now' : ''}">${t}</li>`;
@@ -34307,15 +34897,26 @@ function tch() {
   if (!c.tl && !C.why('tch1', 1) || c.tl && !C.why('tch2', 1) || !C.why('tch3', 1)) o.push(study()); return o.join('');
 }
 
-// ---------- สวัสดิการรักษาพยาบาล ----------
-function wel() {
-  const S = G.S, w = cv().wf; if (!C.wf()) return ''; const L = C.wfMem(), off = L.filter(m => !m.on), on = L.filter(m => m.on);
-  return `<div class="sec"><h3>รักษาฟรีทั้งบ้าน</h3><p class="sm">สิทธิข้าราชการใช้กับตัวเอง พ่อแม่ คู่สมรสที่จดทะเบียน และลูกสามคนแรกที่อายุไม่ถึง 20 ${S.pens > 0 && !(S.job && G.JOBS[S.job.id].pen === 'gov') ? 'รับบำนาญอยู่ สิทธิยังอยู่ตลอดชีวิต' : 'รับบำนาญแล้วสิทธิยังอยู่'}</p>${it('ตัวคุณเอง', 'ค่ายาค่าหมอเบิกได้ทั้งหมด', no('มีสิทธิแล้ว'))}${L.map(m => it(esc(m.n + (m.id === 'pa' || m.id === 'ma' ? '' : ' ' + m.nk)), 'อายุ ' + m.age + (m.on ? ' ค่ารักษาเบิกได้' : ' ยังจ่ายเองอยู่'), m.on ? no('มีสิทธิแล้ว') : bt('cvwf', m.id, 'ให้สิทธิ'))).join('')}${off.length > 1 ? `<div class="row" style="margin-top:12px">${bt('cvwf', 'all', 'ให้สิทธิทุกคน')}</div>` : ''}${on.length ? it('พาทั้งบ้านไปตรวจสุขภาพ', 'ปีละครั้ง ไม่ใช้แรง เจอโรคเร็ว อยู่ด้วยกันนานขึ้น', bt('cvck', '', 'พาไป', S.acts.wfc ? 'ปีนี้ไปแล้ว' : '')) : ''}${w.sv ? `<p class="sm">ถึงวันนี้เบิกไปแล้วราว ${baht(G.round2(w.sv * G.k()))} บาท คิดเป็นเงินปีนี้</p>` : ''}</div>`;
+// ---------- พระ ----------
+function mnk() {
+  const S = G.S, n = cv().nk || 0, j = S.job, o = [`<p class="sm">บวชมา ${j.y} พรรษา ถ้าลาสิกขาแล้วกลับมาบวชใหม่ ต้องนับพรรษาหนึ่งและเริ่มจากพระบวชใหม่</p><ol class="lad">${[1, 2, 3].map(i => mark(n >= i ? 2 : n === i - 1 ? 1 : 0, C.NK[i] + ['', '', ' ใช้ขึ้นเป็นเจ้าอาวาส', ' ใช้ขึ้นเป็นเจ้าคณะตำบล'][i])).join('')}</ol>`];
+  if (n < 3) { o.push(it('สอบ' + C.NK[n + 1], ['ข้อเขียนห้าข้อ', 'ข้อเขียนกับเรื่องในวัด', 'ข้อเขียน เรื่องในวัด และปากเปล่า'][n] + ' ไม่มีค่าสมัคร' + need('nak'), C.why('nak', 1) ? '' : xb('nak'))); if (!C.why('nak', 1)) o.push(study()); } return o.join('');
 }
-const TT = { law: 'เส้นทางกฎหมาย', gov: 'เส้นทางสายปกครอง', med: 'เรียนเฉพาะทาง', tch: 'เส้นทางครู', eng: 'สาขาและใบอนุญาต' };
+
+// ---------- สวัสดิการรักษาพยาบาล ----------
+function gone() { // ออกจากราชการมาแล้ว
+  const S = G.S, w = cv().wf, d = S.debt.med || 0, m = (w.was || []).length, b = C.btWhy();
+  return `<div class="sec"><h3>สิทธิรักษาหมดแล้ว</h3><p class="sm">พ้นราชการตอนอายุ ${w.out} สิทธิของคุณ${m ? 'กับคนในบ้านอีก ' + m + ' คน' : ''}หายพร้อมกันวันนั้น ค่ารักษาทุกครั้งต้องจ่ายเอง ถ้ากลับเข้ารับราชการ ต้องให้สิทธิใหม่ทีละคน</p>${it('หนี้ค่ารักษา', d ? 'ค้างอยู่ ' + baht(d) + ' บาท จ่ายก้อนใหญ่ได้ในหน้าเงิน' : 'จ่ายครบแล้ว', '')}${it('ย้ายสิทธิไปใช้บัตรทอง', w.bt ? 'ใช้สิทธิที่โรงพยาบาลใกล้บ้าน ค่ารักษาส่วนที่ค้างเพิ่มเหลือหนึ่งในห้า' : 'ไม่เสียเงิน ค่ารักษาที่ค้างเพิ่มแต่ละปีจะเหลือหนึ่งในห้า หนี้เก่ายังอยู่', bt('cvbt', '', 'ย้ายสิทธิ', b))}</div>`;
+}
+function wel() {
+  const S = G.S, w = cv().wf; if (C.wfGone()) return gone(); if (!C.wf()) return ''; const L = C.wfMem(), off = L.filter(m => !m.on), on = L.filter(m => m.on);
+  return `<div class="sec"><h3>รักษาฟรีทั้งบ้าน</h3><p class="sm">สิทธิข้าราชการใช้กับตัวเอง พ่อแม่ คู่สมรสที่จดทะเบียน และลูกสามคนแรกที่อายุไม่ถึง 20 ${S.pens > 0 && !(S.job && G.JOBS[S.job.id].pen === 'gov') ? 'รับบำนาญอยู่ สิทธิยังอยู่ตลอดชีวิต' : 'อยู่จนเกษียณรับบำนาญ สิทธิยังอยู่'}</p>${S.job && G.JOBS[S.job.id].pen === 'gov' ? `<p class="wfw">ลาออกหรือถูกให้ออกเมื่อไร สิทธิทั้งหมดหายทันที และมีหนี้ค่ารักษาตามมาราว ${baht(C.wfBill())} บาท</p>` : ''}${it('ตัวคุณเอง', 'ค่ายาค่าหมอเบิกได้ทั้งหมด', no('มีสิทธิแล้ว'))}${L.map(m => it(esc(m.n + (m.id === 'pa' || m.id === 'ma' ? '' : ' ' + m.nk)), 'อายุ ' + m.age + (m.on ? ' ค่ารักษาเบิกได้' : ' ยังจ่ายเองอยู่'), m.on ? no('มีสิทธิแล้ว') : bt('cvwf', m.id, 'ให้สิทธิ'))).join('')}${off.length > 1 ? `<div class="row" style="margin-top:12px">${bt('cvwf', 'all', 'ให้สิทธิทุกคน')}</div>` : ''}${on.length ? it('พาทั้งบ้านไปตรวจสุขภาพ', 'ปีละครั้ง ไม่ใช้แรง เจอโรคเร็ว อยู่ด้วยกันนานขึ้น', bt('cvck', '', 'พาไป', S.acts.wfc ? 'ปีนี้ไปแล้ว' : '')) : ''}${w.sv ? `<p class="sm">ถึงวันนี้เบิกไปแล้วราว ${baht(G.round2(w.sv * G.k()))} บาท คิดเป็นเงินปีนี้</p>` : ''}</div>`;
+}
+const TT = { law: 'เส้นทางกฎหมาย', gov: 'เส้นทางสายปกครอง', med: 'เรียนเฉพาะทาง', tch: 'เส้นทางครู', mnk: 'ทางธรรม', eng: 'สาขาและใบอนุญาต' };
 G.cvPanel = function () {
   const S = G.S; if (!S || !S.crr || S.age < 18 || G.inCadet()) return ''; const j = S.job, o = [], sec = (k, h, op) => `<div class="sec"><details data-cv="${k}" ${(ui.cvo || {})[k] === undefined ? op ? 'open' : '' : ui.cvo[k] ? 'open' : ''}><summary><h3>${TT[k]}</h3></summary>${h}</details></div>`;
   if (j && j.id === 'gov') o.push(sec('gov', gov(), 1)); if (j && j.id === 'doctor') o.push(sec('med', med(), !cv().sp && j.lv > 0 && !C.why('med', 1) || cv().pick || cv().res)); if (j && j.id === 'engineer') o.push(sec('eng', eng(), 1));
+  if (j && j.id === 'monk') o.push(sec('mnk', mnk(), (cv().nk || 0) < 3));
   if (j && j.id === 'teacher' && j.lv < 6 || !j && G.hasMaj('edu') && !G.inSchool() && S.age < 51) o.push(sec('tch', tch(), 1));
   if (C.law() && S.age < 61 && !G.inSchool() && !(j && /^(judge|prosec|politic|monk)$/.test(j.id) && j.id !== 'judge' && j.id !== 'prosec')) o.push(sec('law', law(), !j || j.id === 'lawyer'));
   o.push(wel()); return o.join('');
@@ -34345,7 +34946,7 @@ Object.assign(act, {
   cxz: on(m => { if (m.st === 'end') mini.end(m.win); }),
   cvx(v) { const [k, a] = v.split(':'); if (C.go(k, a)) { G.snd('page'); G.advance(); } },
   cvst() { const r = C.study(); fin(r && Object.assign(r, { n: 'ติวก่อนสอบ' })); }, cvbar() { const r = C.barOn(); fin(r && Object.assign(r, { n: 'สมัครเรียนเนติบัณฑิต' })); }, cvyr() { const r = C.yearOn(); fin(r && Object.assign(r, { n: 'เริ่มฝึกงานเพื่อตั๋วปี' })); },
-  cvwf(v) { const r = C.wfAdd(v); fin(r && Object.assign(r, { n: 'ให้สิทธิรักษาพยาบาล' })); }, cvck() { const r = C.wfCheck(); fin(r && Object.assign(r, { n: 'พาทั้งบ้านไปตรวจสุขภาพ' })); },
+  cvbt() { const r = C.btOn(); fin(r && Object.assign(r, { n: 'ย้ายสิทธิรักษา' })); }, cvwf(v) { const r = C.wfAdd(v); fin(r && Object.assign(r, { n: 'ให้สิทธิรักษาพยาบาล' })); }, cvck() { const r = C.wfCheck(); fin(r && Object.assign(r, { n: 'พาทั้งบ้านไปตรวจสุขภาพ' })); },
   cvms() { const S = G.S; if (C.msWhy()) return; const f = G.round2(G.ACT.a_master.cost * G.k()); S.ap--; S.cash -= f; const chips = [{ n: 'ค่าเรียน', v: '−' + baht(f), m: 1, bad: 1 }].concat(G.fx(['school:mst', 'str+7', 'wit+4'])); fin({ n: 'เรียนต่อปริญญาโท', x: ['อาจารย์ถามว่าอยากบริหารโรงเรียนแบบไหน คุณตอบว่าแบบที่เด็กไม่ต้องกลัวห้องผู้อำนวยการ ท่านจดไว้เป็นหัวข้อวิทยานิพนธ์ให้เลย'], chips }); },
   cvpk(v) { if (C.specPick(v)) { G.snd('good'); G.save(); ui.render({ top: false }); } }, cvac(v) { if (C.acSet(+v)) { G.snd('tick'); G.save(); ui.render({ top: false }); } }
 });
@@ -34430,7 +35031,7 @@ AD.job = function (id, lv, u) {
     if (id === 'police') { if (!S.job || S.job.id !== 'police' || S.pol.u !== u) { G.POL.join('ext', u, lv, ch); const L = G.pvFor(u, lv); if (L.length) G.POL.land(L.includes(S.cpv) ? S.cpv : R.pick(L), ch); } else G.promote(lv - S.job.lv, ch); }
     else if (id === 'soldier') { if (!S.job || S.job.id !== 'soldier' || !S.mil || S.mil.u !== u) { if (lv > 6) S.fl.cadet = S.fl.cadet || S.age; G.MIL.join(lv > 6 ? 'cad' : 'nc' + G.MU[u].b, G.MU[u].b, u, lv, ch); const L = G.mvFor(u, lv); if (L.length) G.MIL.land(L.includes(S.cpv) ? S.cpv : R.pick(L), ch); } else G.promote(lv - S.job.lv, ch); }
     else if (id === 'politic') { const p = PL.st(); if (!p.p) p.p = Object.keys(G.PTY)[0]; p.k = lv > 4 ? 'mp' : ['lc', 'lc', 'pc', 'lm', 'px'][lv]; p.sy = G.yr() - 1; p.w = Math.max(1, p.w || 0); if (lv === 7 || lv === 8) p.min = p.min || Object.keys(G.MIN7)[0]; if (lv === 11) { p.led = 1; p.k = 'pl'; if (!S.job || S.job.id !== 'politic') PL.lvTo(5); PL.toPM(ch, [p.p, ...Object.keys(G.PTY).filter(x => x !== p.p && x !== 'own').slice(0, 3)]); } else PL.lvTo(lv, ch); }
-    else { if (id === 'doctor' && lv > 3 && !S.crr.sp) S.crr.sp = 'int'; if (id === 'gov' && lv > 3 && !S.crr.tr) S.crr.tr = 'p'; if (id === 'lawyer' && lv && !S.crr.tk) { S.crr.tk = 'rn'; S.crr.tka = S.age; } if (id === 'teacher' && lv && !S.crr.tl) S.crr.tl = S.age; if (S.job && S.job.id === id) G.promote(lv - S.job.lv, ch); else G.setJob(id, lv, ch); }
+    else { if (id === 'doctor' && lv > 3 && !S.crr.sp) S.crr.sp = 'int'; if (id === 'gov' && lv > 3 && !S.crr.tr) S.crr.tr = 'p'; if (id === 'lawyer' && lv && !S.crr.tk) { S.crr.tk = 'rn'; S.crr.tka = S.age; } if (id === 'monk' && lv > 1) S.crr.nk = Math.max(S.crr.nk || 0, lv > 2 ? 3 : 2); if (id === 'teacher' && lv && !S.crr.tl) S.crr.tl = S.age; if (S.job && S.job.id === id) G.promote(lv - S.job.lv, ch); else G.setJob(id, lv, ch); }
   });
   if (S.job) S.job.p = Math.max(S.job.p, 60); delete S.fl.retired; return !!S.job && S.job.id === id && S.job.lv === lv;
 };
@@ -34458,7 +35059,7 @@ const F = {
   edu: S => {
     if (S.age < 15 || G.inCadet()) return '<p style="margin-top:14px">ปรับวุฒิได้หลังอายุ 15 และต้องไม่ได้เรียนโรงเรียนทหารหรือตำรวจอยู่</p>'; const D = ui.ade = ui.ade && ui.ade.n === S.id ? ui.ade : { n: S.id, lv: S.ed.lv, mj: S.ed.major || 'law', br: S.ed.br || 'civ' }, c = S.crr;
     return `<p style="margin-top:12px">ตอนนี้${esc(G.eduName())}${S.ed.major && S.ed.lv > 4 ? ' ' + esc(G.majName()) : ''}</p>${sel('elv', G.EDN.map((n, i) => [i, n]), D.lv, 'วุฒิ')}${D.lv > 4 ? sel('emj', Object.keys(G.MAJ).map(m => [m, G.MAJ[m].n]), D.mj, 'คณะ') : ''}${D.lv > 4 && D.mj === 'eng' ? sel('ebr', Object.keys(G.EBR).map(b => [b, G.EBR[b].n]), D.br, 'สาขาวิศวกรรม') : ''}${row([b2('edu', 'ใช้วุฒินี้'), b2('gpa', 'เกรด 4.00', S.ed.gpa >= 4), b2('dual', 'เพิ่มวุฒินิติศาสตร์', S.ed.m2 === 'law' || S.ed.major === 'law' || S.ed.lv < 5)])}
-    <div class="sec"><h3>ใบอนุญาตและสนามสอบ</h3>${row([b2('tk', c.tk ? 'มีตั๋วทนายแล้ว' : 'ใบอนุญาตว่าความ', c.tk), b2('neti', c.bar && c.bar.dn ? 'จบเนติฯ แล้ว' : 'เนติบัณฑิต', c.bar && c.bar.dn), b2('lx', 'ประสบการณ์กฎหมายครบ', (c.lx || 0) >= 2), b2('tl', c.tl ? 'มีใบครูแล้ว' : 'ใบประกอบวิชาชีพครู', c.tl), b2('lic', c.lic >= 3 ? 'วุฒิวิศวกรแล้ว' : 'ใบวุฒิวิศวกร', c.lic >= 3)])}${sel('sp', [['', 'ยังไม่จบเฉพาะทาง'], ...Object.keys(G.SPEC).map(x => [x, G.SPEC[x].n])], c.sp || '', 'แพทย์เฉพาะทาง')}${sel('tr', [['p', 'ส่วนภูมิภาค'], ['c', 'ส่วนกลาง']], c.tr || 'p', 'ทางสายปกครอง')}</div>`;
+    <div class="sec"><h3>ใบอนุญาตและสนามสอบ</h3>${row([b2('tk', c.tk ? 'มีตั๋วทนายแล้ว' : 'ใบอนุญาตว่าความ', c.tk), b2('neti', c.bar && c.bar.dn ? 'จบเนติฯ แล้ว' : 'เนติบัณฑิต', c.bar && c.bar.dn), b2('lx', 'ประสบการณ์กฎหมายครบ', (c.lx || 0) >= 2), b2('tl', c.tl ? 'มีใบครูแล้ว' : 'ใบประกอบวิชาชีพครู', c.tl), b2('nk', c.nk >= 3 ? 'นักธรรมเอกแล้ว' : 'นักธรรมเอก', c.nk >= 3), b2('lic', c.lic >= 3 ? 'วุฒิวิศวกรแล้ว' : 'ใบวุฒิวิศวกร', c.lic >= 3)])}${sel('sp', [['', 'ยังไม่จบเฉพาะทาง'], ...Object.keys(G.SPEC).map(x => [x, G.SPEC[x].n])], c.sp || '', 'แพทย์เฉพาะทาง')}${sel('tr', [['p', 'ส่วนภูมิภาค'], ['c', 'ส่วนกลาง']], c.tr || 'p', 'ทางสายปกครอง')}</div>`;
   },
   ppl: S => { const L = [['pa', 'พ่อ'], ['ma', 'แม่'], ['gm', 'ยาย']].filter(([x]) => S.P[x]); return `<div class="sec"><h3>ความสัมพันธ์</h3>${row([b2('love', 'ทุกคนรักเราเต็มร้อย')])}</div><div class="sec"><h3>ครอบครัว</h3>${L.map(([x, n]) => `<div class="it"><div><h4>${n}</h4><p>${S.P[x].a ? 'อายุ ' + G.pAge(S.P[x]) + ' ความสัมพันธ์ ' + Math.round(S.P[x].c) : 'จากไปแล้ว'}</p></div>${S.P[x].a ? '' : b2('rev:' + x, 'ให้กลับมา')}</div>`).join('')}${S.age < 18 ? '' : row([b2('date', G.alive('sp') ? 'มี' + S.P.sp.nk + 'อยู่แล้ว' : 'ได้แฟนทันที', G.alive('sp')), b2('wed', S.love_st === 'mar' ? 'แต่งงานแล้ว' : 'แต่งงานเลย', !G.alive('sp') || S.love_st === 'mar'), b2('baby', 'มีลูกเพิ่มหนึ่งคน', !G.alive('sp') || S.kids.length > 7)])}</div>`; },
   own: S => { if (S.age < 15) return '<p style="margin-top:14px">เสกของได้ตั้งแต่อายุ 15</p>'; const D = ui.ado = ui.ado || { v: Object.keys(G.VEH)[0], h: Object.keys(G.HSE)[0] }; return `<div class="sec"><h3>รถ ${S.veh.length} คัน</h3>${sel('ov', Object.keys(G.VEH).map(v => [v, G.VEH[v].n]), D.v, 'รุ่น')}${row([b2('veh', 'ได้คันนี้', S.veh.length > 8)])}</div><div class="sec"><h3>บ้าน ${S.prp.length} หลัง</h3>${sel('oh', Object.keys(G.HSE).map(h => [h, G.HSE[h].n]), D.h, 'แบบ')}${row([b2('hse', 'ได้หลังนี้ที่' + S.cpv, S.prp.length > 8 || !G.PVN[S.cpv])])}</div><div class="sec"><h3>ทองและที่ดิน</h3>${row([b2('gold', 'ทองคำ +10 บาท'), b2('land', 'ที่ดิน +10 ไร่')])}</div>`; }
@@ -34475,7 +35076,7 @@ const DO = {
   full() { const S = S_(); ST.forEach(([w]) => { S.st[w] = full; }); S.fame = full; S.str = 0; return 'เต็มทุกค่าแล้ว'; }, heal() { S_().cond = []; return 'หายทุกโรคแล้ว'; }, luck() { S_().luck = 3; return 'ดวงดีสุดแล้ว'; }, ap() { const S = S_(); S.ap = G.apMax(); S.acts = {}; return 'เติมแรงกับเวลาว่างแล้ว'; }, god() { const S = S_(); S.god = S.god ? 0 : 1; return S.god ? 'อมตะแล้ว จนกว่าจะปิด' : 'กลับมาเป็นคนธรรมดา'; }, age(v) { AD.age(S_().age + +v); return 'อายุ ' + S_().age + ' ปี'; },
   job() { const D = ui.adj; return AD.job(D.id, +D.lv, D.u) ? 'แต่งตั้งเป็น' + G.asp(G.jobName()) + 'แล้ว' : 'แต่งตั้งไม่ได้'; }, perf() { S_().job.p = 100; return 'ผลงานเต็มแล้ว'; }, jup() { const j = S_().job, L = levels(j.id, j.id === 'soldier' ? S_().mil.u : null).map(l => l[0]), n = L[L.indexOf(j.lv) + 1]; if (n === undefined) return 'สูงสุดแล้ว'; AD.job(j.id, n, j.id === 'police' ? S_().pol.u : S_().mil && S_().mil.u); ui.adj = null; return 'เลื่อนเป็น' + G.asp(G.jobName()); }, jdn() { const j = S_().job, L = levels(j.id, j.id === 'soldier' ? S_().mil.u : null).map(l => l[0]), n = L[L.indexOf(j.lv) - 1]; if (n === undefined) return 'ต่ำสุดแล้ว'; AD.job(j.id, n, j.id === 'police' ? S_().pol.u : S_().mil && S_().mil.u); ui.adj = null; return 'ลดเป็น' + G.asp(G.jobName()); }, jx() { quiet(ch => G.quitJob('ลาออก', ch)); ui.adj = null; return 'ออกจากงานแล้ว'; },
   pop() { PL.st().pop = full; return 'คะแนนนิยมเต็ม'; }, pst() { PL.st().pst = full; PL.st().cln = full; return 'พรรครักสุดแล้ว'; }, nat() { const n = PL.nat(); ['eco', 'ord', 'tre', 'srv', 'apr', 'stb'].forEach(x => { if (n[x] !== undefined) n[x] = 95; }); return 'บ้านเมืองดีทุกด้านแล้ว'; }, ten() { PL.nat().ten = 0; return 'ความตึงเครียดเป็นศูนย์'; }, rsp() { S_().cmd.r = full; return 'บารมีเต็มแล้ว'; }, loy() { const c = S_().cmd; [...c.L, ...c.al].forEach(p => { p.l = full; }); return 'ลูกน้องรักทุกคนแล้ว'; },
-  edu() { const D = ui.ade; AD.edu(+D.lv, D.mj, D.br); return 'วุฒิใหม่ ' + G.eduName(); }, gpa() { S_().ed.gpa = 4; return 'เกรด 4.00'; }, dual() { S_().ed.m2 = 'law'; return 'มีวุฒินิติศาสตร์เพิ่มแล้ว'; }, tk() { const c = S_().crr; c.tk = 'rn'; c.tka = S_().age; return 'มีใบอนุญาตว่าความแล้ว'; }, neti() { const c = S_().crr, a = S_().age; c.bar = { on: a, leg: { civ: a, crim: a, pciv: a, pcrim: a }, dn: a }; return 'จบเนติบัณฑิตแล้ว'; }, lx() { S_().crr.lx = 5; return 'ประสบการณ์กฎหมายครบแล้ว'; }, tl() { S_().crr.tl = S_().age; return 'มีใบประกอบวิชาชีพครูแล้ว'; }, lic() { S_().crr.lic = 3; return 'เป็นวุฒิวิศวกรแล้ว'; },
+  edu() { const D = ui.ade; AD.edu(+D.lv, D.mj, D.br); return 'วุฒิใหม่ ' + G.eduName(); }, gpa() { S_().ed.gpa = 4; return 'เกรด 4.00'; }, dual() { S_().ed.m2 = 'law'; return 'มีวุฒินิติศาสตร์เพิ่มแล้ว'; }, tk() { const c = S_().crr; c.tk = 'rn'; c.tka = S_().age; return 'มีใบอนุญาตว่าความแล้ว'; }, neti() { const c = S_().crr, a = S_().age; c.bar = { on: a, leg: { civ: a, crim: a, pciv: a, pcrim: a }, dn: a }; return 'จบเนติบัณฑิตแล้ว'; }, lx() { S_().crr.lx = 5; return 'ประสบการณ์กฎหมายครบแล้ว'; }, nk() { S_().crr.nk = 3; return 'มีใบนักธรรมเอกแล้ว'; }, tl() { S_().crr.tl = S_().age; return 'มีใบประกอบวิชาชีพครูแล้ว'; }, lic() { S_().crr.lic = 3; return 'เป็นวุฒิวิศวกรแล้ว'; },
   love() { const S = S_(); Object.values(S.P).forEach(p => { if (p && p.a) p.c = full; }); S.kids.forEach(c => { c.c = full; }); (S.fr || []).forEach(p => { if (p.a) p.c = full; }); return 'ทุกคนรักคุณเต็มร้อย'; }, rev(x) { const p = S_().P[x]; if (!p) return ''; p.a = true; delete p.d; p.c = Math.max(p.c, 80); if (G.pAge(p) > 85) p.by = G.yr() - 80; return p.nk + 'กลับมาแล้ว'; },
   date() { quiet(ch => { G.setLove && !S_().lvs && G.setLove(S_().g === 'm' ? 'f' : 'm'); S_().cd = G.person({ role: 'cd' }); G.startDate(ch); G.fillP && G.fillP(S_().P.sp); S_().P.sp.c = 90; }); return 'คบกับ' + S_().P.sp.nk + 'แล้ว'; }, wed() { quiet(ch => G.marry(ch)); return 'แต่งงานกับ' + S_().P.sp.nk + 'แล้ว'; }, baby() { quiet(ch => G.baby(ch)); const K = S_().kids; return 'ได้ลูกชื่อ' + K[K.length - 1].nk; },
   veh() { G.fx(['vnew:' + ui.ado.v]); const v = S_().veh[S_().veh.length - 1]; if (v) v.cd = 100; return 'ได้' + G.VEH[ui.ado.v].n; }, hse() { return G.giveHome(ui.ado.h) ? 'ได้' + G.HSE[ui.ado.h].n + 'ที่' + S_().cpv : 'ที่นี่มีบ้านไม่ได้'; }, gold() { S_().inv.gold += 10; return 'ทองคำ ' + Math.round(S_().inv.gold) + ' บาท'; }, land() { S_().inv.land += 10; return 'ที่ดิน ' + Math.round(S_().inv.land) + ' ไร่'; }
