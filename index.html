@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>หนึ่งในแปด</title>
-<meta name="description" content="เกมจำลองชีวิตภาษาไทย เล่นบนเว็บ เกิดเป็นคนไทยหนึ่งคนแล้วฉีกปฏิทินทีละปีจนแก่ มีเรื่องสั้นกว่าสองพันหนึ่งร้อยฉาก เรื่องยาว 43 เรื่อง สอบเข้าโรงเรียนเตรียมทหาร ไต่ยศถึงพลเอก มีลูกน้อง สายทหารและตำรวจหลายสิบหน่วย ออกแบบหน้าตาแฟนเองได้ ลงเลือกตั้ง เป็น สส. ตั้งรัฐบาล เป็นนายกฯ เยือนต่างประเทศ เยี่ยมกองทัพ ประชุมตำรวจ หรือยึดอำนาจแล้วอยู่กับผลของมัน สอบทนาย เนติบัณฑิต ผู้พิพากษา อัยการ ปลัดอำเภอถึงผู้ว่าฯ แพทย์เฉพาะทาง วิศวกรหกสาขา ครู พระ ครอบครัว เพื่อน ซื้อรถ บ้าน หนี้ หวย Thai life simulator, military and police career, politics and elections, text adventure, 1 in 8 style game.">
+<meta name="description" content="เกมจำลองชีวิตภาษาไทย เล่นบนเว็บ เกิดเป็นคนไทยหนึ่งคนแล้วฉีกปฏิทินทีละปีจนแก่ มีเรื่องสั้นกว่าสองพันหนึ่งร้อยฉาก เรื่องยาว 45 เรื่อง สอบเข้าโรงเรียนเตรียมทหาร ไต่ยศถึงพลเอก มีลูกน้อง สายทหารและตำรวจหลายสิบหน่วย ออกแบบหน้าตาแฟนเองได้ ลงเลือกตั้ง เป็น สส. ตั้งรัฐบาล เป็นนายกฯ เยือนต่างประเทศ เยี่ยมกองทัพ ประชุมตำรวจ หรือยึดอำนาจแล้วอยู่กับผลของมัน สอบทนาย เนติบัณฑิต ผู้พิพากษา อัยการ ปลัดอำเภอถึงผู้ว่าฯ แพทย์เฉพาะทาง วิศวกรหกสาขา ครู พระ ครอบครัว เพื่อน ซื้อรถ บ้าน หนี้ หวย Thai life simulator, military and police career, politics and elections, text adventure, 1 in 8 style game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Itim&family=Maitree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -582,6 +582,16 @@ summary h3{font-size:18px}
 .ads{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin-top:8px}.ads>span{font-size:16px}.ads .b2{padding-left:9px;padding-right:9px}
 
 .wfw{margin-top:8px;padding:8px 12px;border-left:4px solid var(--bad);background:var(--tint);font-size:16px}
+
+/* สุขภาพและนักกีฬา */
+.ch.hot{border-color:var(--bad);border-left-width:6px}
+.ill{margin-top:16px;padding:12px 0 4px;border-top:3px solid var(--line)}.ill.s3,.ill.s4{border-top-color:var(--bad)}.ilh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.ilh h3{margin:0}.ilh b{font-size:16px}.s3 .ilh b,.s4 .ilh b{color:var(--bad)}
+.ils{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.ils i{height:8px;border-radius:2px;background:var(--line)}.ils i.on{background:var(--acc)}.s3 .ils i.on,.s4 .ils i.on{background:var(--bad)}
+.spb{display:grid;gap:8px;margin:10px 0}.spb span{display:flex;justify-content:space-between;font-size:16px}.spb .bar{margin-top:3px}
+.crt{display:block;width:100%;height:auto;margin:10px 0}.shu{transition:cx .45s ease-out,cy .45s ease-out}
+.scb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.scb span{font-size:15px;line-height:1.35;border-top:3px solid var(--acc);padding-top:5px;overflow-wrap:anywhere;display:flex;justify-content:space-between;gap:8px}.scb span+span{border-top-color:var(--soft)}.scb b{font-size:30px;line-height:1}
+.mhr{font-weight:600;margin-top:10px}.mhr.y{color:var(--good)}.mhr.x{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.shu{transition:none}}
 </style>
 </head>
 <body>
@@ -1501,16 +1511,16 @@ function bodyYear() {
   // โรคที่มากับวัย
   const add = (c, p, id) => { if (!S.cond.includes(c) && R.ch(p)) { S.sc.push(id); return true; } return false; };
   const h = (100 - s.hp) / 60;
-  if (a >= 40) add('dm', .010 * h * (a > 55 ? 1.6 : 1), 'ill_dm') || add('ht', .013 * h * (a > 55 ? 1.6 : 1), 'ill_ht') || (a >= 45 && add('ca', .004 * h * (a > 60 ? 1.8 : 1) * ('smoke' in S.fl ? 2 : 1), 'ill_cancer')) || (a >= 52 && add('stroke', .005 * h * (S.cond.includes('ht') ? 3 : 1), 'ill_stroke')) || (a >= 55 && add('knee', .02, 'ill_knee')) || (a >= 50 && add('kidney', .003 * h * (S.cond.includes('dm') ? 4 : 1), 'ill_kidney'));
+  if (a >= 55) add('knee', .02, 'ill_knee'); G.ILL.year(S); // โรคมาได้ทุกวัย ดู ill.js
   // ความตาย
   let q = G.mort(a, S.g) * Math.exp((58 - s.hp) / 27);
-  if (S.cond.includes('ca')) q += .05; if (S.cond.includes('stroke')) q += .025; if (S.cond.includes('kidney')) q += .035;
+  const iq = G.ILL.q(); q += iq;
   if (a >= 15 && a < 60 && S.own.includes('motorbike')) q += (S.g === 'm' && a < 30 ? .0012 : .0005) * (G.vRisk ? G.vRisk() : 1); // หมวกกันน็อกช่วยได้จริง
   if (S.tr.includes('luck')) q *= .75;
   if (a < 15) q = 0;
   if (s.hp <= 0) q = Math.max(q, .75);
   if (a >= 98) q = Math.max(q, .35);
-  if (R.ch(q)) { S.dead = { c: G.causeOf(), age: a, y: yr() }; }
+  if (R.ch(q)) { S.dead = { c: R.ch(iq / q) && G.ILL.cause() || G.causeOf(), age: a, y: yr() }; }
 }
 G.causeOf = function () {
   const S = S_(), c = S.cond, a = S.age;
@@ -1726,7 +1736,7 @@ G.lotto = function (two, n) { // ออกรางวัลจริงตา�
 G.siamsi = function () { const S = S_(); if (S.acts.siam || S.age < 7) return null; S.acts.siam = 1; const s = R.pick(G.SIAM); S.luck = clamp(S.luck + s.l, -3, 3); if (s.n === 28) S.fl.blank = S.age; return s; };
 
 // ---------- ปฏิทินของร้านไหน ----------
-const SP = { judge: 'ร้านถ่ายเอกสารหน้าศาล', prosec: 'ร้านเย็บแฟ้มป้าสมร', politic: 'โรงพิมพ์ป้ายหาเสียงฟ้าหลังฝน', farmer: 'สหกรณ์โรงสีข้าวบ้านเรา', orchard: 'ร้านปุ๋ยลุงดำ สั่งสามแถมหนึ่ง', fisher: 'โรงน้ำแข็งเจริญทะเล', labor: 'ร้านวัสดุก่อสร้างทรายทอง', factory: 'ร้านข้าวแกงหน้าโรงงาน ประตู 3', mechanic: 'ร้านอะไหล่เฮียตี๋', trucker: 'ปั๊มน้ำมันกิโลเมตรที่ 88', rider: 'ร้านยางนอกยางใน ซอยเก่า', street: 'โรงงานถุงพลาสติกรุ่งเรือง', store: 'ไส้กรอกตราหมูยิ้ม', salon: 'น้ำยายืดผมตราเส้นตรง', guard: 'นิติบุคคลอาคารชุดฟ้าใส', guide: 'ร้านของฝากคุณนายแดง', banker: 'ธนาคารออมสุข สาขาหัวมุม', biz: 'สำนักงานบัญชีลงตัวพอดี', teacher: 'สหกรณ์ออมทรัพย์ครูจำกัด แต่ใจไม่จำกัด', police: 'ร้านตัดเครื่องแบบจ่าหวัง', soldier: 'ร้านขัดรองเท้าหน้าค่าย', gov: 'ร้านถ่ายเอกสารข้างอำเภอ', headman: 'ร้านเครื่องเสียงตามสายช่างน้อย', nurse: 'ร้านรองเท้าพยาบาล นุ่มถึงกะดึก', doctor: 'ร้านกาแฟโรงพยาบาล เปิด 24 ชั่วโมง', lawyer: 'ร้านถ่ายเอกสารหน้าศาล', office: 'ร้านป้ามาลี ข้าวกล่องใต้ตึก', dev: 'ร้านกาแฟแก้วที่สี่', engineer: 'ปูนซีเมนต์ตราเต่า', singer: 'เครื่องเสียงเพชรบ้านนา', actor: 'กองถ่ายข้าวกล่องพี่ตุ๊ก', creator: 'ร้านไฟวงแหวนและขาตั้ง', reporter: 'โรงพิมพ์กรอบบ่าย', boxer: 'น้ำมันมวยตราหมัดซ้าย', gamer: 'ร้านเกมน้าโจ้ ชั่วโมงละสิบห้า', crew: 'ร้านกระเป๋าลากล้อไม่ดัง', abroad: 'ร้านของชำไทยในหิมะ', monk: 'ญาติโยมสายบุญวัดข้างบ้าน', seer: 'ร้านไพ่และธูปหอมแม่ศรี', homemaker: 'ตลาดนัดวันพุธ' };
+const SP = { badm: 'ร้านขึ้นเอ็นไม้แบดเฮียเล็ก', foot: 'ร้านสตั๊ดหลังสนาม ลดทุกคู่', coach: 'ร้านนกหวีดและกรวยจราจร', judge: 'ร้านถ่ายเอกสารหน้าศาล', prosec: 'ร้านเย็บแฟ้มป้าสมร', politic: 'โรงพิมพ์ป้ายหาเสียงฟ้าหลังฝน', farmer: 'สหกรณ์โรงสีข้าวบ้านเรา', orchard: 'ร้านปุ๋ยลุงดำ สั่งสามแถมหนึ่ง', fisher: 'โรงน้ำแข็งเจริญทะเล', labor: 'ร้านวัสดุก่อสร้างทรายทอง', factory: 'ร้านข้าวแกงหน้าโรงงาน ประตู 3', mechanic: 'ร้านอะไหล่เฮียตี๋', trucker: 'ปั๊มน้ำมันกิโลเมตรที่ 88', rider: 'ร้านยางนอกยางใน ซอยเก่า', street: 'โรงงานถุงพลาสติกรุ่งเรือง', store: 'ไส้กรอกตราหมูยิ้ม', salon: 'น้ำยายืดผมตราเส้นตรง', guard: 'นิติบุคคลอาคารชุดฟ้าใส', guide: 'ร้านของฝากคุณนายแดง', banker: 'ธนาคารออมสุข สาขาหัวมุม', biz: 'สำนักงานบัญชีลงตัวพอดี', teacher: 'สหกรณ์ออมทรัพย์ครูจำกัด แต่ใจไม่จำกัด', police: 'ร้านตัดเครื่องแบบจ่าหวัง', soldier: 'ร้านขัดรองเท้าหน้าค่าย', gov: 'ร้านถ่ายเอกสารข้างอำเภอ', headman: 'ร้านเครื่องเสียงตามสายช่างน้อย', nurse: 'ร้านรองเท้าพยาบาล นุ่มถึงกะดึก', doctor: 'ร้านกาแฟโรงพยาบาล เปิด 24 ชั่วโมง', lawyer: 'ร้านถ่ายเอกสารหน้าศาล', office: 'ร้านป้ามาลี ข้าวกล่องใต้ตึก', dev: 'ร้านกาแฟแก้วที่สี่', engineer: 'ปูนซีเมนต์ตราเต่า', singer: 'เครื่องเสียงเพชรบ้านนา', actor: 'กองถ่ายข้าวกล่องพี่ตุ๊ก', creator: 'ร้านไฟวงแหวนและขาตั้ง', reporter: 'โรงพิมพ์กรอบบ่าย', boxer: 'น้ำมันมวยตราหมัดซ้าย', gamer: 'ร้านเกมน้าโจ้ ชั่วโมงละสิบห้า', crew: 'ร้านกระเป๋าลากล้อไม่ดัง', abroad: 'ร้านของชำไทยในหิมะ', monk: 'ญาติโยมสายบุญวัดข้างบ้าน', seer: 'ร้านไพ่และธูปหอมแม่ศรี', homemaker: 'ตลาดนัดวันพุธ' };
 G.sponsor = function () {
   const S = S_(); if (S.job) return SP[S.job.id]; const st = S.ed.st;
   return S.age < 6 ? 'ร้านนมผงและผ้าอ้อม เจ๊นก' : st === 'pri' ? 'ร้านป้าอ้อย ของชำ' : st === 'sec' || st === 'hi' ? 'สหกรณ์โรงเรียน' : st === 'voc' || st === 'hvoc' ? 'ร้านเสื้อช็อปหน้าวิทยาลัย' : st === 'uni' ? 'ร้านถ่ายเอกสารหลังมอ' : S.age > 74 ? 'ศูนย์อนามัยประจำตำบล' : S.age > 58 ? 'ชมรมหมากรุกใต้ต้นไม้' : 'ร้านข้าวแกงแม่ประนอม';
@@ -5581,6 +5591,235 @@ C.score = (items, got, bonus) => clamp(got / (items.length * 2) * 74 + bonus, 0,
 })(window.NNP);
 </script>
 <script>
+// ---------- js/ill.js ----------
+'use strict';
+// โรคภัยที่มาได้ทุกวัย: ระยะของโรค ความเสี่ยงต่อปี การหาหมอ การรักษา และวัคซีน ตัวเลขในเกมทำไว้ให้เล่น ไม่ใช่คำแนะนำทางการแพทย์
+(function (G) {
+const { R, clamp, baht, round2 } = G, S_ = () => G.S, yr = () => G.yr(), k = () => G.k(), has = f => f in S_().fl, I = G.ILL = {};
+// n ชื่อ  q เสี่ยงเสียชีวิตต่อปีตามระยะ 1 ถึง 4  up โอกาสลุกลามถ้าไม่รักษา  c ชื่อสาเหตุ  sy อาการที่บอกใบ้  ev ฉากวันที่รู้  p โอกาสเริ่มเป็น
+const D = I.D = {
+  dm: { n: 'เบาหวาน', q: [.002, .009, .03, .08], up: .3, c: 'dm', sy: 'หิวน้ำบ่อย ลุกเข้าห้องน้ำทั้งคืน น้ำหนักลดทั้งที่กินเท่าเดิม', ev: 'ill_dm', w: 'น้ำตาลสงบ', p: (S, a, h) => a < 22 ? 0 : (a < 35 ? .0016 : a < 45 ? .0035 : .006) * h * (has('drink') ? 1.3 : 1) },
+  ht: { n: 'ความดันโลหิตสูง', q: [.002, .007, .025, .06], up: .26, c: 'heart', sy: 'ปวดท้ายทอยตอนเช้า ตาพร่าเวลาโกรธ', ev: 'ill_ht', w: 'ความดันกลับมาปกติ', p: (S, a, h) => a < 25 ? 0 : (a < 40 ? .002 : .006) * h * (S.str > 60 ? 1.6 : 1) },
+  ca: { n: 'มะเร็ง', q: [.012, .05, .15, .34], up: .55, c: 'cancer', sy: 'คลำเจอก้อนเล็ก ๆ ที่เดือนก่อนยังไม่มี', ev: 'ill_cancer', w: 'ตรวจไม่พบเซลล์มะเร็งแล้ว', s0: 2, p: (S, a, h) => a < 20 ? 0 : (a < 35 ? .0008 : a < 50 ? .002 : .004) * h * (has('smoke') ? 1.9 : 1) },
+  heart: { n: 'หลอดเลือดหัวใจตีบ', q: [.008, .03, .09, .22], up: .38, c: 'heart', sy: 'เดินขึ้นบันไดสองชั้นแล้วแน่นหน้าอก พักแล้วหาย', ev: 'dz_heart', w: 'หัวใจเต้นดีเหมือนใหม่', p: (S, a, h) => a < 30 ? 0 : (a < 45 ? .0016 : .0042) * h * (has('smoke') ? 1.9 : 1) * (S.cond.includes('ht') ? 1.6 : 1) },
+  stroke: { n: 'หลอดเลือดสมอง', q: [.012, .03, .07, .14], up: .24, c: 'stroke', sy: 'มือซ้ายชาเป็นพัก ๆ หยิบเหรียญไม่ขึ้น', ev: 'ill_stroke', w: 'ฟื้นตัวเต็มที่', p: (S, a, h) => a < 34 ? 0 : (a < 50 ? .0009 : .003) * h * (S.cond.includes('ht') ? 2.6 : 1) },
+  kidney: { n: 'ไตวายเรื้อรัง', q: [.008, .03, .09, .24], up: .36, c: 'kidney', sy: 'ขาบวมตอนเย็น กดแล้วบุ๋ม ปัสสาวะเป็นฟอง', ev: 'ill_kidney', w: 'ได้ไตใหม่และไตทำงานดี', p: (S, a, h) => a < 28 ? 0 : (a < 45 ? .0008 : .002) * h * (S.cond.includes('dm') ? 3.4 : 1) },
+  liver: { n: 'ตับแข็ง', q: [.008, .035, .11, .26], up: .34, c: 'liver', sy: 'ตาเหลืองนิด ๆ เพื่อนทักว่านอนน้อยหรือเปล่า', ev: 'dz_liver', w: 'ค่าตับกลับมาปกติ', p: (S, a, h) => a < 28 ? 0 : .0009 * h * (has('drink') ? 4.5 : 1) * (S.hc && S.hc.hb ? .35 : 1) },
+  tb: { n: 'วัณโรคปอด', q: [.012, .045, .13, .28], up: .5, c: 'tb', sy: 'ไอมาเกินสองสัปดาห์ เหงื่อออกตอนกลางคืน', ev: 'dz_tb', w: 'หายขาดจากวัณโรค', p: (S, a, h) => a < 15 ? 0 : .0016 * h * (S.job && /^(factory|labor|nurse|doctor|abroad)$/.test(S.job.id) ? 1.7 : 1) },
+  sle: { n: 'โรคแพ้ภูมิตัวเอง', q: [.006, .022, .07, .17], up: .3, c: 'sle', sy: 'ผื่นแดงที่แก้มสองข้าง ปวดข้อ ผมร่วงเป็นหย่อม', ev: 'dz_sle', w: 'โรคสงบแล้ว', p: (S, a, h) => a < 15 || a > 50 ? 0 : (S.g === 'f' ? .0013 : .0002) * h },
+  copd: { n: 'ถุงลมโป่งพอง', q: [.005, .018, .055, .14], up: .3, c: 'lung', sy: 'เดินคุยกับเพื่อนแล้วต้องหยุดหายใจกลางประโยค', ev: 'dz_copd', w: 'ปอดนิ่งดี ไม่ต้องพ่นยาทุกวันแล้ว', p: (S, a, h) => a < 38 || !has('smoke') ? 0 : .012 * h },
+  thy: { n: 'ไทรอยด์เป็นพิษ', q: [.001, .005, .015, .04], up: .22, c: 'heart', sy: 'ใจสั่น มือสั่น กินจุแต่ผอมลง', ev: 'dz_thy', w: 'ฮอร์โมนกลับมาปกติ', p: (S, a, h) => a < 16 || a > 62 ? 0 : (S.g === 'f' ? .002 : .0006) * h },
+  knee: { n: 'ข้อเข่าเสื่อม', q: [0, 0, 0, 0], up: .2, c: 'old', sy: 'เข่าลั่นทุกครั้งที่ลุก', ev: 'ill_knee', w: 'เข่ากลับมาเดินคล่อง', p: () => 0 }
+};
+const ST = I.ST = ['', 'ระยะแรก', 'ระยะปานกลาง', 'ระยะหนัก', 'ระยะวิกฤต'];
+Object.assign(G.CAUSE, { den: 'จากไปด้วยโรคไข้เลือดออก', liver: 'จากไปด้วยโรคตับแข็ง', tb: 'จากไปด้วยวัณโรค', sle: 'จากไปด้วยโรคแพ้ภูมิตัวเอง', app: 'จากไปด้วยไส้ติ่งแตก', lep: 'จากไปด้วยโรคฉี่หนู', sep: 'จากไปด้วยการติดเชื้อในกระแสเลือด', rab: 'จากไปด้วยโรคพิษสุนัขบ้า', flu: 'จากไปด้วยไข้หวัดใหญ่' });
+
+// ---------- สมุดสุขภาพ ----------
+const hc = () => { const S = S_(); return S.hc || (S.hc = {}); }; I.hc = hc;
+const L_ = I.list = () => { // S.cond คือโรคที่หมอยืนยันแล้ว รายการนี้เติมระยะและประวัติรักษาให้
+  const S = S_(), L = S.ills = S.ills || []; for (const c of S.cond) { if (!D[c]) continue; const x = L.find(y => y.k === c); if (!x) L.push({ k: c, s: D[c].s0 || 1, a: S.age, dx: 1, pg: 0, t: S.age, au: 1 }); else if (!x.dx) { x.dx = 1; x.t = S.age; x.au = 1; } }
+  S.ills = L.filter(x => D[x.k] && (!x.dx || S.cond.includes(x.k))); return S.ills;
+};
+I.get = c => L_().find(x => x.k === c); I.known = () => L_().filter(x => x.dx); I.quiet = () => L_().filter(x => !x.dx);
+const care = x => { const S = S_(); return (x.t >= S.age - 1 ? .42 : 1) * (x.dl ? .3 : 1); };
+I.qOf = x => D[x.k].q[x.s - 1] * care(x) * Math.exp((52 - S_().st.hp) / 60) * (S_().age < 40 ? .6 : .85);
+I.q = () => { let v = 0; for (const x of L_()) v += I.qOf(x); return v; };
+I.cause = () => { const L = L_().filter(x => I.qOf(x) > 0); return L.length ? D[R.w(L, I.qOf).k].c : null; };
+I.risk = x => { const p = I.qOf(x) * 100; return p < 1 ? 'ต่ำกว่า 1%' : 'ราว ' + Math.round(p) + '%'; };
+
+// ---------- ใครจ่าย ----------
+I.pay = () => { const S = S_(); return G.CV.wfCov('me') ? 0 : yr() >= 2545 && S.rgc !== 'abroad' ? 1 : 2; }; // 0 ข้าราชการ 1 บัตรทองหรือประกันสังคม 2 จ่ายเอง
+const price = I.price = t => { const p = I.pay(), v = t.c * k(); if (!t.c) return 0; return t.pv ? round2(v) : p === 0 ? 0 : p === 1 ? round2(v * (t.big ? .22 : .06)) : round2(v); };
+const bill = (v, chips, saved) => { const S = S_(); if (saved) { G.CV.save(saved); chips.push({ n: 'เบิกค่ารักษาได้', v: baht(saved), m: 1 }); } if (!v) return; const c = Math.min(Math.max(0, S.cash), v), d = v - c; S.cash -= c; chips.push({ n: 'ค่ารักษา', v: '−' + baht(v), m: 1, bad: 1 }); if (d > 0) { S.debt.med = (S.debt.med || 0) + d; chips.push({ n: 'หนี้ค่ารักษา', v: '+' + baht(d), m: 1, bad: 1 }); } };
+
+// ---------- วิธีรักษา ----------
+// c ราคา  pv เอกชน  big ค่ารักษาก้อนใหญ่  g ความคืบหน้าสู่การหาย  dn โอกาสถอยหนึ่งระยะ  fx ผลข้างเคียง  on ใช้กับโรค  ok เงื่อนไข  x ข้อความ
+const T = I.T = [
+  { id: 'gov', n: 'หาหมอโรงพยาบาลรัฐ', d: 'คิวยาว หมอเก่ง ได้นัดต่อเนื่องทุกปี', c: 9000, g: [12, 20], dn: .5, x: ['คุณได้คิวที่ 147 ตอนหกโมงเช้า หมอตรวจสี่นาที แต่จำชื่อคุณได้ตั้งแต่นัดที่สอง', 'ป้าคิวถัดไปแบ่งข้าวเหนียวให้ แล้วเล่าเรื่องโรคของแกจนคุณรู้สึกว่าโรคของตัวเองน่ารักดี', 'หมอเปลี่ยนยาหนึ่งตัว แล้ววาดรูปอวัยวะของคุณบนหลังใบนัด มันหน้าตาเหมือนมันฝรั่ง'] },
+  { id: 'pri', n: 'หาหมอโรงพยาบาลเอกชน', d: 'ไม่ต้องรอ ตรวจละเอียด จ่ายเองทั้งหมด', c: 48000, pv: 1, g: [20, 32], dn: .75, x: ['มีน้ำแอปเปิลในห้องรับรอง ผลตรวจออกก่อนน้ำแข็งละลาย', 'หมอคุยกับคุณสี่สิบนาที คุณเผลอเล่าเรื่องงานไปด้วย หมอจดไว้ทั้งหมด', 'ห้องพักมีวิวแม่น้ำ คุณนอนดูเรือลากทรายแล้วคิดว่าคืนละเท่านี้ก็ควรมีเรือ'] },
+  { id: 'diet', on: ['dm', 'ht', 'heart', 'copd'], n: 'คุมอาหาร เดินทุกเย็น', d: 'ไม่เสียเงิน ใช้ใจล้วน ๆ', c: 0, g: [10, 26], dn: .4, fx: ['hp+4', 'grit+3', 'joy-2'], x: ['ร้านชานมหน้าปากซอยเปลี่ยนจากทักว่าเหมือนเดิมไหม เป็นถามว่าสบายดีไหม', 'คุณเดินรอบหมู่บ้านจนหมาทุกตัวเลิกเห่า บางตัวเริ่มเดินตาม'] },
+  { id: 'op', on: ['ca'], once: 1, n: 'ผ่าตัด', d: 'เอาก้อนออก ได้ผลดีที่สุดเมื่อยังไม่ลุกลาม', c: 220000, big: 1, g: [38, 62], dn: .9, max: 3, fx: ['hp-7'], x: ['คุณนับถอยหลังจากสิบ จำได้ถึงแปด ตื่นมาอีกทีหมอชูนิ้วโป้งให้จากปลายเตียง'] },
+  { id: 'chemo', on: ['ca'], n: 'เคมีบำบัด', d: 'หนักกับร่างกาย แต่หยุดมันได้', c: 180000, big: 1, g: [24, 42], dn: .6, fx: ['hp-9', 'joy-4', 'grit+7'], x: ['ผมร่วงเต็มหมอน คุณโกนที่เหลือทิ้ง แล้วพบว่าหัวตัวเองทรงสวยกว่าที่คิด', 'เตียงข้าง ๆ เป็นครูสอนลีลาศ เขาสอนคุณเต้นด้วยนิ้วบนผ้าห่ม'] },
+  { id: 'tgt', on: ['ca'], n: 'ยามุ่งเป้า', d: 'แพงมาก ผลข้างเคียงน้อยกว่า', c: 900000, pv: 1, y: 2550, g: [36, 58], dn: .8, fx: ['hp-2'], x: ['เม็ดเดียวราคาเท่ามอเตอร์ไซค์ คุณกลืนด้วยน้ำเปล่า ช้า ๆ อย่างให้เกียรติ'] },
+  { id: 'stent', on: ['heart'], once: 1, n: 'ใส่ขดลวดหัวใจ', d: 'เปิดเส้นที่ตีบ กลับบ้านได้ในสามวัน', c: 190000, big: 1, y: 2538, g: [48, 70], dn: 1, x: ['คุณดูหัวใจตัวเองบนจอสด ๆ มันขยันมาก คุณรู้สึกผิดกับมันเรื่องหมูกรอบ'] },
+  { id: 'cabg', on: ['heart'], once: 1, min: 3, n: 'ผ่าตัดบายพาส', d: 'สำหรับระยะหนัก พักฟื้นสามเดือน', c: 480000, big: 1, g: [60, 85], dn: 1, two: 1, fx: ['hp-8', 'grit+6'], x: ['หมอเอาเส้นเลือดจากขามาต่อหัวใจ ตั้งแต่นั้นเวลาเดินคุณรู้สึกว่าขากับใจไปทางเดียวกัน'] },
+  { id: 'dial', on: ['kidney'], min: 2, n: 'ฟอกไต', d: 'อาทิตย์ละสามวัน ความเสี่ยงลดลงมาก ต้องทำต่อเนื่อง', c: 240000, big: 1, g: [2, 6], dn: .35, dl: 1, x: ['สี่ชั่วโมงต่อครั้ง คุณอ่านนิยายจบไปสิบสองเล่ม และรู้ตอนจบของละครทุกช่อง'] },
+  { id: 'kt', on: ['kidney'], min: 2, n: 'ลงชื่อรอปลูกถ่ายไต', d: 'ถ้ามีคนบริจาคที่เข้ากันได้ มีโอกาสหาย', c: 420000, big: 1, y: 2530, gate: .34, g: [100, 100], dn: 1, x: ['โทรศัพท์ดังตีสอง “มีไตแล้วค่ะ มาได้ไหม” คุณใส่รองเท้าผิดข้างไปถึงโรงพยาบาล คุณไม่เคยรู้ชื่อคนให้ แต่กินน้ำเปล่าอย่างดีทุกวันเพื่อเขา'], no: ['ปีนี้โทรศัพท์ไม่ดังเรื่องนี้ คุณตั้งเสียงเรียกเข้าของโรงพยาบาลไว้ดังที่สุด'] },
+  { id: 'pt', on: ['stroke', 'knee'], n: 'กายภาพบำบัด', d: 'ช้า เหนื่อย ได้ผลจริง', c: 14000, g: [22, 40], dn: .6, fx: ['grit+5', 'hp+3'], x: ['วันนี้หยิบเม็ดถั่วเขียวใส่แก้วได้สิบเม็ด นักกายภาพปรบมือให้ดังกว่าตอนคุณรับปริญญา'] },
+  { id: 'dry', on: ['liver'], n: 'เลิกเหล้าเด็ดขาด', d: 'ตับยังให้อภัย ถ้าขอโทษทัน', c: 0, g: [26, 44], dn: .65, fx: ['uf:drink', 'grit+6', 'joy-3'], x: ['เพื่อนในวงโกรธอยู่สองอาทิตย์ แล้วทยอยมาถามว่าเลิกยังไง'] },
+  { id: 'tb6', on: ['tb'], n: 'กินยาให้ครบหกเดือน', d: 'ห้ามขาดแม้แต่วันเดียว ครบแล้วหายเกือบทุกคน', c: 7000, g: [90, 125], dn: 1, two: 1, fx: ['grit+5'], x: ['เจ้าหน้าที่อนามัยวิดีโอคอลมาดูคุณกลืนยาทุกเช้า ครบหกเดือนเธอบอกว่าจะคิดถึง'] },
+  { id: 'qs', on: ['copd', 'heart', 'ca'], f: 'smoke', n: 'เลิกบุหรี่', d: 'ปอดเริ่มฟื้นตั้งแต่วันแรก', c: 0, g: [18, 30], dn: .5, fx: ['uf:smoke', 'grit+7', 'str+5'], x: ['วันที่สามคุณเถียงกับตู้เย็น วันที่สามสิบคุณได้กลิ่นดอกแก้วข้างบ้าน ซึ่งปลูกมาแปดปีแล้ว'] },
+  { id: 'io', on: ['thy'], once: 1, n: 'กลืนแร่รักษาไทรอยด์', d: 'นอนแยกห้องสามวัน แล้วมักจะจบ', c: 26000, g: [70, 110], dn: 1, x: ['คุณกลืนแคปซูลแล้วต้องอยู่ห่างทุกคนสามวัน หมาไม่เข้าใจ มันนอนเฝ้าหน้าประตู'] },
+  { id: 'imm', on: ['sle'], n: 'ยากดภูมิ ตามนัดทุกเดือน', d: 'คุมให้สงบได้ ต้องเลี่ยงแดด', c: 32000, g: [20, 36], dn: .6, fx: ['joy-1'], x: ['คุณมีร่มเจ็ดคัน คันละวัน เพื่อนที่ทำงานรู้ว่าวันนี้วันอะไรจากสีร่ม'] }
+];
+const X = I.tx = id => T.find(t => t.id === id);
+I.txs = x => T.filter(t => (!t.on || t.on.includes(x.k)) && (!t.min || x.s >= t.min) && (!t.y || yr() >= t.y) && (!t.f || has(t.f)) && !(t.id === 'dry' && !has('drink') && x.dr));
+I.why = (x, t) => { const S = S_(); return S.acts['h:' + x.k + ':' + t.id] ? 'ปีนี้ทำแล้ว' : t.once && (x.on || []).includes(t.id) ? 'ทำไปแล้ว' : t.max && x.s > t.max ? 'ลุกลามเกินผ่าตัด' : S.ap < 1 ? 'แรงหมด' : t.pv && S.cash < price(t) ? 'เงินไม่พอ' : ''; };
+const DN = ['', 'ถอยกลับมาระยะแรก', 'ถอยกลับมาระยะปานกลาง', 'ถอยกลับมาระยะหนัก'];
+I.treat = function (kx, id) {
+  const S = S_(), x = I.get(kx), t = X(id); if (!x || !x.dx || !t || I.why(x, t)) return null; const chips = [], v = price(t), p0 = I.pay(), d = D[kx];
+  S.ap--; S.acts['h:' + kx + ':' + id] = 1; if (!t.gate || R.ch(.15)) bill(v, chips, !t.pv && p0 === 0 && t.c ? round2(t.c * k()) : 0); else if (!t.gate) bill(v, chips);
+  x.t = S.age; if (/^(gov|pri)$/.test(id)) x.au = 1; if (t.once) (x.on = x.on || []).push(id); if (id === 'dry') x.dr = 1;
+  if (t.gate && !R.ch(t.gate + S.luck * .05)) return { n: t.n, x: [R.pick(t.no)], chips: chips.concat({ n: 'ยังรออยู่ในรายชื่อ', v: '' }) };
+  if (t.gate) bill(v, chips, p0 === 0 ? round2(t.c * k()) : 0);
+  if (t.dl) x.dl = S.age; x.pg = clamp(x.pg + R.f(t.g[0], t.g[1]) * (1.25 - x.s * .13) * (S.st.hp > 60 ? 1.1 : 1), 0, 120); const o = [G.tx(R.pick(t.x))];
+  if (x.s > 1 && R.ch(t.dn)) { x.s -= t.two && x.s > 2 ? 2 : 1; chips.push({ n: d.n + DN[x.s], v: '' }); } if (t.fx) chips.push(...G.fx(t.fx));
+  if (x.pg >= 100) { cure(x); chips.push({ n: d.w, v: '' }); if (S.sc.indexOf('dz_well') < 0) S.sc.push('dz_well'); hc().w = kx; } else chips.push({ n: 'การรักษาคืบหน้า ' + Math.round(x.pg) + '%', v: '' });
+  return { n: t.n, x: o, chips };
+};
+const cure = x => { const S = S_(); S.cond = S.cond.filter(c => c !== x.k); S.ills = S.ills.filter(y => y !== x); (hc().ok = hc().ok || []).push([S.age, x.k]); G.ach('h_well'); if (x.k === 'ca') G.ach('h_ca'); };
+I.auto = kx => { const x = I.get(kx); if (!x) return; x.au = x.au ? 0 : 1; };
+
+// ---------- ตรวจสุขภาพและวัคซีน ----------
+const CK_ = { c: 14000 }; I.ckCost = () => price(CK_); I.ckWhy = () => { const S = S_(); return S.acts.hck ? 'ปีนี้ตรวจแล้ว' : S.ap < 1 ? 'แรงหมด' : ''; };
+I.check = function () {
+  if (I.ckWhy()) return null; const S = S_(), chips = [], q = I.quiet(), v = I.ckCost(); S.ap--; S.acts.hck = 1; bill(v, chips, I.pay() === 0 ? round2(CK_.c * k()) : 0); hc().ck = S.age;
+  if (q.length) { const x = q[0]; S.ills = S.ills.filter(y => y !== x); hc().st = x.s; hc().sk = x.k; if (D[x.k].ev && !S.sc.includes(D[x.k].ev)) S.sc.push(D[x.k].ev); return { n: 'ตรวจสุขภาพ', x: ['พยาบาลดูผลเลือดแล้วเงยหน้าขึ้น “รอพบคุณหมออีกนิดนะคะ” คำว่าอีกนิดของเธอนุ่มกว่าปกติ'], chips: chips.concat({ n: 'เจอความผิดปกติ', v: '', bad: 1 }) }; }
+  return { n: 'ตรวจสุขภาพ', x: [R.pick(['ผลปกติทุกบรรทัด มีดอกจันอยู่หนึ่งดอกตรงคำว่าควรนอนให้มากขึ้น', 'คุณเจาะเลือดสามหลอดแล้วได้ขนมปังหนึ่งก้อน พยาบาลบอกว่าไม่ได้แลกกัน แต่ก็เหมือน', 'เอกซเรย์ปอดใสสะอาด หมอบอกว่าเอาไปใส่กรอบได้'])], chips: chips.concat({ n: 'สามปีนี้โรคเรื้อรังมาหายากขึ้น', v: '' }, ...G.fx(['hp+3', 'str-3'])) };
+};
+I.V = { flu: { n: 'วัคซีนไข้หวัดใหญ่', d: 'กันได้หนึ่งปี', c: 900, y: 2545 }, den: { n: 'วัคซีนไข้เลือดออก', d: 'ฉีดครบแล้วลดความรุนแรงลงมาก', c: 4600, y: 2560, once: 1 }, hb: { n: 'วัคซีนไวรัสตับอักเสบบี', d: 'ลดโอกาสตับแข็งในระยะยาว', c: 2400, y: 2535, once: 1 } };
+I.vWhy = v => { const S = S_(), o = I.V[v], h = hc(); return yr() < o.y ? 'ยังไม่มีในปีนี้' : o.once && h[v] ? 'ฉีดครบแล้ว' : h[v] === S.age ? 'ปีนี้ฉีดแล้ว' : S.cash < round2(o.c * k()) ? 'เงินไม่พอ' : ''; };
+I.vac = v => { if (I.vWhy(v)) return null; const S = S_(), o = I.V[v], c = round2(o.c * k()); S.cash -= c; hc()[v] = S.age; return { n: o.n, x: [R.pick(['เจ็บเท่ามดกัด ถ้ามดตัวนั้นมีปริญญา', 'พยาบาลบอกว่าไม่เจ็บ แล้วติดพลาสเตอร์รูปไดโนเสาร์ให้ คุณไม่ได้ขอ แต่ก็ไม่ได้ปฏิเสธ'])], chips: [{ n: o.n, v: '−' + baht(c), m: 1, bad: 1 }] }; };
+
+// ---------- ปีของโรค ----------
+const AC = { // โรคเฉียบพลัน: ฉาก และโอกาสต่อปี
+  den: ['dz_den', (S, a) => (yr() % 3 === 0 ? .013 : .007) * (hc().den ? .3 : 1)], flu: ['dz_flu', (S, a) => (a > 58 ? .016 : .006) * (hc().flu && hc().flu >= S.age - 1 ? .25 : 1)], app: ['dz_app', (S, a) => has('app') || a > 60 ? 0 : .003],
+  lep: ['dz_lep', S => S.job && /^(farmer|fisher|labor|orchard|soldier)$/.test(S.job.id) ? .008 : .0012], sep: ['dz_sep', (S, a) => (S.cond.includes('dm') ? .006 : .0012) * (a > 60 ? 1.8 : 1)], rab: ['dz_rab', () => .0028]
+};
+I.year = function (S) { // เรียกหลังเพิ่มอายุ ก่อนตัดสินความตาย
+  const a = S.age, L = L_(), h = clamp((104 - S.st.hp) / 52, .35, 2) * (hc().ck !== undefined && a - hc().ck < 4 ? .55 : 1); if (a < 15) { if (a > 5 && R.ch(.012) && !('dz_kden' in S.seen)) S.sc.push('dz_kden'); return; }
+  for (const x of L.slice()) {
+    const d = D[x.k];
+    if (x.dx && x.au && x.k !== 'knee') { x.t = a; x.pg = clamp(x.pg + R.f(1, 6), 0, 99); } // นัดต่อเนื่อง ค่ายารวมอยู่ในค่าหมอประจำปีแล้ว
+    if (x.dl && a - x.dl > 1) delete x.dl; const tr = x.t >= a - 1;
+    if (x.s < 4 && R.ch(d.up * .85 * (tr ? .24 : 1) * (S.st.hp < 45 ? 1.4 : 1))) { x.s++; if (x.dx) S.note.push(d.n + 'ลุกลามเป็น' + ST[x.s] + ' ควรหาหมอในหน้าสุขภาพ'); if (x.s > 2) { if (!x.dx) { S.ills = S.ills.filter(y => y !== x); hc().st = x.s; hc().sk = x.k; if (d.ev && !S.sc.includes(d.ev)) S.sc.push(d.ev); } else if (x.k !== 'knee' && !S.sc.includes('dz_bad')) { hc().b = x.k; S.sc.push('dz_bad'); } } }
+    if (!x.dx) S.note.push('ช่วงนี้' + d.sy);
+  }
+  if (S.job && S.job.id === 'monk' && R.ch(.3)) return; // ฉันมื้อเดียวก็มีข้อดี
+  for (const w of G.shuf(Object.keys(D))) { if (S.cond.includes(w) || S.ills.some(x => x.k === w) || (hc().ok || []).some(o => o[1] === w && a - o[0] < 6)) continue; if (R.ch(D[w].p(S, a, h) * .8)) { if (R.ch(.45) && w !== 'stroke') { S.ills.push({ k: w, s: 1, a, dx: 0, pg: 0, t: -9 }); S.note.push('ช่วงนี้' + D[w].sy); } else if (D[w].ev) { hc().st = D[w].s0 || 1; hc().sk = w; S.sc.push(D[w].ev); } return; } }
+  for (const w of G.shuf(Object.keys(AC))) if (R.ch(AC[w][1](S, a) * .72) && !(S.age - S.seen[AC[w][0]] < 4)) { S.sc.push(AC[w][0]); return; }
+};
+// ผลและเงื่อนไขในบท
+G.FXX.push(
+  [/^hit(?:%(\d+))?:(\w+)$/, (m, c) => { const S = S_(); if (S.age < 15) { S.st.hp = clamp(S.st.hp - 12, 5, 100); return; } if (R.ch((+m[1] || 100) / 100 * (S.tr.includes('luck') ? .6 : 1))) S.dead = { c: m[2], age: S.age, y: yr() }; }],
+  [/^ill:(\w+):(\d)$/, (m, c) => { const S = S_(), o = I.get(m[1]); if (o) o.s = Math.max(o.s, +m[2]); else S.ills.push({ k: m[1], s: +m[2], a: S.age, dx: 0, pg: 0, t: -9 }); c.push({ n: 'ยังไม่รู้ว่าเป็นอะไร', v: '', bad: 1 }); }],
+  [/^icu$/, (m, c) => { const x = I.get(hc().b); if (!x) return; x.t = S_().age; x.s = Math.max(1, x.s - 1); x.pg = clamp(x.pg + 15, 0, 99); c.push({ n: D[x.k].n + 'ถอยลงหนึ่งระยะ', v: '' }); }],
+  [/^pg\+(\d+)$/, (m, c) => { const x = I.get(hc().b); if (x) { x.t = S_().age; x.pg = clamp(x.pg + +m[1], 0, 99); c.push({ n: 'การรักษาคืบหน้า ' + Math.round(x.pg) + '%', v: '' }); } }]
+);
+const a0 = G.apply; G.apply = function () { const S = S_(), b = S.cond.slice(), r = a0.apply(this, arguments), h = hc(); for (const c of S.cond) if (!b.includes(c) && D[c]) { const x = I.get(c); if (x && h.sk === c && h.st) { x.s = Math.max(D[c].s0 || 1, h.st); delete h.st; delete h.sk; } } return r; };
+Object.assign(G.CK, { ill: v => { const [c, s] = v.split(':'); return () => { const x = I.get(c); return !!x && x.dx && x.s >= (+s || 1); }; }, anyill: () => () => I.known().some(x => x.k !== 'knee') });
+Object.assign(G.TXX, { illb: () => (D[hc().b] || { n: 'โรค' }).n, illw: () => (D[hc().w] || { n: 'โรค' }).n });
+I.mig = S => { if (S && !S.ills) { G.S === S && L_(); for (const x of S.ills || []) x.t = S.age; } };
+})(window.NNP);
+</script>
+<script>
+// ---------- js/sport.js ----------
+'use strict';
+// นักกีฬา: โรงเรียนกีฬาตั้งแต่ ม.1 การฝึก รายการแข่ง อันดับโลก สัญญาอาชีพ ทีมชาติ และการแขวนแร็กเกตกับสตั๊ด
+(function (G) {
+const { R, clamp, baht, round2 } = G, S_ = () => G.S, yr = () => G.yr(), k = () => G.k(), P = G.SPT = {};
+P.K = { bad: { n: 'แบดมินตัน', job: 'badm', it: 'ไม้แบด', pl: 'นักแบดมินตัน' }, foot: { n: 'ฟุตบอล', job: 'foot', it: 'สตั๊ด', pl: 'นักฟุตบอล' } };
+const sp = () => S_().spo, cap = o => clamp(69.5 + (o.t - .86) * 55 + Math.min(9, (o.n || 0) * .22), 60, 99), gr = (o, w, v) => { o[w] = clamp(o[w] + v * clamp(1.6 - 1.6 * o[w] / cap(o), .03, 1), 0, 100); }; P.st = sp; P.on = () => !!sp() && sp().end === undefined;
+P.ab = () => { const o = sp(); return o ? clamp(o.sk * .52 + o.bd * .26 + o.md * .22 - (o.inj ? 9 : 0), 0, 100) : 0; };
+P.start = function (kx) { const S = S_(); S.spo = { k: kx, a: S.age, sk: 14 + R.f(0, 5) + (S.st.hp - 50) / 12, bd: 18 + S.st.hp / 8, md: 14 + S.st.grit / 6, t: R.f(.86, 1.24), tr: 'sk', pt: 0, bs: {}, md_: [], inj: 0, ch: 0, w: 0, l: 0, go: 0, cap: 0 }; if (G.inSchool()) S.ed.sp = 1; };
+P.TR = { sk: ['เทคนิค', 'ฝีมือขึ้นเร็ว'], bd: ['ร่างกาย', 'แรงขึ้น เจ็บยากขึ้น'], md: ['จิตใจ', 'นิ่งขึ้นในแต้มสำคัญ'] };
+P.word = v => v < 25 ? 'มือใหม่' : v < 38 ? 'ตัวโรงเรียน' : v < 50 ? 'ตัวจังหวัด' : v < 60 ? 'ระดับประเทศ' : v < 70 ? 'ระดับทีมชาติ' : v < 79 ? 'ระดับเอเชีย' : v < 87 ? 'ระดับโลก' : 'ระดับแชมป์โลก';
+P.rank = () => { const p = sp().pt; return p < 30 ? null : Math.max(1, Math.round(320 * Math.exp(-p / 150))); }; // อันดับโลกของแบดมินตันจากแต้มสะสม
+const lv = () => { const j = S_().job; return j && /^(badm|foot)$/.test(j.id) ? j.lv : -1; }; P.lv = lv;
+
+// ---------- ฝึก ----------
+P.trWhy = () => { const S = S_(), o = sp(); return !P.on() ? 'เลิกเล่นแล้ว' : o.inj ? 'ยังเจ็บอยู่' : (S.acts.str || 0) >= 2 ? 'ปีนี้ซ้อมพิเศษครบแล้ว' : S.ap < 1 ? 'แรงหมด' : ''; };
+const TX = {
+  bad: { sk: ['ครูโยนลูกให้ตีหนึ่งพันลูก ลูกที่ 999 ลงเส้นพอดี ลูกที่หนึ่งพันติดเน็ต คุณเลยขออีกพัน', 'คุณวางลูกหยอดให้ร่วงลงบนเหรียญบาทใต้เน็ต วันนี้โดนเหรียญสี่ครั้ง'], bd: ['เคลื่อนที่หกจุดบนคอร์ตจนรองเท้าร้อน เสียงพื้นเอี๊ยดดังเหมือนนกร้อง', 'กระโดดเชือกสามพันที หมาหน้ายิมเริ่มพยักหน้าตามจังหวะ'], md: ['คุณซ้อมเสิร์ฟตอน 20 เท่ากัน โดยมีเพื่อนทั้งทีมยืนตะโกนชื่อกับข้าว', 'นั่งหลับตาเล่นเกมทั้งเกมในหัว ในหัวคุณก็ยังแพ้ก่อนหนึ่งเซต แต่กลับมาชนะ'] },
+  foot: { sk: ['เลี้ยงบอลผ่านกรวยยี่สิบอัน อันที่สิบเก้าเป็นรองเท้าของโค้ช คุณเลี้ยงผ่านมันสวยที่สุด', 'ยิงฟรีคิกข้ามกำแพงผ้าขาวม้าจนมืด ลูกสุดท้ายไม่มีใครเห็นว่าเข้าไหม แต่ตาข่ายดัง'], bd: ['วิ่งขึ้นบันไดอัฒจันทร์ห้าสิบเที่ยว ภารโรงนับให้ และนับผิดไปสองเที่ยวโดยเจตนา', 'ฝึกปะทะกับกระสอบข้าว กระสอบข้าวชนะสามยก'], md: ['โค้ชให้ยิงจุดโทษโดยเปิดเสียงโห่จากลำโพง ลำโพงเป็นเสียงแม่ของโค้ชเอง', 'คุณดูเทปเกมที่แพ้เจ็ดรอบ รอบที่แปดถึงกล้าดูตอนที่ตัวเองพลาด'] }
+};
+P.train = function (w) {
+  if (P.trWhy() || !P.TR[w]) return null; const S = S_(), o = sp(), c = []; S.ap--; S.acts.str = (S.acts.str || 0) + 1; const g = R.f(1.6, 3.2) * o.t * (S.age < 21 ? 1.25 : S.age < 29 ? .8 : .45) * clamp(1.4 - 1.4 * o[w] / cap(o), .04, 1); o.n = (o.n || 0) + 1; o[w] = clamp(o[w] + g, 0, 100); c.push({ n: P.TR[w][0], v: '+' + g.toFixed(1) }, ...G.fx(['str+3', 'hp+1']));
+  if (R.ch(.035 + (S.str > 65 ? .05 : 0) - o.bd / 2500)) { o.inj = 1; c.push({ n: 'บาดเจ็บ', v: '', bad: 1 }); } return { n: 'ซ้อมพิเศษ', x: [R.pick(TX[o.k][w])], chips: c };
+};
+P.fixWhy = () => { const S = S_(); return !sp().inj ? 'ไม่ได้เจ็บ' : S.ap < 1 ? 'แรงหมด' : ''; };
+P.fix = () => { if (P.fixWhy()) return null; const S = S_(), o = sp(); S.ap--; o.inj = 0; return { n: 'กายภาพและพักฟื้น', x: ['นักกายภาพสั่งให้ยืนขาเดียวแปรงฟันทุกเช้า เดือนต่อมาคุณแปรงได้ครบทุกซี่โดยไม่ล้ม'], chips: [{ n: 'หายเจ็บ กลับมาซ้อมได้', v: '' }] }; };
+
+// ---------- รายการแข่ง ----------
+// id: n ชื่อ  a ช่วงอายุ  d ความเก่งของคู่แข่งรอบแรก  up เพิ่มต่อรอบ  lv ขั้นอาชีพขั้นต่ำ  y เงื่อนไขปี (ปี พ.ศ. หารสี่เหลือ)  pz เงินแชมป์  pt แต้ม  fm ชื่อเสียง  nt ทีมชาติ  ev ฉากเฉพาะ
+P.TM = {
+  bad: {
+    y1: { n: 'แบดมินตันนักเรียนชิงแชมป์จังหวัด', a: [12, 17], d: 17, up: 5, pz: 1500, pt: 0, fm: 1 }, y2: { n: 'กีฬาเยาวชนแห่งชาติ', a: [13, 18], d: 29, up: 5, pz: 6000, pt: 6, fm: 2, big: 1 }, y3: { n: 'เยาวชนชิงแชมป์เอเชีย', a: [14, 18], d: 41, up: 5, need: ['y2', 1], pz: 20000, pt: 18, fm: 4, nt: 1, big: 1 }, y4: { n: 'เยาวชนชิงแชมป์โลก', a: [15, 18], d: 48, up: 5, need: ['y3', 1], pz: 40000, pt: 30, fm: 6, nt: 1, big: 1 },
+    n1: { n: 'ชิงแชมป์ประเทศไทย', a: [16, 40], d: 47, up: 5, pz: 120000, pt: 22, fm: 4 }, i1: { n: 'อินเตอร์เนชันแนลชาลเลนจ์', a: [16, 40], lv: 0, d: 53, up: 4, pz: 160000, pt: 34, fm: 3 }, sea: { n: 'ซีเกมส์', a: [17, 40], lv: 2, y2: 0, d: 59, up: 4, pz: 600000, pt: 26, fm: 14, nt: 1, big: 1, ev: 'bm_sea' },
+    i2: { n: 'เวิลด์ทัวร์ ระดับ 500', a: [17, 40], lv: 2, d: 65, up: 4, pz: 1200000, pt: 62, fm: 8 }, asi: { n: 'เอเชียนเกมส์', a: [17, 40], lv: 3, y: 1, d: 70, up: 4, pz: 2500000, pt: 70, fm: 18, nt: 1, big: 1 }, i3: { n: 'เวิลด์ทัวร์ ระดับ 1000', a: [18, 40], lv: 3, d: 72, up: 4, pz: 3200000, pt: 100, fm: 12 },
+    wch: { n: 'แบดมินตันชิงแชมป์โลก', a: [18, 40], lv: 3, y: [0, 1, 2], d: 75, up: 4, pz: 1500000, pt: 130, fm: 22, nt: 1, big: 1, ev: 'bm_wch' }, oly: { n: 'โอลิมปิก', a: [18, 40], lv: 3, y: 3, d: 77, up: 4, pz: 12000000, pt: 120, fm: 34, nt: 1, big: 1, ev: 'bm_oly' }
+  },
+  foot: {
+    y1: { n: 'ฟุตบอลนักเรียนชิงถ้วยจังหวัด', a: [12, 17], d: 17, up: 5, pz: 1200, pt: 0, fm: 1 }, y2: { n: 'กีฬาเยาวชนแห่งชาติ', a: [13, 18], d: 29, up: 5, pz: 5000, pt: 6, fm: 2, big: 1 }, y3: { n: 'ชิงแชมป์เอเชีย รุ่นอายุไม่เกิน 17', a: [14, 17], d: 42, up: 5, need: ['y2', 1], pz: 15000, pt: 20, fm: 5, nt: 1, big: 1 }, y4: { n: 'ฟุตบอลโลก รุ่นอายุไม่เกิน 17', a: [15, 17], d: 50, up: 5, need: ['y3', 2], pz: 30000, pt: 34, fm: 8, nt: 1, big: 1 },
+    n1: { n: 'ฟุตบอลถ้วยในประเทศ', a: [16, 40], lv: 0, d: 45, up: 5, pz: 150000, pt: 16, fm: 4 }, i1: { n: 'ลุ้นแชมป์ไทยลีก', a: [17, 40], lv: 2, d: 54, up: 4, pz: 600000, pt: 30, fm: 8 }, sea: { n: 'ซีเกมส์', a: [17, 23], y2: 0, d: 51, up: 4, min: 50, pz: 300000, pt: 20, fm: 12, nt: 1, big: 1 },
+    aff: { n: 'ชิงแชมป์อาเซียน', a: [18, 40], lv: 3, y2: 1, d: 58, up: 4, pz: 900000, pt: 30, fm: 18, nt: 1, big: 1, ev: 'sf_aff' }, i2: { n: 'ถ้วยสโมสรเอเชีย', a: [18, 40], lv: 3, d: 64, up: 4, pz: 1800000, pt: 50, fm: 12 }, asi: { n: 'เอเชียนคัพ', a: [18, 40], lv: 3, y: 2, d: 69, up: 4, pz: 3000000, pt: 60, fm: 24, nt: 1, big: 1 },
+    i3: { n: 'ถ้วยสโมสรยุโรป', a: [18, 40], lv: 5, d: 75, up: 4, pz: 15000000, pt: 100, fm: 26 }, wc: { n: 'ฟุตบอลโลก', a: [18, 40], lv: 3, y: 1, d: 74, up: 5, pz: 20000000, pt: 130, fm: 40, nt: 1, big: 1, ev: 'sf_wc' }
+  }
+};
+P.RS = ['ตกรอบแรก', 'เข้ารอบรองชนะเลิศ', 'รองแชมป์', 'แชมป์'];
+P.tmOk = id => { const S = S_(), o = sp(), t = P.TM[o.k][id], a = S.age, m = yr() % 4; return a >= t.a[0] && a <= t.a[1] && (t.y === undefined || [].concat(t.y).includes(m)) && (t.y2 === undefined || yr() % 2 === t.y2); };
+P.tmWhy = id => {
+  const S = S_(), o = sp(), t = P.TM[o.k][id]; if (!P.on()) return 'เลิกเล่นแล้ว'; if (S.acts['tm:' + id]) return 'ปีนี้แข่งแล้ว'; if (o.inj) return 'ยังเจ็บอยู่'; if (t.lv !== undefined && lv() < t.lv) return 'ต้องเป็น' + G.JOBS[P.K[o.k].job].lad[t.lv][0] + 'ขึ้นไป';
+  if (t.min && P.ab() < t.min) return 'ฝีมือต้องถึง ' + t.min; if (t.need && !(o.bs[t.need[0]] >= t.need[1])) return 'ต้อง' + P.RS[t.need[1]] + P.TM[o.k][t.need[0]].n + 'ก่อน'; if (S.ap < 1) return 'แรงหมด'; return '';
+};
+P.list = () => Object.keys(P.TM[sp().k]).filter(P.tmOk);
+P.enter = function (id) { if (!P.tmOk(id) || P.tmWhy(id)) return false; const S = S_(), o = sp(), t = P.TM[o.k][id]; S.ap--; S.acts['tm:' + id] = 1; o.tm = id; o.ls = 0; S.sc.unshift(t.ev || (o.k === 'bad' ? 'bm_tm' : 'sf_tm')); return true; };
+P.res = r => { sp().ls = r; };
+P.settle = function (c) { // แจกรางวัลตามรอบที่ไปถึง
+  const S = S_(), o = sp(), id = o.tm, t = id && P.TM[o.k][id]; if (!t) return; const r = o.ls || 0; o.tm = null; const v = round2(t.pz * [.04, .22, .5, 1][r] * (S.age < 18 && t.pz < 50000 ? 1 : 1) * k()); if (v > 50) c.push(...G.fx(['cash+' + Math.round(v / k())]));
+  o.w += r; if (r < 3) o.l++; if (o.k === 'foot') { o.go += R.i(0, 1 + r); if (t.nt) o.cap += 2 + r; } o.bs[id] = Math.max(o.bs[id] === undefined ? -1 : o.bs[id], r); const pt = Math.round(t.pt * [.15, .45, .7, 1][r]); o.pt += pt; if (pt && S.age > 15) c.push({ n: 'แต้มสะสม', v: '+' + pt });
+  gr(o, 'md', [.8, 1, 1.4, 2][r]); gr(o, 'sk', .5 + r * .3); const f = Math.round(t.fm * [.1, .4, .65, 1][r]); if (f) c.push(...G.fx(['fame+' + f])); if (S.job) S.job.p = clamp(S.job.p + [-4, 5, 10, 18][r], 0, 100);
+  if (r && t.big) { const m = o.k === 'foot' && r === 1 ? 'รอบรอง' : ['', 'ทองแดง', 'เงิน', 'ทอง'][r]; o.md_.push([S.age, id, r]); if (o.md_.length > 40) o.md_.shift(); c.push({ n: (t.nt && !/^(wc|asi|aff|y)/.test(o.k === 'foot' ? id : 'x') || o.k === 'bad' ? 'เหรียญ' : 'ผลงาน') + m, v: '' }); }
+  if (r === 3) { G.ach('sp_win'); if (t.nt) G.ach('sp_flag'); if (/^(wch|oly|wc)$/.test(id)) G.ach('sp_world'); if (id === 'oly') G.ach('sp_oly'); } S.log.push({ a: S.age, y: yr(), t: t.n, c: '', k: (r === 3 ? 'ได้แชมป์' : r === 2 ? 'ได้รองแชมป์' : r === 1 ? 'เข้ารอบรอง ' : 'ตกรอบแรก ') + t.n });
+};
+
+// ---------- อาชีพ ----------
+const NEED = { bad: [0, 50, 58, 67, 75, 82], foot: [0, 43, 51, 59, 67, 75, 83] }, PTS = { bad: [0, 14, 34, 90, 240, 560], foot: [0, 8, 24, 56, 120, 230, 430] }; P.NEED = NEED; P.PTS = PTS;
+const J = (n, lad, out, bg, d) => ({ n, cat: 'กีฬา', st: 'hp', pen: 'none', sts: 6, vary: .15, odds: 1, out, bg, req: { min: 15, max: 30 }, reqf: () => { const o = sp(), a = S_().age, no = []; if (!o || o.end !== undefined || P.K[o.k].job !== (out === 'bplay' ? 'badm' : 'foot')) no.push('ผ่านโรงเรียนกีฬามาก่อน'); else if (P.ab() < 34) no.push('ฝีมือถึง 34'); if (a < 15 || a > 31) no.push('อายุ 15 ถึง 31'); return no; }, d, lad, year: (S, j) => P.jobYear(S, j) });
+G.JOBS.badm = J('นักแบดมินตัน', [['นักกีฬาสโมสร', 12000, 0], ['มือวางระดับประเทศ', 28000, 0], ['ทีมชาติไทย', 65000, 0], ['มือท็อป 50 ของโลก', 160000, 0], ['มือท็อป 10 ของโลก', 480000, 0], ['มือหนึ่งของโลก', 1200000, 0]], 'bplay', 'bcourt', 'ลูกขนไก่หนักห้ากรัม แต่คุณต้องแบกมันไปทั่วโลก');
+G.JOBS.foot = J('นักฟุตบอล', [['นักเตะอะคาเดมี', 10000, 0], ['นักเตะไทยลีก 3', 22000, 0], ['นักเตะไทยลีก 1', 95000, 0], ['ทีมชาติไทย', 240000, 0], ['นักเตะลีกเอเชียตะวันออก', 750000, 0], ['นักเตะลีกใหญ่ยุโรป', 3200000, 0], ['ดาวระดับโลก', 9500000, 0]], 'fplay', 'pitch', 'เก้าสิบนาทีต่อนัด ที่เหลือของสัปดาห์คือการเตรียมตัวให้คู่ควรกับมัน');
+G.JOBS.coach = { n: 'โค้ชกีฬา', cat: 'กีฬา', st: 'charm', pen: 'sso', sts: 5, ret: 66, odds: .75, out: 'coach', bg: 'gym', req: { min: 26, max: 58 }, reqf: () => { const S = S_(), no = []; if (!S.spo) no.push('เคยเป็นนักกีฬา'); else if (P.on() && lv() >= 0) no.push('แขวน' + P.K[S.spo.k].it + 'ก่อน'); if (S.age < 26 || S.age > 58) no.push('อายุ 26 ถึง 58'); return no; }, d: 'เคยเป็นคนวิ่ง ตอนนี้เป็นคนเป่านกหวีด และเจ็บคอแทนเจ็บเข่า', lad: [['ผู้ช่วยโค้ช', 24000, 2], ['หัวหน้าโค้ชสโมสร', 62000, 4], ['โค้ชทีมชาติ', 160000, 5], ['เจ้าของอะคาเดมี', 190000, 0]] };
+P.nextLv = () => { const o = sp(), l = lv(); return l < 0 || l >= NEED[o.k].length - 1 ? null : { n: G.JOBS[P.K[o.k].job].lad[l + 1][0], ab: NEED[o.k][l + 1], pt: PTS[o.k][l + 1] }; };
+P.jobYear = function (S, j) { // ขึ้นลงตามฝีมือกับแต้มสะสม ไม่ใช่อายุงาน
+  const o = sp(); if (!o) return; const a = P.ab(), n = P.nextLv(); o.wl = 0;
+  if (S.age >= 40 || S.age >= 34 && a < NEED[o.k][j.lv] - 9) { S.sc.push('sx_bye'); return; }
+  if (n && a >= n.ab && o.pt >= n.pt) { S.sc.push((o.k === 'bad' ? 'bm_up' : 'sf_up') + (j.lv + 1)); return; }
+  if (j.lv > 0 && a < NEED[o.k][j.lv] - 6) { G.promote(-1, null); S.note.push('ฟอร์มตก ต้องลงมาเป็น' + G.jobName()); }
+};
+P.quit = function () { const S = S_(), o = sp(); if (!o) return; o.end = S.age; o.top = Math.max(-1, ...S.jh.filter(h => h.id === P.K[o.k].job).map(h => h.lv)); delete S.ed.sp; };
+// งานอื่นมาแทนนักกีฬา ก็คือเลิกเล่น
+const q0 = G.quitJob; G.quitJob = function (why) { const S = S_(), j = S.job, r = q0.apply(this, arguments); if (j && /^(badm|foot)$/.test(j.id) && P.on() && why !== 'ไปเรียนต่อ') P.quit(); return r; };
+
+// ---------- ปีของนักกีฬา ----------
+const CH = { // บทของชีวิตนักกีฬา เล่าทีละบทตามลำดับ
+  bad: [[12, 'bm_c1'], [13, 'bm_c2'], [14, 'bm_c3'], [15, 'bm_c4'], [16, 'bm_c5'], [17, 'bm_c6'], ['l', 1, 'bm_c7'], ['l', 2, 'bm_c8'], ['l', 3, 'bm_c9'], ['l', 4, 'bm_c10']],
+  foot: [[12, 'sf_c1'], [13, 'sf_c2'], [14, 'sf_c3'], [15, 'sf_c4'], [16, 'sf_c5'], [17, 'sf_c6'], ['l', 1, 'sf_c7'], ['l', 2, 'sf_c8'], ['l', 3, 'sf_c9'], ['l', 4, 'sf_c10'], ['l', 5, 'sf_c11']]
+};
+G.YEAR.unshift(function (S) {
+  const o = S.spo; if (S.dead || !o || o.end !== undefined) return; const a = S.age, g = o.t * (a < 15 ? 4.6 : a < 18 ? 4.3 : a < 22 ? 2.9 : a < 26 ? 1.5 : a < 29 ? .5 : a < 32 ? -.5 : -1.7) * (S.wk === 2 && S.job ? 1.2 : S.wk === 0 && S.job ? .6 : 1), bump = (w, v) => { o[w] = clamp(o[w] + (v > 0 ? v * clamp(1.5 - 1.5 * o[w] / cap(o), .02, 1) : v), 5, 100); };
+  bump('sk', g * (o.tr === 'sk' ? 1.5 : .95) + .5); bump('bd', g * (o.tr === 'bd' ? 1.5 : .85) + (S.st.hp - 55) / 60 - (a > 30 ? 1.6 : 0)); bump('md', Math.abs(g) * (o.tr === 'md' ? 1.4 : .7) + .4); o.pt = Math.round(o.pt * (a < 18 ? .8 : .7)); S.st.hp = clamp(S.st.hp + 1.2, 0, 100);
+  if (o.inj) { if (++o.inj > 2) o.inj = 0; } else if (R.ch(.05 + (a > 29 ? .05 : 0) + (S.wk === 2 && S.job ? .03 : 0) - o.bd / 2200)) { o.inj = 1; S.note.push('เจ็บจากการซ้อม ต้องพักหรือทำกายภาพก่อนลงแข่ง'); if (lv() >= 1 && !('sx_inj' in S.seen)) S.sc.push('sx_inj'); }
+  const kid = /^(sec|hi)$/.test(S.ed.st) && S.ed.sp; if (!kid && !S.job && S.ed.st !== 'uni' && a >= 19 && a <= 31 && P.ab() >= 34 && !(a - S.seen.sx_pro < 2)) S.sc.push('sx_pro');
+  if (!kid && !S.job && a > 31) P.quit();
+  const c = CH[o.k], n = c.find(x => !((typeof x[0] === 'number' ? x[1] : x[2]) in S.seen) && (typeof x[0] === 'number' ? (kid || a <= 18) && a > x[0] && a <= x[0] + 2 : lv() >= x[1])); if (n) { const id = typeof n[0] === 'number' ? n[1] : n[2]; if (!S.sc.includes(id) && S.sc.length < 3) S.sc.push(id); }
+});
+const sn0 = G.schoolName; G.schoolName = function () { const e = S_().ed, n = sn0(); return n && e.sp && /^(sec|hi)$/.test(e.st) ? 'โรงเรียนกีฬา ' + n : n; };
+const sc0 = G.school; G.school = function (w) { const S = S_(), r = sc0.apply(G, arguments); if (S.ed.sp && !/^(sec|hi)$/.test(w)) delete S.ed.sp; if (P.on() && /^(voc|hvoc|prep|cad)$/.test(w)) P.quit(); if (w === 'hi' && P.on() && S.spo.stay) S.ed.sp = 1; return r; };
+P.moveWhy = () => { const S = S_(); return S.spo ? '' : S.ed.st !== 'sec' ? 'x' : ''; };
+
+G.FXX.push(
+  [/^spo:(bad|foot)$/, (m, c) => { P.start(m[1]); c.push({ n: 'เข้าโรงเรียนกีฬา ' + P.K[m[1]].n, v: '' }); }], [/^spstay$/, () => { if (S_().spo) S_().spo.stay = 1; }],
+  [/^spquit$/, (m, c) => { const o = sp(); if (!o) return; const j = S_().job; if (j && j.id === P.K[o.k].job) G.quitJob('เลิกเล่น', c); if (P.on()) P.quit(); }],
+  [/^spbye$/, (m, c) => { const o = sp(); if (!o) return; G.quitJob('แขวน' + P.K[o.k].it, null); if (P.on()) P.quit(); c.push({ n: 'แขวน' + P.K[o.k].it, v: '' }); }],
+  [/^sppro$/, (m, c) => { const o = sp(), j = S_().job; if (o && !(j && j.id === P.K[o.k].job)) { G.setJob(P.K[o.k].job, 0, c); if (S_().age < 19) o.pt += 6; } }], [/^spuni$/, (m, c) => { const o = sp(), e = o && o.end === undefined; G.startUni('edu'); c.push({ n: 'เข้าเรียนด้วยโควตานักกีฬา', v: '' }); }],
+  [/^sp(sk|bd|md)\+(\d+)$/, (m, c) => { const o = sp(); if (o) { gr(o, m[1], +m[2]); c.push({ n: P.TR[m[1]][0], v: +m[2] }); } }], [/^sppt\+(\d+)$/, m => { const o = sp(); if (o) o.pt += +m[1]; }], [/^spinj$/, (m, c) => { const o = sp(); if (o) { o.inj = 1; c.push({ n: 'บาดเจ็บ', v: '', bad: 1 }); } }], [/^spheal$/, () => { const o = sp(); if (o) o.inj = 0; }],
+  [/^tmend$/, (m, c) => P.settle(c)]
+);
+Object.assign(G.CK, { spo: v => () => P.on() && (!v || v === 'any' || sp().k === v), wspo: v => () => !!sp() && (!v || v === 'any' || sp().k === v), nospo: () => () => !sp(), spab: v => { const r = G.rng(v); return () => P.on() && G.inr(P.ab(), r); } });
+Object.assign(G.TXX, { tmn: () => { const o = sp(); return o && o.tm ? P.TM[o.k][o.tm].n : 'รายการนี้'; }, tmr: () => sp() ? P.RS[sp().ls || 0] : '', spk: () => sp() ? P.K[sp().k].n : 'กีฬา', spi: () => sp() ? P.K[sp().k].it : 'รองเท้า', rk: () => sp() ? P.rank() || 'นอกตาราง' : '', cap: () => sp() ? sp().cap : 0 });
+})(window.NNP);
+</script>
+<script>
 // ---------- data/ev-1child.js ----------
 'use strict';
 // วัยเด็ก แรกเกิดถึงสิบเอ็ดขวบ
@@ -6729,7 +6968,7 @@ window.NNP.STORY(`
 ป้ายผ้าแขวนหน้าเสาธงเขียนว่ายินดีกับนักเรียนที่จบการศึกษา ตัวการันต์หายไปหนึ่งตัว ครูพิกุลยืนจับมือทุกคนทีละคน
 “ไปไหนต่อล่ะ {n}”
 * เรียนต่อ ม.1
-= ครูบีบมือคุณแรงขึ้นนิดหนึ่ง “ดี ไปให้ไกลเลยนะ แล้วกลับมาเล่าให้ครูฟังด้วย” [school:sec joy+3 rel:kru+4]
+= ครูบีบมือคุณแรงขึ้นนิดหนึ่ง “ดี ไปให้ไกลเลยนะ แล้วกลับมาเล่าให้ครูฟังด้วย” [school:sec joy+3 rel:kru+4 go:sx_line]
 * ออกมาช่วยที่บ้านทำงาน | ?cls:0-1 ?yr:-2552
 = คุณบอกครูว่าที่บ้านต้องการคน ครูไม่ห้าม เธอถอดปากกาที่เหน็บกระเป๋าเสื้อให้คุณหนึ่งด้าม “เผื่อได้ใช้” [school:done grit+6 joy-4 rel:kru+5 rel:ma+4 f:dropout]
 > ออกจากโรงเรียนหลังจบ ป.6
@@ -6740,6 +6979,9 @@ window.NNP.STORY(`
 ทุกคนบอกว่านี่คือการตัดสินใจครั้งสำคัญของชีวิต แล้วให้เวลาคุณสิบนาที มุมล่างมีตัวหนังสือเล็ก ๆ ว่า ใครจะสอบโรงเรียนเตรียมทหารต้องเรียน ม.4
 * สายสามัญ เรียนต่อ ม.4
 = คุณกาแล้วเพิ่งสังเกตว่ากลั้นหายใจอยู่ อีกสามปีค่อยว่ากันใหม่ [school:hi wit+2]
+* เรียนต่อ ม.4 โรงเรียนกีฬา | ?spo:any
+= โค้ชไม่ถามว่าจะอยู่ต่อไหม เขาถามว่าปีนี้เอาตู้ล็อกเกอร์เบอร์อะไร [spstay school:hi grit+4 joy+4]
+> ขึ้น ม.4 โรงเรียนกีฬา
 * สายอาชีพ เรียน ปวช.
 = ชุดช็อปตัวใหญ่กว่าตัวหนึ่งไซซ์ พ่อบอกว่าซื้อเผื่อโต กลิ่นน้ำมันเครื่องติดมือตั้งแต่วันแรก และคุณชอบมัน [school:voc grit+3 rel:p1+6 f:voc_st]
 * ไม่เรียนต่อ ออกไปหาเงิน
@@ -6754,6 +6996,12 @@ window.NNP.STORY(`
 + คุณหาชื่อตัวเองเจอในบรรทัดที่สามสิบเอ็ด อ่านซ้ำเจ็ดรอบให้แน่ใจว่าไม่ใช่คนชื่อเหมือน แม่ร้องกรี๊ดก่อนคุณอีก แล้วโทรบอกญาติทุกคนรวมทั้งคนที่ไม่ได้คุยกันมาห้าปี [joy+12 rel:ma+8 rel:pa+8]
 > สอบติด{major}
 - ไม่มีชื่อ คุณไล่นิ้วอีกรอบ จากล่างขึ้นบน เผื่อว่าครั้งนี้จะมี แนนโทรมาแล้ววางสายไปโดยไม่พูดอะไร [joy-10 grit+3 go:edu_fail]
+* เซ็นสัญญานักกีฬาอาชีพ | ?spab:34-
+= คุณเซ็นชื่อบนโต๊ะเดียวกับที่เคยสอบปลายภาค ครูพละยืนเป็นพยาน ใส่เนกไทครั้งแรกในรอบสิบปี [school:done sppro joy+11]
+> จบ ม.6 แล้วเซ็นสัญญานักกีฬาอาชีพ
+* เข้ามหาวิทยาลัยด้วยโควตานักกีฬา | ?spo:any
+= กรรมการดูแฟ้มเหรียญ แล้วถามว่าจะเรียนหรือจะแข่ง คุณตอบว่าทั้งสองอย่างครึ่ง [spuni joy+9 wit+3]
+> เข้ามหาวิทยาลัยด้วยโควตานักกีฬา
 * เรียนต่อ ปวส.
 = สองปี ได้งานเลย ไม่ต้องอธิบายให้ใครฟังว่าจบไปทำอะไร [school:hvoc wit+2]
 * มหาวิทยาลัยเปิด เรียนไปทำงานไป
@@ -16951,6 +17199,13 @@ G.YEAR.push(function (S) { // ผลประจำปีของคนที�
 // บันทึกการอัปเดตของเกม ใหม่สุดอยู่บนสุด: [เลขรุ่น, วันที่, หัวเรื่อง, [[หัวข้อ, รายละเอียด], ...]]
 (function (G) {
 G.NEWS = [
+  [13, '30 ธันวาคม 2569', 'หมอ โรค และเหรียญทอง', [
+    ['โรคมาได้ทุกวัย', 'เบาหวาน ความดัน หัวใจ มะเร็ง ไต ตับ วัณโรค และอีกหลายโรค มีสี่ระยะ ปล่อยไว้ก็ลุกลามจนถึงชีวิตได้ ไม่ต้องรอหกสิบ ส่วนไข้เลือดออก ไข้หวัดใหญ่ ไส้ติ่ง และหมาบ้า มาแบบไม่นัด'],
+    ['หน้าสุขภาพ', 'ตรวจสุขภาพ ฉีดวัคซีน และเลือกวิธีรักษาทีละขั้น ตั้งแต่กินยาถึงผ่าตัดและรอปลูกถ่ายไต รักษาครบก็หายได้ ใครมีสิทธิอะไรก็จ่ายตามสิทธินั้น'],
+    ['โรงเรียนกีฬาตอน ม.1', 'จบ ป.6 แล้วเลือกสายได้ มีแบดมินตันกับฟุตบอล อยู่ ม.ต้นแล้วเปลี่ยนใจก็ย้ายได้ในหน้างาน'],
+    ['จากสนามโรงเรียนถึงเวทีโลก', 'ซ้อม ลงแข่ง ติดทีมชาติ ซีเกมส์ เอเชียนเกมส์ โอลิมปิก ฟุตบอลโลก มีมินิเกมแข่งให้ตัดสินใจเองทุกแต้มสำคัญ แล้ววันหนึ่งก็แขวนไม้หรือสตั๊ดไปเป็นโค้ช'],
+    ['เรื่องใหม่ของแพทย์', 'เรื่องสั้นสิบสี่เรื่อง และเรื่องยาวสองเรื่อง หมู่บ้านที่ป่วยพร้อมกัน กับสมุดรับแขกห้อง 9']
+  ]],
   [12, '30 ธันวาคม 2569', 'บาตร ใบแจ้งหนี้ และกุญแจรถ', [
     ['สายพระแปดตำแหน่ง', 'พระบวชใหม่ พระลูกวัด เจ้าอาวาส เจ้าคณะตำบล อำเภอ จังหวัด ภาค จนถึงสมเด็จพระสังฆราช สอบนักธรรมตรี โท เอก ในหน้างาน'],
     ['เรื่องใหม่ในวัด', 'ฉากเลื่อนตำแหน่งครบทุกขั้น เรื่องสั้นสิบเรื่อง และเรื่องยาวสองเรื่อง กุฏิท้ายวัด กับต้นโพธิ์กับทางด่วน'],
@@ -30787,6 +31042,1275 @@ S(`
 })(window.NNP);
 </script>
 <script>
+// ---------- data/ill-1.js ----------
+'use strict';
+// เรื่องของโรคภัย: ไข้ที่มาคืนเดียว โรคที่อยู่กันนาน และวันที่หมอบอกว่าไม่ต้องมาแล้ว
+(function (G) {
+const S = G.STORY;
+S(`
+=== dz_den | rep:4 sys med:me bg:room@night cast:me
+ไข้สูงวันที่สาม
+ไข้สี่สิบมาสามวัน ปวดกระบอกตา ปวดเหมือนกระดูกทะเลาะกันเอง เช้านี้ไข้ลดแล้ว แต่มือเท้าเย็น มีจุดแดงเล็ก ๆ ขึ้นที่แขน
+ยุงตัวหนึ่งเกาะอยู่บนมุ้ง ดูภูมิใจ
+* ไปโรงพยาบาลเดี๋ยวนี้
+%97 เกล็ดเลือดเหลือสองหมื่น หมอบอกว่ามาถูกวันพอดี วันที่ไข้ลดคือวันที่อันตราย คุณนอนให้น้ำเกลือห้าคืน กลับบ้านไปคว่ำกระถางทุกใบ [cash-9000 hp-6 grit+3 ach:h_den]
+> รอดจากไข้เลือดออก เพราะไปหาหมอวันที่ไข้ลด
+%3 คุณไปถึงมือหมอแล้ว หมอทำทุกอย่างที่ทำได้ แต่ร่างกายช็อกเร็วกว่ารถเข็น [cash-9000 hit:den]
+* ไข้ลดแล้ว ดีขึ้นแล้ว นอนต่อ
+%68 ตีสองคุณลุกไปห้องน้ำแล้วล้ม คนข้างห้องได้ยินเสียง เขาเคาะ แล้วพังประตู [hp-14 go:dz_den2]
+%32 คุณหลับยาวสองวัน ตื่นมาหิวข้าวต้ม โชคช่วยล้วน ๆ คุณเพิ่งรู้ทีหลังว่าเมื่อคืนก่อนอันตรายแค่ไหน [hp-11 luck-1]
+* ซื้อยาลดไข้แรง ๆ มากิน
+%60 ยาแก้ปวดบางชนิดทำให้เลือดออกง่าย คุณไม่รู้ จนเลือดกำเดาไหลไม่หยุด [hp-17 go:dz_den2]
+%40 เภสัชกรมองจุดแดงที่แขน ไม่ยอมขายยา แล้วโทรเรียกรถให้คุณ คุณนอนโรงพยาบาลหกคืน [cash-12000 hp-9 bun+3]
+> เภสัชกรไม่ขายยา แล้วเรียกรถพาไปโรงพยาบาล
+
+=== dz_den2 | sys rep:1 med:me bg:hospital@night cast:me,x:doctor:f:35,x:rescue:m:30
+ความดันแปดสิบ
+ไฟเพดานวิ่งผ่านหน้าคุณทีละดวง หมอตะโกนตัวเลขที่ฟังดูน้อยเกินไปสำหรับคนหนึ่งคน
+* จับมือใครสักคนไว้
+%82 คุณจับมือกู้ภัยไว้แน่นจนเขาต้องยืนอยู่ตรงนั้นทั้งคืน เช้าวันที่สี่คุณลืมตา เขาหลับอยู่ข้างเตียง ยังโดนจับมืออยู่ [cash-42000 hp-9 joy+5 bun+7]
+> รอดจากไข้เลือดออกระยะช็อก โดยจับมือกู้ภัยไว้ทั้งคืน
+%18 คุณได้ยินเสียงฝนข้างนอก แล้วก็ไม่ได้ยิน [hit:den]
+
+=== dz_kden | sys age:6-14 bg:ward@night cast:me,ma
+คืนที่แม่ไม่ได้นอน
+คุณตัวร้อนมาสามวัน แม่เช็ดตัวให้จนผ้าแห้งคามือ เช้าวันที่ไข้ลด แม่ไม่ดีใจ แม่อุ้มคุณขึ้นรถทั้งที่ยังใส่รองเท้าแตะคนละสี
+* ถามแม่ว่าหายแล้วทำไมต้องไป
+= “ไข้เลือดออกมันหลอกตอนนี้แหละลูก” หมอบอกว่าแม่พูดถูกทุกคำ คุณนอนห้าคืน พยาบาลวาดรูปยุงโดนตบไว้บนถุงน้ำเกลือ [hp-7 rel:ma+11 joy+3]
+> แม่พาไปโรงพยาบาลทันตอนเป็นไข้เลือดออก
+* หลับไปบนตักแม่
+= ตื่นมาเห็นแม่นั่งตบยุงให้ทั้งห้องผู้ป่วยรวม ตัวละเตียง [hp-7 rel:ma+13 bun+3]
+> แม่ตบยุงให้เด็กทั้งห้องผู้ป่วยรวม
+
+=== dz_flu | rep:5 sys med:me bg:room@night cast:me
+ไอที่ไม่ยอมกลับบ้าน
+เริ่มจากไข้หวัดใหญ่ธรรมดา วันที่หกคุณหายใจสั้นลง ขึ้นบันไดสามขั้นแล้วต้องนั่ง ปลายนิ้วออกสีม่วงนิด ๆ
+* ไปโรงพยาบาล
+%95 ปอดอักเสบ หมอให้ออกซิเจนกับยาฆ่าเชื้อ คืนที่สามคุณหายใจลึกได้ครั้งแรก มันอร่อยเหมือนน้ำเย็น [cash-11000 hp-7 joy+3]
+> รอดจากปอดอักเสบ
+%5 ปอดของคุณเหนื่อยกว่าที่ใครคิด เครื่องช่วยหายใจทำงานแทนอยู่เก้าวัน แล้ววันที่สิบมันก็หยุดพร้อมกัน [cash-30000 hit:lung]
+* กินน้ำขิง นอนพักอีกวัน
+%62 เช้ามาเพื่อนบ้านเห็นว่าคุณยังไม่เปิดประตู เขาโทรเรียกรถให้ คุณนอนไอซียูหกคืน ค่าน้ำขิงแพงที่สุดในชีวิต [cash-46000 hp-17]
+> นอนไอซียูเพราะปล่อยปอดอักเสบไว้
+%24 น้ำขิงช่วยได้จริงหรือคุณแข็งแรงเองก็ไม่รู้ ไออีกเดือนครึ่ง [hp-12]
+%14 คุณหลับไปบนเก้าอี้ข้างหน้าต่าง แก้วน้ำขิงยังอุ่นอยู่ตอนที่มีคนมาเจอ [hit:flu]
+
+=== dz_app | sys med:me bg:home@night cast:me
+ปวดที่เดินทางได้
+ปวดรอบสะดือตอนหัวค่ำ เที่ยงคืนมันย้ายมาอยู่ท้องน้อยขวา เหมือนหาที่จอดได้แล้ว กดแล้วปล่อยยิ่งเจ็บ
+* ไปห้องฉุกเฉิน
+= หมอกดท้องหนึ่งที คุณลอยขึ้นจากเตียงสองนิ้ว “ไส้ติ่งครับ” ผ่าเสร็จก่อนตีห้า หมอเอาใส่ขวดมาให้ดู มันเล็กกว่าความวุ่นวายที่มันทำ [f:app cash-15000 hp-4 joy+3]
+> ผ่าไส้ติ่งทันก่อนแตก
+* น่าจะโรคกระเพาะ กินยาธาตุ
+%74 ยาธาตุรสมินต์ ไส้ติ่งรสแตก คุณนอนโรงพยาบาลสิบสองวัน มีแผลเป็นรูปซิปไว้เล่าให้หลานฟัง [f:app cash-52000 hp-15 grit+5]
+> ไส้ติ่งแตก เพราะคิดว่าเป็นโรคกระเพาะ
+%14 เช้ามาหายปวด คุณดีใจ คนที่บ้านไม่ดีใจ เขาลากคุณไปหาหมอ หมอบอกว่าที่หายปวดเพราะมันแตกแล้ว [f:app cash-60000 hp-19]
+%12 ตอนเช้ามืดมันหายปวดไปเฉย ๆ คุณคิดว่าโชคดี แล้วก็นอนต่อ [f:app hit:app]
+
+=== dz_lep | rep:9 sys med:me bg:flood cast:me
+น้ำขังกับแผลที่ส้นเท้า
+หลังลุยน้ำท่วมสิบวัน คุณไข้สูง ปวดน่องจนเดินไม่ได้ ตาเหลืองแดง คุณมีแผลเล็ก ๆ ที่ส้นเท้าซึ่งลืมไปแล้ว
+* บอกหมอว่าลุยน้ำมา
+= คำว่าลุยน้ำเปลี่ยนทุกอย่าง หมอสั่งยาฆ่าเชื้อก่อนผลเลือดออก “ฉี่หนูครับ ถ้าไม่บอกผมอาจเดาผิด” คุณซื้อรองเท้าบูตสองคู่ อีกคู่ให้เพื่อนบ้าน [cash-7000 hp-7 bun+5 wit+4]
+> รอดจากโรคฉี่หนู เพราะบอกหมอว่าลุยน้ำมา
+* คิดว่าปวดเมื่อยจากขนของ
+%78 วันที่หกไตเริ่มหยุดงาน คุณได้ฟอกเลือดอยู่สองสัปดาห์ แล้วไตก็กลับมาเหมือนพนักงานที่ลาพักร้อน [cash-48000 hp-19]
+> โรคฉี่หนูลงไต ต้องฟอกเลือดสองสัปดาห์
+%22 น้ำลดลงหมดแล้วในเช้าวันนั้น คุณไม่ทันได้เห็นพื้นบ้านแห้ง [hit:lep]
+
+=== dz_sep | rep:9 sys med:me bg:home@dusk cast:me
+แผลเท่าเม็ดถั่ว
+แผลที่นิ้วเท้าเท่าเม็ดถั่วเขียว สามวันก่อนยังไม่เจ็บ ตอนนี้มีเส้นแดงวิ่งขึ้นไปถึงหน้าแข้ง คุณหนาวจนฟันกระทบกันกลางเดือนเมษา
+* ไปโรงพยาบาลเดี๋ยวนั้น
+%92 เส้นแดงหยุดที่หัวเข่า หมอเอาปากกาขีดไว้แล้วเฝ้าดูทั้งคืน เช้ามามันถอยลงมาครึ่งนิ้ว ทั้งห้องปรบมือ [cash-16000 hp-9 joy+5]
+> รอดจากการติดเชื้อในกระแสเลือด
+%8 เส้นแดงวิ่งเร็วกว่าปากกาของหมอ [cash-16000 hit:sep]
+* ทายาหม่อง
+%58 ตื่นมาในไอซียู คนข้างเตียงบอกว่าคุณเพ้อชื่อปลาทุกชนิดอยู่สองวัน [cash-68000 hp-21]
+> เข้าไอซียูเพราะแผลเท่าเม็ดถั่ว
+%42 ยาหม่องหอมไปทั้งห้อง คืนนั้นไม่มีเสียงฟันกระทบกันแล้ว [hit:sep]
+
+=== dz_rab | rep:12 sys med:me bg:road@dusk cast:me
+หมาที่เดินเป็นเส้นตรง
+หมาตัวหนึ่งเดินน้ำลายยืด ตาขวาง ไม่หลบใคร มันงับน่องคุณแล้วเดินต่อเหมือนไม่มีอะไรเกิดขึ้น แผลเล็กนิดเดียว
+* ล้างแผลด้วยสบู่สิบห้านาที แล้วไปฉีดวัคซีนให้ครบ
+= พยาบาลให้สมุดนัดห้าช่อง คุณไปครบทุกช่อง ผลตรวจหมาตัวนั้นออกมาเป็นบวก คุณเก็บสมุดเล่มนั้นไว้ในกรอบ [cash-2600 hp-1 grit+3 ach:h_rab]
+> โดนหมาบ้ากัด แต่ฉีดวัคซีนครบทุกเข็ม
+* แผลนิดเดียว ใส่ยาแดงก็พอ
+%55 หมาตัวนั้นอีกสองวันนั่งกินข้าวอยู่หน้าวัดปกติ เด็กวัดบอกว่ามันแค่หงุดหงิด คุณเพิ่งรู้ว่าเสี่ยงอะไรไป [hp-3 luck-1]
+%25 คนที่บ้านเห็นแผล ถามเรื่องหมา แล้วลากคุณไปโรงพยาบาลทันเวลา หมอบอกว่าโรคนี้ถ้ามีอาการแล้วไม่มีใครรอด [cash-3000 hp-3 wit+5]
+> เกือบเป็นโรคพิษสุนัขบ้า คนที่บ้านลากไปฉีดวัคซีนทัน
+%20 สองเดือนต่อมา คุณกลัวเสียงน้ำไหล แล้วทุกคนในห้องก็เงียบไปพร้อมกัน [hit:rab]
+`);
+S(`
+=== dz_heart | sys med:me bg:hospital cast:me,x:doctor:m:51
+ช้างที่นั่งบนอก
+คุณกำลังหิ้วถังแก๊ส แล้วช้างตัวหนึ่งก็มานั่งบนอก ร้าวไปถึงกราม เหงื่อแตกทั้งที่ลมเย็น สิบนาทีมันลุกไป หมอดูเส้นกราฟแล้วบอกว่ามันจะกลับมาอีก
+* เริ่มรักษาวันนี้
+= หมอให้ยาอมใต้ลิ้นหนึ่งขวด บอกว่าพกไว้ใกล้กว่าโทรศัพท์ คุณเจาะรูร้อยเชือกห้อยคอ คนนึกว่าหลวงพ่อ [cond:heart hp-5 wit+3]
+> ตรวจพบหลอดเลือดหัวใจตีบ
+* บอกหมอว่าแค่กรดไหลย้อน
+= หมอเขียนคำว่าผู้ป่วยไม่สะดวกรักษา แล้วขีดเส้นใต้สองเส้น [ill:heart:2 hp-9]
+
+=== dz_liver | sys med:me bg:hospital cast:me,x:doctor:f:47
+ตับที่ไม่เคยบ่น
+หมอเอามือกดชายโครงขวา “ตับเป็นอวัยวะที่อดทนที่สุดค่ะ มันไม่บ่นจนเหลือไม่ถึงครึ่ง”
+คุณนึกถึงทุกครั้งที่พูดว่าแก้วสุดท้าย
+* ฟังหมอ
+= คุณขอโทษตับในใจ หมอบอกว่าพูดออกมาก็ได้ คนไข้ทำกันบ่อย [cond:liver hp-6 bun+3]
+> ตรวจพบตับแข็ง
+* ขอกลับบ้านไปคิดก่อน
+= คุณคิดอยู่ที่ร้านเดิม แก้วเดิม [ill:liver:2 hp-9 joy-3]
+
+=== dz_tb | sys med:me bg:hospital cast:me,x:nurse:f:38
+เงาในปอด
+ฟิล์มเอกซเรย์มีเงาสีขาวขนาดเท่าเหรียญสิบตรงปอดบน พยาบาลใส่หน้ากากให้คุณอย่างนุ่มนวล “วัณโรคค่ะ หายได้นะคะ ถ้ากินยาครบ”
+* บอกทุกคนที่บ้านให้มาตรวจ
+= มาครบทั้งบ้าน พบอีกหนึ่งคนที่ยังไม่มีอาการ เขาบ่นคุณสิบนาที แล้วขอบคุณในนาทีที่สิบเอ็ด [cond:tb bun+9 hp-5]
+> ตรวจพบวัณโรค แล้วพาทั้งบ้านไปตรวจ
+* รับยามา แต่ไม่บอกใคร
+= คุณกินข้าวแยกโต๊ะ บอกว่ากำลังลดน้ำหนัก ทุกคนรู้ภายในสามวัน [cond:tb hp-7 joy-5]
+> ตรวจพบวัณโรค
+
+=== dz_sle | sys med:me bg:hospital cast:me,x:doctor:f:42
+ปีกผีเสื้อบนแก้ม
+ผื่นแดงขึ้นที่แก้มสองข้างเป็นรูปปีกผีเสื้อ หมอบอกว่าภูมิคุ้มกันของคุณขยันเกินไป จนจำเจ้าของบ้านไม่ได้
+* ถามว่าต้องอยู่กับมันยังไง
+= “เหมือนอยู่กับหมาดุที่รักเราค่ะ” หมอว่า “ให้อาหารตรงเวลา อย่าให้มันตกใจ และอย่าพาไปตากแดด” [cond:sle hp-6 wit+3]
+> ตรวจพบโรคแพ้ภูมิตัวเอง
+* ซื้อครีมทาผื่น
+= ครีมดีมาก ผิวรอบ ๆ ผื่นสวยขึ้น ผื่นยังอยู่ [ill:sle:2 hp-8 cash-1500]
+
+=== dz_copd | sys med:me bg:hospital cast:me,x:doctor:m:55
+เป่าเทียนไม่ดับ
+หมอให้เป่าท่อ เครื่องวัดขึ้นเข็มนิดเดียว วันเกิดหลานเมื่อเดือนก่อน เทียนเล่มเดียวคุณเป่าสามที
+* รับยาพ่นมาใช้
+= คุณพกยาพ่นในกระเป๋าเสื้อข้างที่เคยใส่ซองบุหรี่ มันพอดีกันอย่างน่าโมโห [cond:copd hp-5 grit+3]
+> ตรวจพบถุงลมโป่งพอง
+* บอกว่าแก่แล้วก็แบบนี้
+= หมอถามว่าอายุเท่าไร แล้วบอกว่าปอดคุณแก่กว่าคุณยี่สิบปี [ill:copd:2 hp-7]
+
+=== dz_thy | sys med:me bg:hospital cast:me,x:doctor:f:39
+ใจที่วิ่งตอนนั่ง
+คุณนั่งดูทีวีเฉย ๆ แต่หัวใจวิ่งหนึ่งร้อยสี่สิบ มือสั่นจนตักซุปเหลือครึ่งช้อน น้ำหนักลดจนเพื่อนขอสูตร
+* เจาะเลือดดู
+= “ไทรอยด์เป็นพิษค่ะ ต่อมเล็กนิดเดียว ป่วนได้ทั้งตัว” คุณนึกถึงหัวหน้าเก่าคนหนึ่ง [cond:thy hp-3 joy+3]
+> ตรวจพบไทรอยด์เป็นพิษ
+* ผอมแล้วดี ไม่รักษา
+= คุณซื้อกางเกงใหม่สองตัว แล้ววูบหน้าเครื่องคิดเงิน [ill:thy:2 hp-7 cash-1800]
+
+=== dz_bad | rep:1 sys med:me bg:ward@night cast:me,x:doctor:f:45,x:nurse:f:33
+คืนที่เครื่องร้อง
+{illb}หนักขึ้นเร็วกว่านัดครั้งหน้า คุณนอนฟังเสียงเครื่องข้างเตียงร้องเป็นจังหวะ พยาบาลเดินมาดูบ่อยกว่าเตียงอื่น คุณนับได้
+* ขอสู้เต็มที่
+%72 หมอทีมกลางคืนเปลี่ยนแผนตอนตีสาม พอฟ้าสางตัวเลขทุกตัวกลับมาเป็นสีเขียว พยาบาลแอบเอาไอศกรีมมาให้หนึ่งถ้วย [icu cash-34000 hp+4 grit+7]
+> ผ่านคืนที่หนักที่สุดของ{illb}มาได้
+%28 ฟ้าสางแล้วตัวเลขยังไม่ขยับ หมอบอกว่ายังมีทาง แค่ยาวกว่าที่คิด [pg+10 cash-34000 hp-5 grit+5]
+* กลับไปรักษาต่อที่บ้าน
+= ตุ๊กแกตัวเดิมทักคุณตอนสามทุ่ม คนที่บ้านผลัดกันนอนหน้าประตู คุณหลับสนิทครั้งแรกในรอบเดือน [pg+6 joy+9 hp-3 str-7]
+=== dz_bad@2 | sys med:me bg:ward cast:me,x:doctor:m:50
+เตียงเดิม
+พยาบาลจำคุณได้ เธอวางผ้าห่มผืนที่คุณชอบไว้ก่อนคุณมาถึง {illb}กลับมาทักทายแรงกว่าครั้งก่อน
+* บอกหมอว่าเอาเลย
+%66 หมอบอกว่าคุณดื้อกว่าโรค คุณขอให้เขียนลงในแฟ้มด้วย [icu cash-38000 grit+7 hp+3]
+> ผ่านระยะหนักของ{illb}มาได้อีกครั้ง
+%34 คราวนี้ใช้เวลานานกว่าเดิม คุณอ่านหนังสือของทุกเตียงจบหมดแล้ว [pg+9 cash-38000 hp-5 wit+3]
+* ขอเวลาคิดหนึ่งคืน
+= คุณโทรหาคนสามคน คุยเรื่องกับข้าว แล้วเช้ามาก็บอกหมอว่าพร้อมแล้ว [pg+12 joy+5 cash-20000]
+
+=== dz_well | rep:1 sys bg:hospital@dawn cast:me,x:doctor:f:44
+ไม่ต้องมาแล้วนะ
+หมอพลิกแฟ้มไปหน้าสุดท้าย แล้วปิดมัน “{illw} ผลดีทุกอย่างค่ะ ปีหน้ามาตรวจครั้งเดียวก็พอ” คุณนั่งอยู่ที่เดิม เพราะไม่รู้ว่าต้องลุกตอนไหน
+* สั่นกระดิ่งหน้าห้อง
+= คนทั้งแถวที่นั่งรอปรบมือให้ คนแปลกหน้าคนหนึ่งปรบดังที่สุด เขาเพิ่งเริ่มวันนี้เป็นวันแรก คุณเดินไปนั่งข้างเขา [joy+19 bun+9 hp+7]
+> หายจาก{illw}
+* เอาใบนัดใบสุดท้ายกลับบ้าน
+= ช่องวันนัดครั้งต่อไปว่างเปล่า สวยกว่าภาพวาดทุกภาพที่คุณเคยเห็น [joy+17 hp+8 str-9]
+> หายจาก{illw} เก็บใบนัดที่ว่างเปล่าไว้
+=== dz_well@2 | sys bg:hospital cast:me,x:nurse:f:40
+หน้าสุดท้ายของแฟ้มอีกเล่ม
+พยาบาลบอกว่าแฟ้มของคุณหนาที่สุดในชั้น แล้วประทับตราว่าสิ้นสุดการรักษา {illw}
+* เลี้ยงขนมทั้งแผนก
+= ขนมกล้วยหนึ่งร้อยห่อ หมดในสิบนาที ยามมารับสองรอบ [joy+17 bun+7 cash-900 hp+6]
+> หายจาก{illw} เลี้ยงขนมกล้วยทั้งแผนก
+* เดินออกประตูช้า ๆ
+= ประตูเลื่อนเปิดเองเหมือนทุกครั้ง แต่ครั้งนี้คุณรู้สึกว่ามันเปิดให้ [joy+17 hp+7]
+> หายจาก{illw}
+
+=== dz_club | anyill rep:9 age:20-90 w:12 bg:pavil cast:me,x:elder:m:66,x:casual:f:38
+ชมรมคนมีโรคประจำตัว
+ป้ายเขียนด้วยมือว่า ห้ามพูดว่าสู้ ๆ คนในวงแนะนำตัวด้วยชื่อโรคก่อน แล้วค่อยชื่อเล่น มีขนมไม่หวานซึ่งไม่มีใครกิน
+* แนะนำตัว
+= “ยินดีต้อนรับ” คุณลุงว่า “ของลุงได้มาสิบเจ็ดปีแล้ว เดี๋ยวลุงสอนวิธีคุยกับมัน” [joy+13 str-13 hp+4 bun+4]
+> เข้าชมรมคนมีโรคประจำตัว
+* นั่งฟังเฉย ๆ
+= มีคนเลื่อนกล่องทิชชูมาให้โดยไม่มอง ทั้งที่คุณยังไม่ได้ร้อง อีกห้านาทีถึงได้ใช้ [str-15 joy+7]
+
+=== dz_kidq | anyill kid age:28-80 rep:9 w:10 bg:home_in@night cast:me,kid
+คำถามก่อนนอน
+{kid}ถามว่าที่กินยาทุกวันนี่ป่วยเหรอ คุณมองกล่องยาเจ็ดช่อง แล้วมองตาคู่ที่เหมือนตาคุณ
+* บอกตามจริง
+= คุณเล่าทุกอย่างด้วยคำง่าย ๆ {kid}ฟังจบ แล้วติดสติกเกอร์รูปดาวลงบนช่องยาของทุกวันที่กินครบ [rel:kid+13 joy+13 grit+5 hp+3]
+> ลูกติดดาวให้ทุกวันที่กินยาครบ
+* บอกว่าเป็นวิตามิน
+= {kid}พยักหน้า แล้วคืนนั้นได้ยินเสียงกระซิบสวดมนต์จากห้องข้าง ๆ มีชื่อคุณอยู่ในนั้น [rel:kid+7 joy+5 bun+5]
+`);
+// ---------- ฉากสุดท้าย ----------
+S(`
+=== dd_den | sys dth:den bg:ward@night cast:me
+จุดแดงเล็ก ๆ
+หน้าต่างห้องผู้ป่วยมีมุ้งลวดขาดอยู่หนึ่งรู ฝนเพิ่งหยุดตก ในกระถางหน้าตึกมีน้ำขังอยู่ใสมาก
+พยาบาลคนหนึ่งเดินลงไปคว่ำมันทีละใบ จนครบทุกใบ ในคืนนั้นเลย
+
+=== dd_flu | sys dth:flu bg:home@dawn cast:me
+แก้วที่ยังอุ่น
+แสงเช้าเข้ามาทางหน้าต่างบานเดิม ไอน้ำลอยจากแก้วช้า ๆ เหมือนลมหายใจ
+คนที่มาเจอนั่งลงข้าง ๆ อยู่นาน กว่าจะยกโทรศัพท์ขึ้น
+
+=== dd_liver | sys dth:liver bg:ward@dusk cast:me
+แก้วสุดท้าย
+เพื่อนทั้งวงมายืนรอบเตียง ไม่มีใครเมา ทุกคนถือน้ำเปล่า
+พวกเขาชนแก้วกันเบา ๆ เสียงใสกว่าทุกครั้งที่เคยชน
+
+=== dd_tb | sys dth:tb bg:ward@dawn cast:me
+ลมหายใจที่ยืมมา
+หน้าต่างเปิดกว้างตามที่หมอสั่ง ลมเช้าเข้ามาเต็มห้อง
+คุณหายใจเข้าครั้งหนึ่ง ยาวเท่าที่ปอดจำได้ แล้วคืนมันให้หน้าต่าง
+
+=== dd_sle | sys dth:sle bg:garden cast:me
+ผีเสื้อ
+วันนี้แดดอ่อนพอที่คุณจะออกมานั่งข้างนอกได้ ร่มคันที่เจ็ดวางอยู่ข้างเก้าอี้ ไม่ต้องกางแล้ว
+ผีเสื้อตัวหนึ่งมาเกาะที่แก้ม นานกว่าที่ผีเสื้อควรจะเกาะ
+
+=== dd_app | sys dth:app bg:home@dawn cast:me
+หายปวดแล้ว
+เช้ามืด ความปวดหายไปหมด คุณคิดว่าเดี๋ยวสาย ๆ จะลุกไปซื้อโจ๊ก
+ร้านโจ๊กวันนั้นเหลือหนึ่งชาม เจ๊เก็บไว้ให้จนสิบโมง
+
+=== dd_lep | sys dth:lep bg:flood@dawn cast:me
+น้ำลด
+รอยน้ำบนฝาบ้านสูงเท่าเอว มีรองเท้าบูตคู่ใหม่วางอยู่หน้าประตู ยังไม่ได้แกะป้ายราคา
+เพื่อนบ้านใส่มันเดินมาช่วยล้างบ้านให้จนสะอาด
+
+=== dd_sep | sys dth:sep bg:ward@night cast:me
+รอยปากกา
+บนขาของคุณมีรอยปากกาขีดไว้ห้าเส้น แต่ละเส้นมีเวลาเขียนกำกับ ลายมือหมอสั่นขึ้นทีละเส้น
+เขานั่งอยู่ข้างเตียงจนเลิกเวร และเลยเวรไปอีกสามชั่วโมง
+
+=== dd_rab | sys dth:rab bg:ward@dusk cast:me
+หมาหน้าวัด
+ข่าวของคุณทำให้ทั้งตำบลพาหมามาฉีดวัคซีน ต่อแถวยาวจากศาลาถึงถนน
+หมาสองร้อยสิบเอ็ดตัว ไม่มีตัวไหนรู้ว่ามาเพราะใคร
+`);
+Object.assign(G.ACHS, { h_den: ['คว่ำกระถาง', 'รอดจากไข้เลือดออกเพราะไปหาหมอทัน'], h_rab: ['สมุดนัดห้าช่อง', 'ฉีดวัคซีนพิษสุนัขบ้าครบทุกเข็ม'] });
+G.FACTS && G.FACTS.push(['ไข้เลือดออก วันที่ไข้ลดคือวันที่ต้องระวัง', 'ช่วงไข้ลดอาจเกิดภาวะช็อกได้ และไม่ควรซื้อยาลดไข้แก้ปวดกลุ่มแอสไพรินหรือไอบูโพรเฟนกินเอง ถ้าไข้สูงหลายวันให้ไปหาหมอ', 'กรมควบคุมโรค', 'https://ddc.moph.go.th/']);
+})(window.NNP);
+</script>
+<script>
+// ---------- data/car-13doc.js ----------
+'use strict';
+// เรื่องของแพทย์ชุดใหม่ ตั้งแต่เวรแรกถึงวันที่ลูกศิษย์มาตรวจให้ โรงพยาบาลและคนไข้แต่งขึ้นทั้งหมด
+(function (G) {
+const S = G.STORY;
+G.SAGAS(`
+zd4 | หมู่บ้านที่ป่วยพร้อมกัน | doctor | 5 | jlv:0-6
+zd5 | สมุดรับแขกห้อง 9 | doctor | 5 | jy:3-
+`);
+S(`
+=== dq_line | jlv:0-3 w:12 bg:hospital@dawn cast:me,x:elder:f:74,x:nurse:f:35
+คิวที่ 1 ที่มาทุกวัน
+คุณยายได้คิวที่หนึ่งทุกเช้าวันจันทร์ถึงศุกร์ ตรวจแล้วไม่เคยเป็นอะไร พยาบาลบอกว่าแกมาตั้งแต่ตีสี่
+* ถามว่าที่บ้านมีใครอยู่บ้าง
+= ไม่มี ตั้งแต่ตาเสีย แกชอบเสียงคนเรียกชื่อ คุณเลยจ้างแกเป็นคนเรียกคิว เสียงดังฟังชัด เรียกครบทุกคนพร้อมคำว่าลูก [bun+19 joy+17 perf+9]
+> คุณยายคิวที่หนึ่งได้งานเรียกชื่อคนไข้
+* ตรวจให้เหมือนทุกวัน
+= ความดันปกติ หัวใจปกติ แกขอบคุณ แล้วไปนั่งต่อที่ม้านั่งตัวเดิมจนเที่ยง [bun+5 perf+3]
+
+=== dq_dengue | jlv:0-4 w:12 bg:ward cast:me,x:casual:m:34,x:kid:f:7
+ไข้ลดแล้ว ขอกลับบ้าน
+พ่อของเด็กเก็บกระเป๋าแล้ว ไข้ลูกลดเมื่อเช้า พรุ่งนี้เขาต้องไปทำงานไม่งั้นโดนหักสองแรง เด็กเงียบ มือเย็น
+* นั่งลง วาดกราฟให้ดูบนหลังมือตัวเอง
+= คุณวาดเส้นไข้ที่ลง กับอีกเส้นที่ลงตาม เขามองนาน แล้ววางกระเป๋า ตีสองคืนนั้นเด็กช็อกจริง และทุกคนอยู่ตรงนั้นพอดี [bun+17 perf+15 joy+13 wit+5]
+> วาดกราฟบนหลังมือ จนพ่อยอมให้ลูกนอนต่ออีกคืน
+* เขียนใบรับรองให้ที่ทำงานเขาด้วย
+= นายจ้างโทรมาถาม คุณเล่าให้ฟังสี่นาที เขาบอกว่าลูกเขาก็เจ็ดขวบ แล้วไม่หักสักแรง [charm+9 bun+17 perf+11 joy+11]
+> โทรคุยกับนายจ้างจนพ่อได้เฝ้าลูกที่เป็นไข้เลือดออก
+
+=== dq_sugar | jlv:1-5 w:11 bg:hospital cast:me,x:casual:m:52,x:cook:f:50
+น้ำตาลสี่ร้อย
+คนไข้เบาหวานสาบานว่าไม่กินหวาน เมียเขานั่งข้าง ๆ เป็นแม่ค้าขนมหวาน ทั้งคู่ไม่สบตาคุณ
+* ถามว่าขนมไหนขายดีสุด
+= ทองหยอด เขาชิมให้ทุกหม้อมายี่สิบปี เพราะกลัวเมียขายไม่ออก คุณเสนอให้จ้างหลานชิมแทน น้ำตาลเขาเหลือหนึ่งร้อยสี่สิบ ขนมขายดีกว่าเดิม [wit+11 joy+17 perf+11 bun+5]
+> คนไข้เบาหวานที่ชิมทองหยอดให้เมียทุกหม้อ
+* เพิ่มยา
+= ตัวเลขลงมาร้อยเดียว เขายังชิมอยู่ คุณได้ทองหยอดหนึ่งกล่องกลับบ้าน [perf+5 joy+5]
+
+=== dq_google | yr:2553- jlv:0-6 w:10 bg:hospital cast:me,x:dev:m:33
+คนไข้ที่รู้มากกว่าหมอ
+เขาพิมพ์งานวิจัยมาสิบเจ็ดหน้า ไฮไลต์สามสี บอกว่าตัวเองเป็นโรคที่มีคนเป็นทั้งโลกสี่สิบคน
+* อ่านให้จบทั้งสิบเจ็ดหน้า
+= หน้าที่สิบสองมีประโยคหนึ่งที่คุณไม่เคยรู้ เขาไม่ได้เป็นโรคนั้น แต่คนไข้อีกคนของคุณเป็น [wit+17 perf+15 bun+7 joy+9]
+> งานวิจัยของคนไข้คนหนึ่ง ช่วยวินิจฉัยคนไข้อีกคน
+* บอกว่าเครียดครับ พักผ่อนเยอะ ๆ
+= เขาเครียดขึ้น [perf-3 joy-2]
+
+=== dq_mistake | jlv:1-4 w:11 bg:office@night cast:me,x:doctor:f:28
+ใบสั่งยาที่มีเลขศูนย์เกินมา
+น้องแพทย์ใช้ทุนสั่งยาผิดสิบเท่า พยาบาลจับได้ก่อนถึงคนไข้สามก้าว น้องนั่งอยู่ในห้องพักแพทย์ ถอดเสื้อกาวน์แล้ว
+* เล่าเรื่องเลขศูนย์ของตัวเอง
+= คุณเปิดลิ้นชัก หยิบใบสั่งยาเมื่อเก้าปีก่อนออกมา มันมีศูนย์เกินมาเหมือนกัน น้องอ่าน แล้วหยิบเสื้อกาวน์มาใส่ [bun+17 charm+9 joy+9 perf+7]
+> เก็บใบสั่งยาที่เคยเขียนผิดไว้ให้รุ่นน้องดู
+* แก้ระบบให้เตือนอัตโนมัติ
+= โปรแกรมร้องปี๊บทุกครั้งที่เลขแปลก สามเดือนมันร้องสิบเจ็ดครั้ง ชื่อคุณเองอยู่ในนั้นสองครั้ง [wit+13 perf+17]
+> แก้ระบบสั่งยาให้เตือนเมื่อเลขแปลก
+
+=== dq_boat | jlv:0-4 w:9 bg:mekong@night cast:me,x:rescue:m:41,x:casual:f:24
+คลอดกลางแม่น้ำ
+เรือข้ามฟากเครื่องดับกลางน้ำ หญิงท้องแก่เริ่มปวดทุกสองนาที มีไฟฉายหนึ่งกระบอก ผ้าขาวม้าสามผืน กับคุณ
+* ทำคลอดบนเรือ
+= เด็กร้องครั้งแรกตอนเรือลอยไปติดเกาะพอดี คนเรือเอาไฟฉายส่องฟ้าฉลอง แม่ตั้งชื่อว่าท่าเรือ คุณอธิบายว่าเขามีชื่อเล่นอื่นได้นะ [bun+19 joy+21 grit+9 fame+2]
+> ทำคลอดบนเรือที่เครื่องดับกลางแม่น้ำ
+* ให้คนเรือช่วยพายเข้าฝั่งให้เร็วที่สุด
+= ผู้โดยสารสิบเอ็ดคนพายด้วยทุกอย่างที่แบนพอ เข้าฝั่งทันก่อนสองนาที คนที่พายด้วยถาดขนมครกได้อุ้มเด็กคนแรก [charm+9 bun+13 joy+17]
+> ผู้โดยสารช่วยกันพายเรือด้วยถาดขนมครก ส่งคนท้องทัน
+
+=== dq_strike | jlv:2-5 w:10 bg:hospital@night cast:me,x:casual:m:38,x:guard:m:50
+คนเมากับเก้าอี้
+ห้องฉุกเฉินตีหนึ่ง คนเมายกเก้าอี้ขู่ว่าถ้าเพื่อนเขาตาย หมอก็ต้องตาย เพื่อนเขานอนรอเย็บคิ้วอยู่ ยังคุยได้
+* ให้เพื่อนเขาพูดเอง
+= “วางลงเถอะไอ้เปี๊ยก กูอายหมอ” เปี๊ยกวางเก้าอี้ แล้วนั่งลงบนมัน ร้องไห้ คุณเย็บคิ้วเก้าเข็ม เปี๊ยกจับมือเพื่อนตลอด [charm+11 grit+9 joy+9 bun+7]
+> คนเมายกเก้าอี้ขู่ แล้วนั่งร้องไห้บนเก้าอี้ตัวนั้น
+* กดปุ่มฉุกเฉิน
+= ยามมาในสี่สิบวินาที วันรุ่งขึ้นเปี๊ยกเอาพวงมาลัยมาขอโทษ พร้อมเก้าอี้ใหม่หนึ่งตัว [perf+9 grit+5 joy+7]
+
+=== dq_sleep | jlv:0-3 w:11 bg:road@dawn cast:me
+ไฟเขียวที่สาม
+ออกเวรสามสิบสองชั่วโมง คุณจอดติดไฟแดง ตื่นมาอีกทีมีคนเคาะกระจก ไฟเขียวไปสามรอบแล้ว ไม่มีใครบีบแตรเลย เพราะเห็นเสื้อกาวน์พาดเบาะ
+* จอดรถ นอนให้พอ
+= คุณนอนในปั๊มสี่ชั่วโมง ตื่นมาเจอกาแฟกระป๋องกับกระดาษโน้ตบนฝากระโปรง ว่า ขอบคุณที่รักษาพ่อหนู [str-15 joy+15 hp+4]
+> หลับติดไฟแดงสามรอบหลังออกเวร ไม่มีใครบีบแตร
+* เสนอให้โรงพยาบาลจัดรถส่งหมอออกเวร
+= ใช้งบน้อยกว่าเครื่องกาแฟหนึ่งเครื่อง ปีนั้นไม่มีใครหลับในอีกเลย [perf+17 bun+11 wit+5]
+> จัดรถส่งหมอที่ออกเวรกลับบ้าน
+
+=== dq_last | jlv:2-6 w:11 bg:ward@dusk cast:me,x:elder:m:81,x:casual:f:50
+ขอเบียร์หนึ่งแก้ว
+คนไข้ระยะท้ายขอสิ่งเดียว เบียร์เย็น ๆ หนึ่งแก้ว ริมหน้าต่างตอนพระอาทิตย์ตก กฎโรงพยาบาลมีสิบสองข้อที่ห้าม
+* เซ็นอนุญาตเป็นยาพิเศษ
+= คุณเขียนในแฟ้มว่า หนึ่งแก้ว ครั้งเดียว ก่อนพระอาทิตย์ตก เขาจิบได้สองอึก บอกว่าไม่อร่อยเท่าที่จำได้ แล้วหัวเราะจนลูกสาวหัวเราะตาม [bun+19 joy+13 charm+5]
+> เขียนใบสั่งยาเป็นเบียร์หนึ่งแก้ว
+* อธิบายว่าทำไมไม่ได้
+= เขาพยักหน้า บอกว่าเข้าใจ พระอาทิตย์ตกสวยมาก ไม่มีใครพูดอะไร [joy-7 wit+3]
+
+=== dq_ghostnurse | jlv:0-3 w:8 bg:ward@night cast:me,x:nurse:f:55
+พยาบาลที่ไม่มีชื่อในตารางเวร
+คนไข้สามเตียงบอกตรงกันว่าเมื่อคืนมีพยาบาลแก่ ๆ มาห่มผ้าให้ ในตารางเวรไม่มีใครแก่เลย
+* นั่งเฝ้าดูคืนหนึ่ง
+= ตีสาม ป้าแม่บ้านที่เกษียณไปแล้วสองปีเดินเข้ามาทางประตูหลัง ห่มผ้าครบทุกเตียง แล้วกลับบ้าน เธอบอกว่านอนไม่หลับถ้าไม่ได้ทำ [bun+17 joy+17 perf+5]
+> ผีพยาบาลที่ห่มผ้าให้คนไข้ คือป้าแม่บ้านที่เกษียณแล้ว
+* บอกคนไข้ว่าฝันไป
+= คืนถัดมาคุณงีบบนเก้าอี้ ตื่นมามีผ้าห่ม [joy+13 hp+2]
+
+=== dq_tele | yr:2563- jlv:1-5 w:10 bg:office cast:me,x:elder:f:70
+ตรวจผ่านจอ
+คุณยายบนดอยตรวจทางวิดีโอคอลครั้งแรก กล้องจ่ออยู่ที่เพดาน คุณเห็นจิ้งจกชัดมาก
+* คุยกับจิ้งจกไปก่อน
+= คุณถามจิ้งจกว่ากินยาครบไหม ยายหัวเราะจนกล้องหล่นลงมาเจอหน้าพอดี คุณเห็นว่าปากแกเบี้ยวไปนิดเดียว รถไปรับทันในสามชั่วโมง [wit+9 bun+17 perf+15 joy+13]
+> เห็นอาการเส้นเลือดสมองของคุณยายผ่านวิดีโอคอล
+* ขอคุยกับหลาน
+= หลานจัดกล้องให้ตรง แล้วขอให้คุณช่วยดูแผลที่เข่าหมาด้วย [joy+11 perf+7]
+
+=== dq_drug | jlv:2-6 w:10 bg:cafe cast:me,x:boss:m:40
+ทริปดูงานที่ไม่มีงาน
+ผู้แทนบริษัทยาเชิญไปดูงานต่างประเทศห้าวัน ในกำหนดการมีคำว่าอิสระอยู่สี่วัน ยาตัวใหม่ของเขาแพงกว่าตัวเดิมหกเท่า ผลเท่ากัน
+* ขอเอกสารเปรียบเทียบยาทั้งสองตัวแทนตั๋ว
+= เขายิ้มค้าง คุณเขียนบันทึกหนึ่งหน้า ทั้งจังหวัดไม่เปลี่ยนยา ประหยัดปีละสิบเอ็ดล้าน ได้เครื่องฟอกไตเพิ่มสามเครื่อง [bun+21 perf+15 wit+7]
+> ไม่ไปดูงาน แล้วเงินค่ายากลายเป็นเครื่องฟอกไตสามเครื่อง
+* ไป
+= ทะเลสวย โรงแรมสวย ใบสั่งยาหลังจากนั้นหนักมือขึ้นอย่างประหลาด [joy+9 bun-15 perf+3]
+
+=== dq_student | jlv:3-6 w:11 bg:ward cast:me,x:doctor:f:24,x:elder:m:69
+คำถามที่ไม่มีในตำรา
+นักศึกษาแพทย์รายงานเคสครบทุกตัวเลข คุณถามว่าคนไข้ชอบกินอะไร เธอเปิดแฟ้มหาอยู่นาน
+* ให้ไปถาม แล้วค่อยกลับมารายงานใหม่
+= เธอกลับมาหนึ่งชั่วโมงต่อมา ตาแดง “แกงเลียงค่ะ ภรรยาเขาทำ ภรรยาเสียไปเดือนที่แล้ว เขาเลยไม่กินยา” นั่นคือคำวินิจฉัย [bun+17 wit+7 perf+15 joy+11]
+> สอนนักศึกษาแพทย์ให้ถามว่าคนไข้ชอบกินอะไร
+* ตอบให้เอง
+= คุณตอบว่าแกงเลียง เธอถามว่ารู้ได้ยังไง คุณบอกว่าถาม [wit+5 perf+7 joy+7]
+
+=== dq_mirror | jlv:3-6 age:45- w:12 bg:hospital cast:me,x:doctor:m:30
+เตียงฝั่งตรงข้าม
+คุณนอนรอส่องกล้อง หมอหนุ่มเดินเข้ามาแนะนำตัว ลากเก้าอี้มานั่งฝั่งเดียวกับคุณ เขาวาดรูปลำไส้บนหลังใบนัด
+“อาจารย์สอนผมไว้ครับ” เขาว่า “ปีสาม วันพฤหัส อาจารย์คงจำไม่ได้”
+* บอกว่าจำได้
+= คุณจำไม่ได้ แต่จำเก้าอี้ตัวนั้นได้ เขาทำทุกอย่างถูก รวมถึงตอนที่เงียบ [joy+19 bun+13 hp+4]
+> ลูกศิษย์ลากเก้าอี้มานั่งฝั่งเดียวกับคุณ
+* ถามว่าวาดอะไร
+= “ลำไส้ครับ” มันเหมือนถนนเลียบแม่น้ำ คุณบอกว่าสวยกว่าที่อาจารย์วาด ซึ่งเป็นความจริง [joy+19 wit+5]
+> ลูกศิษย์วาดลำไส้บนหลังใบนัด สวยกว่าที่คุณเคยวาด
+`, 'job:doctor cat:job');
+S(`
+=== zd4_1 | sys bg:hospital cast:me,x:farmer:m:51,x:kid:m:8
+ปวดท้องสิบเก้าคน
+วันเดียวมีคนไข้ปวดท้อง มือชา จากหมู่บ้านเดียวกันสิบเก้าคน ทุกคนบอกว่าไม่ได้กินอะไรแปลก ทุกคนพูดประโยคนี้เหมือนกันเกินไป
+* ถามว่าใครในหมู่บ้านไม่ป่วย
+= มีบ้านเดียวที่ไม่ป่วยเลย บ้านนั้นซื้อน้ำถังกิน [wit+11 perf+7 mk:dwell]
+> สิบเก้าคนป่วยพร้อมกัน ยกเว้นบ้านที่ซื้อน้ำถัง
+* เก็บตัวอย่างเลือดทุกคน
+= ผลออกในเก้าวัน ตัวเลขหนึ่งตัวสูงกว่าปกติสิบเอ็ดเท่า เด็กสูงที่สุด [perf+11 wit+5 mk:dblood]
+> ผลเลือดเด็กทั้งหมู่บ้านสูงกว่าปกติสิบเอ็ดเท่า
+
+=== zd4_2 | sys bg:village cast:me,x:headman:m:58,x:elder:f:70
+บ่อน้ำกลางหมู่บ้าน
+{mk:dwell?คุณยืนดูบ่อน้ำที่ทุกบ้านใช้ ยกเว้นบ้านเดียว|คุณไล่ถามทีละบ้าน จนทุกนิ้วชี้มาที่บ่อเดียวกัน} น้ำใสมาก ใสจนไม่มีลูกน้ำสักตัว ผู้ใหญ่บ้านขอให้ตรวจเงียบ ๆ เพราะโรงงานข้างหมู่บ้านจ้างคนไปครึ่งหนึ่ง
+* บอกทุกคนให้หยุดใช้บ่อวันนี้เลย
+= ผู้ใหญ่บ้านหน้าซีด แต่เป็นคนแรกที่เดินไปปิดฝาบ่อ เขาก็มีหลาน [bun+15 grit+9 mk:dstop]
+> ปิดบ่อน้ำกลางหมู่บ้าน
+* ขอน้ำไปตรวจสามแห่ง
+= สามห้องแล็บ สามซอง คุณส่งโดยไม่บอกใครว่ามีกี่ซอง ผลตรงกันทั้งสาม [wit+13 perf+9 mk:dthree]
+> ส่งน้ำบ่อไปตรวจสามแห่ง ได้ผลตรงกัน
+
+=== zd4_3 | sys bg:factory cast:me,x:boss:m:55,x:office:f:36
+ใบบริจาคสองล้าน
+ผู้จัดการโรงงานมาพบ เสนอเครื่องเอกซเรย์ใหม่ให้โรงพยาบาล เขาไม่พูดเรื่องน้ำเลย คุณสังเกตว่าเขาดื่มน้ำขวดที่เอามาเอง
+* เลื่อนแก้วน้ำบ่อไปให้เขา
+= เขามองแก้วนานมาก ไม่ดื่ม คุณก็ไม่พูด ความเงียบนั้นถูกจดลงในรายงานการประชุมโดยเลขาของเขาเอง [grit+15 wit+7 joy+7 mk:dglass]
+> เลื่อนแก้วน้ำบ่อให้ผู้จัดการโรงงาน เขาไม่ดื่ม
+* ขอเป็นเครื่องกรองน้ำทั้งหมู่บ้านแทน
+= เขาตกลงเร็วจนน่าสงสัย คุณรับเครื่องกรอง และยังส่งรายงานตามเดิม [bun+13 wit+9 mk:dfilter]
+> รับเครื่องกรองน้ำ แต่ยังส่งรายงาน
+
+=== zd4_4 | sys bg:court cast:me,x:lawyer:f:45,x:farmer:m:52
+หมอเป็นพยาน
+ทนายโรงงานถามในศาลว่าหมอมั่นใจร้อยเปอร์เซ็นต์ไหม คุณเป็นหมอ คุณไม่เคยมั่นใจร้อยเปอร์เซ็นต์กับอะไรเลย
+* ตอบว่าเก้าสิบเก้า แล้วอธิบายอีกหนึ่ง
+= คุณอธิบายหนึ่งเปอร์เซ็นต์นั้นอยู่ยี่สิบนาที ผู้พิพากษาบอกว่าเป็นหนึ่งเปอร์เซ็นต์ที่น่าเชื่อถือที่สุดที่เคยฟัง [wit+15 perf+13 grit+7 mk:dcourt]
+> ให้การในศาลว่าเก้าสิบเก้าเปอร์เซ็นต์ แล้วอธิบายที่เหลือ
+* เปิดรูปเด็กทั้งสิบเอ็ดคน
+= คุณเรียกชื่อทีละคน พร้อมตัวเลขของแต่ละคน ทนายขอให้หยุดที่คนที่หก ศาลบอกให้อ่านต่อ [bun+15 charm+9 perf+9 mk:dcourt]
+> อ่านชื่อเด็กสิบเอ็ดคนในศาล
+
+=== zd4_5 | sys bg:village@dawn cast:me,x:kid:m:12,x:headman:m:62
+ลูกน้ำตัวแรก
+สี่ปีผ่านไป โรงงานแก้ระบบ จ่ายค่ารักษา หมู่บ้านเปิดฝาบ่ออีกครั้ง ทุกคนก้มมองพร้อมกัน เด็กชายคนที่ตัวเลขสูงที่สุดตะโกนขึ้นมา
+“มีลูกน้ำ!”
+* ตะโกนดีใจด้วย
+= เป็นครั้งเดียวในอาชีพที่คุณดีใจเมื่อเห็นลูกน้ำยุง แล้วคุณก็สั่งให้ใส่ปลาหางนกยูงทันที [joy+23 bun+23 perf+15]
+> บ่อน้ำกลับมามีลูกน้ำอีกครั้ง
+* ตักขึ้นมาดื่มหนึ่งแก้ว
+= {mk:dglass?คุณใช้แก้วใบเดียวกับที่เคยเลื่อนให้ผู้จัดการ|แก้วใบนั้นส่งต่อกันไปทั้งหมู่บ้าน} น้ำไม่มีรสอะไรเลย อร่อยที่สุด [joy+25 bun+21 perf+13]
+> ดื่มน้ำจากบ่อเดิมหนึ่งแก้ว
+
+=== zd5_1 | sys bg:ward@night cast:me,x:elder:f:78
+ห้องที่ไม่มีใครขอเข้า
+ห้อง 9 เป็นห้องเดี่ยวท้ายตึก สำหรับคนที่รักษาไม่ได้แล้ว บนโต๊ะมีสมุดเปล่าวางอยู่ คนไข้คนแรกเขียนไว้หนึ่งบรรทัดว่า วิวดีนะ
+* อ่านแล้วเปิดม่านให้กว้างขึ้น
+= คุณเพิ่งสังเกตว่าหน้าต่างห้องนี้เห็นแม่น้ำ ห้องพักแพทย์เห็นลานจอดรถ [bun+11 joy+7 mk:dview]
+> พบสมุดในห้อง 9 เขียนว่าวิวดีนะ
+* เขียนตอบว่าจริงครับ
+= เช้ามามีบรรทัดใหม่ว่า งั้นหมอมานั่งบ้างสิ คุณมาทุกคืนวันพุธตั้งแต่นั้น [bun+13 joy+9 mk:dwed]
+> เขียนตอบในสมุดห้อง 9
+
+=== zd5_2 | sys bg:ward cast:me,x:cook:m:66,x:nurse:f:30
+สูตรหมูฮ้องหน้า 14
+พ่อครัวที่ไม่มีลูกหลานเขียนสูตรหมูฮ้องลงในสมุดก่อนเสีย เขาเขียนว่าอย่าใจร้อน ขีดเส้นใต้สามเส้น
+* ทำตามสูตรในครัวโรงพยาบาล
+= ไหม้สองหม้อ หม้อที่สามหอมไปถึงตึกเด็ก ตั้งแต่นั้นวันที่ 14 ของทุกเดือน โรงอาหารมีหมูฮ้อง ไม่มีใครรู้ว่าทำไมเป็นวันที่ 14 [joy+17 bun+17 mk:dpork]
+> หมูฮ้องของคนไข้ห้อง 9 มีขายที่โรงอาหารทุกวันที่ 14
+* อ่านให้เขาฟังว่ามีคนจดไปแล้วสิบสองคน
+= เขายิ้ม ถามว่ามีใครใส่ซีอิ๊วหวานไหม คุณบอกว่าไม่มี เขาหลับสบายมาก [bun+17 joy+9 mk:dread]
+> อ่านชื่อคนที่จดสูตรหมูฮ้องให้พ่อครัวฟัง
+
+=== zd5_3 | sys bg:office cast:me,x:boss:m:57,x:office:f:42
+ห้อง 9 จะเป็นห้องประชุม
+ฝ่ายบริหารต้องการห้องที่วิวดี ห้อง 9 ไม่ทำเงิน ใช้หนังสือสามบรรทัดก็ปิดได้
+* วางสมุดเล่มนั้นบนโต๊ะประชุม
+= ผู้อำนวยการเปิดอ่านหน้าแรก แล้วไม่ยอมส่งต่อให้ใคร ประชุมเลิกช้าไปสองชั่วโมง มติคือซื้อสมุดเล่มใหม่ให้ด้วย [charm+11 bun+17 perf+9 mk:dkeep]
+> สมุดห้อง 9 ทำให้ไม่มีใครปิดห้อง
+* เสนอให้ใช้ลานจอดรถผู้บริหารแทน
+= ไม่มีใครหัวเราะ คุณก็ไม่ได้หัวเราะ สุดท้ายห้องประชุมไปอยู่ชั้นใต้ดิน วิวท่อแอร์ [grit+13 joy+13 perf+3 mk:dkeep]
+> ย้ายห้องประชุมไปชั้นใต้ดินแทนห้อง 9
+
+=== zd5_4 | sys bg:ward@dusk cast:me,x:teacher:f:71
+ลายมือที่คุณรู้จัก
+คนไข้ใหม่ห้อง 9 เป็นครูประถมเกษียณ เธออ่านสมุดทั้งเล่ม แล้วหยิบปากกาแดงขึ้นมาแก้คำผิด
+“หมอ” เธอเรียก “คำว่าขอบคุณ ไม่มี ร เรือ”
+* นั่งให้ครูตรวจการบ้าน
+= {mk:dwed?ทุกบรรทัดคืนวันพุธของคุณโดนวงไปสิบเอ็ดที่|คุณเขียนเพิ่มหนึ่งหน้า โดนวงไปหกที่} เธอให้คะแนนเจ็ดเต็มสิบ บอกว่าเนื้อหาดี [joy+17 bun+15 wit+5 mk:dred]
+> คุณครูห้อง 9 ตรวจคำผิดในสมุดด้วยปากกาแดง
+* ให้เธอเป็นคนตั้งชื่อสมุด
+= เธอคิดอยู่สามวัน แล้วเขียนบนปกว่า แบบฝึกหัด [bun+17 joy+13 mk:dname]
+> สมุดห้อง 9 มีชื่อว่าแบบฝึกหัด
+
+=== zd5_5 | sys bg:ward@dawn cast:me,x:nurse:f:36,x:casual:f:33
+หน้าสุดท้าย
+สมุดเหลือหน้าเดียว หญิงสาวคนหนึ่งมาที่ห้อง 9 ไม่ได้มาในฐานะคนไข้ แม่ของเธอเคยนอนที่นี่ เธออยากอ่านลายมือแม่อีกครั้ง
+* ให้สมุดเธอทั้งเล่ม
+= เธออ่านจบแล้วไม่ยอมเอาไป เธอเขียนหน้าสุดท้ายว่า วิวดีจริง ๆ ด้วยค่ะแม่ แล้ววางมันไว้ที่เดิม [bun+25 joy+21 perf+9]
+> หน้าสุดท้ายของสมุดห้อง 9 เขียนว่าวิวดีจริง ๆ ด้วยค่ะแม่
+* ชวนนั่งดูแม่น้ำด้วยกัน
+= {mk:dpork?วันนี้วันที่ 14 คุณยกหมูฮ้องมาสองจาน|พยาบาลเอากาแฟมาให้สองแก้ว} ไม่มีใครพูดอะไรจนเรือลำที่สามผ่านไป สมุดเล่มใหม่วางรออยู่แล้วบนโต๊ะ [bun+23 joy+23]
+> นั่งดูแม่น้ำจากห้อง 9 กับลูกสาวของคนไข้เก่า
+`);
+})(window.NNP);
+</script>
+<script>
+// ---------- data/spo-0.js ----------
+'use strict';
+// นักกีฬา: จังหวะในเกม คู่แข่ง ทางเลือกสายเรียนตอน ม.1 ฉากกลาง และชีวิตโค้ช คน ทีม และสโมสรแต่งขึ้นทั้งหมด
+(function (G) {
+const P = G.SPT, S = G.STORY, L = s => s.trim().split('\n').map(l => { const a = l.split(' | '); return { q: a[0], o: a.slice(1).map((t, i) => { const [n, x] = t.split(' > '); return [n, 2 - i, x]; }) }; });
+P.SIT = { // สถานการณ์ | ทางที่ดีที่สุด > ผล | พอได้ > ผล | ผิดจังหวะ > ผล
+  bad: L(`
+คู่แข่งถอยไปยืนชิดเส้นหลัง รอลูกตบของคุณ | หยอดหน้าเน็ต > เขาพุ่งมาสุดตัว ลูกตกก่อนหนึ่งคืบ | ตบมุม > เขาอ่านออก แต่ยังรับไม่ถนัด | โยนลึก > ลูกลอยไปหาเขาพอดี
+คู่แข่งยืนชิดเน็ต เอนตัวมาข้างหน้า | งัดโด่งข้ามหัว > เขาถอยไม่ทัน ได้แต่มองตาม | ตบตัว > เขายกไม้บังทัน | หยอดสั้น > เข้าทางเขาที่สุด
+ลูกลอยสูงกลางคอร์ต ไม่มีลมแอร์ | กระโดดตบเต็มแรง > เสียงดังจนกรรมการสะดุ้ง | ตบครึ่งแรงลงข้าง > ได้เปรียบแต่ยังไม่จบ | หยอด > เสียโอกาสไปฟรี ๆ
+คุณเสียหลักอยู่มุมหลังซ้าย ลูกต่ำมาก | โยนสูงซื้อเวลา > ลูกขึ้นไปนานพอให้คุณกลับมายืนกลางคอร์ต | สะบัดข้อมือหยอด > เฉียดเน็ตไปนิดเดียว | ฝืนตบ > ติดเน็ตเต็ม ๆ
+คู่แข่งหายใจแรง มือเท้าสะเอว | เล่นยาว ลากเขาวิ่งสี่มุม > แรลลีที่ยี่สิบสองเขาหยุดวิ่ง | เร่งจบ > ได้บ้างเสียบ้าง | ขอพักเช็ดเหงื่อ > เขายิ้มขอบคุณ
+เสิร์ฟของคุณ แต้มสำคัญ เขายืนถอยหลังกว่าปกติ | เสิร์ฟสั้นเรี่ยเน็ต > เขาต้องเหยียดจนเสียสมดุล | เสิร์ฟตัว > รับได้แบบงง ๆ | เสิร์ฟโด่ง > นั่นคือสิ่งที่เขารอ
+เขาถนัดขวา และเพิ่งตบไปสามลูกติด | วางลูกไปแบ็กแฮนด์หลัง > ลูกคืนมาอ่อน คุณปิดได้ | ตบสวน > แลกกันจนลุ้น | ส่งไปโฟร์แฮนด์ > ลูกที่สี่ตามมาทันที
+ลมจากแอร์พัดไปทางฝั่งเขา | โยนสั้นลงกว่าปกติ > ลมพาไปตกบนเส้นพอดี | หยอดอย่างเดียว > ปลอดภัยแต่เขาเริ่มจับทาง | โยนเต็มแรง > ออกหลังไปครึ่งเมตร
+คู่แข่งหลอกด้วยไหล่ แต่ปลายเท้าชี้ไปทางซ้าย | ขยับไปทางปลายเท้า > เท้าไม่เคยโกหก | ยืนกลางรอดู > ทันแบบเฉียดฉิว | เชื่อไหล่ > ไหล่โกหกเก่งมาก
+ลูกมาตรงตัว เร็วมาก | ย่อเข่า บล็อกเบา ๆ > ลูกตายคาหน้าเน็ต | ยกไม้ดันกลับ > ยังอยู่ในเกม | หลบ > กรรมการบอกว่าลูกดี
+คุณนำห่าง คนดูเริ่มเชียร์อีกฝั่ง | เล่นจังหวะเดิม ไม่รีบ > เสียงเชียร์ค่อย ๆ เบาลงเอง | บุกหนักขึ้น > เสี่ยงโดยไม่จำเป็นนิดหน่อย | ลองลูกโชว์ > ลงในคลิปรวมความผิดพลาด
+คุณตามอยู่หลายแต้ม มือเริ่มสั่น | หายใจยาว เล่นทีละลูก > แต้มแรกกลับมา แล้วแต้มที่สองก็ตาม | เปลี่ยนไม้ > ได้พักหายใจ | ตบทุกลูก > หมดแรงก่อนหมดใจ
+เขาเพิ่งพลาดลูกง่าย และมองไปที่โค้ช | เสิร์ฟเร็วทันที > เขายังคิดเรื่องเมื่อกี้อยู่ | บุกมุมเดิม > ได้ผลครึ่งหนึ่ง | รอให้เขาพร้อม > สุภาพมาก และเสียแต้ม
+ลูกปัดเน็ตแล้วร่วงฝั่งคุณช้า ๆ | พุ่งช้อนด้วยปลายไม้ > ขนลูกหลุดไปสองเส้น แต่ข้ามไปได้ | ก้าวยาวตักขึ้น > ลอยไปหน่อย | ยืนดู > สวยมาก แล้วก็ตก
+เกมลากมาถึงแรลลีที่สามสิบ | ตัดจังหวะด้วยลูกหยอดไขว้ > ทั้งสนามร้องออกมาพร้อมกัน | รอเขาพลาด > ใครพลาดก่อนก็ไม่แน่ | ตบจากหลังคอร์ต > แรงเหลือไม่พอ
+เขาชอบวิ่งไปดักหน้าเน็ตหลังหยอด | ดันลูกเร็วไปหลังคอร์ต > เขาหันไปทันเห็นลูกตก | หยอดกลับ > ดวลกันสองที | งัดกลางคอร์ต > เขาดักได้ทัน
+คู่แข่งพันเทปที่เข่าขวา | เล่นเกมปกติของตัวเอง > คุณชนะด้วยลูกที่ดี ไม่ใช่ด้วยเข่าเขา | โยนยาวสลับสั้น > เขายังวิ่งไหวกว่าที่คิด | เล่นช้าลงให้เขา > เขาไม่ได้ขอ และตบใส่
+เส้นตัดสินก้ำกึ่ง กรรมการชี้ว่าออก | ขอภาพช้า > ขนลูกแตะเส้นอยู่หนึ่งเส้น | เล่นต่อ ไม่ติดใจ > ใจนิ่งดี | เถียง > ได้ใบเหลืองแถม
+`),
+  atk: L(`
+หลุดเดี่ยว ผู้รักษาประตูพุ่งออกมาแล้ว | ชิปข้ามหัว > บอลลอยช้าเหมือนใบไม้ แล้วตกในประตู | หลบไปทางซ้าย > มุมแคบลงแต่ยังยิงได้ | ยิงเต็มแรงตรงตัว > เขาแค่ยืนก็รับได้
+เพื่อนวิ่งโล่งอยู่เสาสอง คุณมีกองหลังประกบสองคน | จ่ายให้เพื่อน > เขาแปเข้าไปง่าย ๆ แล้วชี้มาที่คุณ | เลี้ยงกินตัว > ผ่านคนแรก | ยิงเลย > บอลชนน่องเต็ม ๆ
+ฟรีคิกหน้ากรอบเขตโทษ กำแพงกระโดดทุกครั้ง | ยิงลอดใต้กำแพง > บอลไถลผ่านหญ้าเข้ามุม | ปั่นข้ามกำแพง > เฉียดคาน | จ่ายสั้น > เสียจังหวะ
+ปีกขวาเปิดบอลเข้ามา บอลโค้งออก | สอดเข้าเสาแรก > โหม่งเช็ดเปลี่ยนทาง | รอที่จุดโทษ > ได้โหม่งแต่ไม่เต็มหัว | วิ่งหนีบอล > กองหลังขอบคุณในใจ
+กองหลังคู่แข่งโดนใบเหลืองไปแล้ว | เลี้ยงใส่เขาตรง ๆ > เขาไม่กล้าเข้าบอล | ทำชิ่งกับเพื่อน > ผ่านไปได้แบบเสี่ยง ๆ | ส่งคืนหลัง > โค้ชเกาหัว
+นาทีที่ 88 เสมออยู่ คู่แข่งขาตาย | วิ่งสอดช่องระหว่างสองเซ็นเตอร์ > ไม่มีใครตาม | ยิงไกล > ผู้รักษาประตูปัดปลายนิ้ว | เก็บบอลที่มุมธง > เสมอก็ไม่เลว แต่คนดูโห่
+บอลกระดอนมาหน้ากรอบ คุณหันหลังให้ประตู | ไหลให้เพื่อนที่วิ่งขึ้นมา > เขายิงเต็มข้อ ตาข่ายกระเพื่อม | พลิกตัวยิง > ได้ลุ้น | ตีลังกายิง > สวยมากในหัว
+ผู้รักษาประตูยืนชิดเสาซ้าย | แปเข้าเสาขวา > บอลกลิ้งช้าจนทุกคนได้ลุ้น | ซัดเต็มแรงกลางประตู > ปัดไม่อยู่มือแต่ไม่เข้า | ยิงเสาซ้าย > เขาไม่ต้องขยับ
+คู่แข่งยกแผงขึ้นสูงมาก | แทงทะลุช่องหลังแนวรับ > ธงไม่ยก วิ่งกันครึ่งสนาม | เปลี่ยนแกนไปอีกฝั่ง > ได้พื้นที่เพิ่ม | จ่ายไปจ่ายมา > โดนตัด
+เตะมุม ทุกคนรุมประกบคนตัวสูงสุด | เปิดสั้นให้คนที่ว่าง > ยิงโล่ง ๆ จากหน้ากรอบ | เปิดเสาสอง > ชุลมุน | เปิดหาคนตัวสูง > สามคนกระโดดพร้อมกัน
+สนามแฉะ บอลกลิ้งเร็วกว่าปกติ | ยิงเรียดพื้น > บอลแฉลบน้ำลอดมือ | ยิงระดับเอว > ผู้รักษาประตูรับสองจังหวะ | เลี้ยงยาว > บอลไหลออกหลังไปเอง
+เพื่อนเพิ่งยิงจุดโทษพลาด ทั้งทีมคอตก | ขอบอลทุกจังหวะ > ความกล้าติดกันได้เหมือนหวัด | เดินไปตบไหล่ > เขาเงยหน้าขึ้น | บ่น > เสียงคุณดังกว่าเสียงโห่
+`),
+  def: L(`
+ปีกคู่แข่งเร็วกว่าคุณมาก กำลังเลี้ยงเข้ามา | ถอยคุมระยะ บีบออกข้าง > เขาเปิดไม่ได้ ต้องหมุนกลับ | พุ่งเข้าสกัด > โดนบอลครึ่งหนึ่ง | หยุดรอล้ำหน้า > ธงไม่ยก
+คู่แข่งได้เตะมุม คนตัวใหญ่สุดยืนใกล้คุณ | ยืนชิดตัว กระโดดก่อน > เขาได้โหม่งแต่ไม่ได้มุม | ดึงเสื้อเบา ๆ > กรรมการมองอยู่ | มองบอลอย่างเดียว > เขาหายไปจากสายตา
+เพื่อนเสียบอลกลางสนาม เหลือคุณกับเขาตัวต่อตัว | ถ่วงเวลา รอเพื่อนกลับ > สามวินาทีพอให้เพื่อนวิ่งมาถึงห้าคน | เข้าแย่งทันที > เสี่ยงครึ่งต่อครึ่ง | ดึงล้ม > ใบแดงสีสดมาก
+นำอยู่หนึ่งลูก นาทีสุดท้าย บอลอยู่ในกรอบเรา | เคลียร์ทิ้งไกล ๆ > ลงไปในอัฒจันทร์ คนดูกอดไว้ไม่คืน | เลี้ยงออกมาเอง > ใจหายทั้งสนาม | จ่ายสั้นหน้าประตู > โค้ชปิดตา
+กองหน้าเขาชอบล้มในกรอบเขตโทษ | ยืนห่างหนึ่งช่วงแขน ชูมือ > เขาล้มเอง กรรมการบอกให้ลุก | ประกบแน่น > เสียวทุกจังหวะ | สไลด์ > เขาดีใจที่คุณทำแบบนี้
+คู่แข่งยิงไกลมาตรงช่อง | ยืนบังมุม ให้ผู้รักษาประตูเห็นบอล > รับเข้าอกนิ่ม ๆ | บล็อกด้วยหน้าแข้ง > เจ็บแต่คุ้ม | หันหลังให้บอล > แฉลบเปลี่ยนทาง
+เขาเปลี่ยนตัวส่งกองหน้าร่างเล็กลงมา | สลับให้คนตัวเร็วประกบ > เด็กใหม่วิ่งชนกำแพงทั้งสิบนาที | ลงไปตั้งรับลึก > ปลอดภัยแต่โดนบี้ | ประมาทเพราะตัวเล็ก > เขาลอดขาคุณไปแล้ว
+ฝนตกหนัก มองแทบไม่เห็น | สั่งเสียงดังทุกจังหวะ > ทั้งแผงหลังขยับพร้อมกัน | ยืนใกล้กันไว้ > แคบแต่แน่น | ต่างคนต่างดู > ดูคนละคนกัน
+`),
+  pen: L(`
+ยิงจุดโทษตัดสิน ผู้รักษาประตูแอบโยกไปทางขวาก่อนทุกครั้ง | ยิงไปทางซ้าย > เขานอนอยู่อีกฝั่งแล้ว | ยิงตรงกลาง > โดนปลายเท้าแล้วกระดอนเข้า | ยิงไปทางขวา > เขารอคุณอยู่ตรงนั้น
+ยิงจุดโทษตัดสิน ผู้รักษาประตูจ้องตาคุณไม่กะพริบ | วางบอล หายใจ ยิงมุมที่ซ้อมมา > ซ้อมมาหมื่นลูก ลูกนี้เหมือนทุกลูก | ยิงแรงที่สุด > เฉียดคานเข้าไป | เปลี่ยนใจตอนวิ่ง > เท้ากับใจไปคนละมุม
+`)
+};
+P.OPP = {
+  bad: { y: ['เด็กจากโรงเรียนกีฬาเมืองเหนือ', 'มือวางของจังหวัดข้าง ๆ', 'แชมป์เก่าที่สูงกว่าคุณหนึ่งช่วงหัว'], n: ['มือวางอันดับแปดจากสโมสรคลองขวาง', 'รุ่นพี่ที่เคยสอนคุณเสิร์ฟ', 'แชมป์ประเทศสามสมัย'], w: ['ดาวรุ่งมือซ้ายวัยสิบแปด', 'มือวางอันดับสี่ที่ไม่เคยยิ้ม', 'คนที่คุณมีโปสเตอร์เขาอยู่ในห้อง'] },
+  foot: { y: ['โรงเรียนกีฬาริมทะเล', 'โรงเรียนประจำจังหวัด', 'แชมป์เก่าที่รถบัสมีแอร์'], n: ['เขาเขียวเอฟซี', 'ปากน้ำสามัคคี', 'สโมสรเมืองหลวงที่ซื้อตัวมาทั้งทีม'], w: ['ทีมที่วิ่งไม่หยุดเก้าสิบนาที', 'ทีมที่ไม่เสียประตูมาหกนัด', 'ทีมที่ทั้งโลกคิดว่าจะชนะคุณ'] }
+};
+Object.assign(G.ACHS, { h_well: ['ใบนัดใบสุดท้าย', 'รักษาโรคเรื้อรังจนหายหรือสงบ'], h_ca: ['กระดิ่งหน้าห้องเคมี', 'หายจากมะเร็ง'], sp_win: ['ถ้วยใบแรก', 'ได้แชมป์รายการกีฬา'], sp_flag: ['ธงบนอกเสื้อ', 'ได้แชมป์ในนามทีมชาติไทย'], sp_world: ['แชมป์โลก', 'ได้แชมป์โลก โอลิมปิก หรือฟุตบอลโลก'], sp_oly: ['เหรียญที่หนักที่สุด', 'ได้เหรียญทองโอลิมปิก'], sp_one: ['หมายเลขหนึ่ง', 'ขึ้นถึงขั้นสูงสุดของอาชีพนักกีฬา'], sp_coach: ['นกหวีด', 'ปั้นเด็กคนหนึ่งจนติดทีมชาติ'] });
+S(`
+=== sx_line | sys bg:school cast:me,x:teacher:f:44
+เลือกสายเรียน ม.1
+โต๊ะรับสมัครหน้าโรงเรียนมัธยมมีป้ายสี่แผ่น แผ่นสุดท้ายวาดด้วยมือ เป็นรูปลูกขนไก่กับลูกฟุตบอล คนวาดน่าจะเก่งกีฬามากกว่าศิลปะ
+“ม.1 จะเรียนสายไหน” ครูถาม แม่มองคุณ คุณมองป้าย
+* ห้องวิทย์คณิต
+= ตารางเรียนมีคำว่าเสริมอยู่ห้าช่อง เพื่อนใหม่คนแรกแนะนำตัวด้วยเกรด [wit+7 str+4]
+> เข้า ม.1 ห้องวิทย์คณิต
+* ห้องศิลป์ภาษา
+= คาบแรกครูให้พูดว่าสวัสดีสี่ภาษา คุณจำได้สาม อีกภาษาหนึ่งคุณยิ้มแทน [charm+7 joy+4]
+> เข้า ม.1 ห้องศิลป์ภาษา
+* ห้องธรรมดา อยู่กับเพื่อนเดิม
+= แก๊งเดิมนั่งแถวหลังแถวเดิม แค่โต๊ะสูงขึ้น [joy+8 rel:p1+4 rel:p2+4]
+> เข้า ม.1 ห้องเดียวกับเพื่อนเดิม
+* โรงเรียนกีฬา อยู่ประจำ | hp:44
++ วิ่งรอบสนามสี่รอบ กระโดดแตะผนัง แล้วครูถือสมุดเดินมาถามคำเดียวว่า “เล่นอะไร” [go:sx_pick hp+3]
+- รอบที่สามคุณนั่งลงข้างสนาม ครูเอาน้ำมาให้ “ใจได้แล้ว ขาเดี๋ยวตามมา” เขาเซ็นรับ [go:sx_pick grit+5]
+
+=== sx_pick | sys bg:gym cast:me,x:coach:m:47,ma
+เล่นอะไร
+ประตูซ้ายเปิดเข้าโรงแบด เสียงรองเท้าเอี๊ยดเหมือนนกทั้งฝูง ประตูขวาเปิดออกสนามหญ้า กลิ่นดินหลังฝนลอยเข้ามา
+“เลือกประตูเดียว” ครูว่า “แล้วเดินให้สุด”
+* เดินเข้าประตูซ้าย แบดมินตัน
+= แม่ซื้อไม้แบดอันแรกให้จากร้านหน้าตลาด ราคา{b:350} ด้ามพันเทปสีแดง แม่ถามว่าอันนี้ตีได้ไกลไหม [spo:bad joy+9 hp+3]
+> เข้าโรงเรียนกีฬา เลือกแบดมินตัน
+* เดินออกประตูขวา ฟุตบอล
+= พ่อยืนดูอยู่นอกรั้ว สตั๊ดคู่แรกใหญ่ไปหนึ่งเบอร์ พ่อยัดกระดาษหนังสือพิมพ์ไว้ที่ปลายเท้า เป็นหน้ากีฬา [spo:foot joy+9 hp+3]
+> เข้าโรงเรียนกีฬา เลือกฟุตบอล
+
+=== sx_pro | rep:2 sys bg:office cast:me,x:coach:m:52,x:boss:m:49
+สัญญาสามหน้า
+ผู้จัดการสโมสรเลื่อนกระดาษมาสามหน้า หน้าแรกเป็นเงินเดือน หน้าที่สองเป็นข้อห้าม หน้าที่สามว่างไว้ให้เซ็น
+“ชีวิตนักกีฬาสั้นนะ” เขาว่า “แต่คนที่ไม่เซ็น สั้นกว่า”
+* เซ็น เป็นนักกีฬาอาชีพ
+= คุณเซ็นชื่อเต็มครั้งแรกในชีวิตที่มีคนขอเก็บปากกาไว้ [sppro joy+12 str+4]
+> เซ็นสัญญานักกีฬาอาชีพ
+* ขอเวลาอีกหน่อย
+= เขาทิ้งนามบัตรไว้ คุณใช้คั่นหนังสืออยู่หลายเดือน [wit+3]
+* เลิกเล่น ไปทางอื่น
+= คุณล้าง{spi}จนสะอาด แล้วเก็บใส่กล่อง เขียนข้างกล่องว่า ใช้ได้ [spquit joy-5 wit+4]
+> เลิกเล่น{spk}
+
+=== sx_inj | sys bg:hospital cast:me,x:doctor:f:43
+เสียงดังป๊อก
+มันดังเบามาก คนในสนามไม่มีใครได้ยิน นอกจากคุณ หมอชี้ฟิล์มแล้วบอกว่าเอ็นขาดเก้าสิบเปอร์เซ็นต์ คุณถามว่าอีกสิบเปอร์เซ็นต์ทำอะไรได้บ้าง
+* ผ่าตัด แล้วเริ่มเดินใหม่
+= แปดเดือน คุณหัดเดิน หัดวิ่ง หัดกระโดด ตามลำดับเดิมที่เคยทำตอนหนึ่งขวบ วันที่กลับลงสนาม คนดูลุกขึ้นยืนก่อนคุณแตะลูก [spmd+9 grit+13 cash-60000 joy+5 hp-4]
+> เอ็นขาด ผ่าตัด และกลับลงสนามได้ในแปดเดือน
+* ฉีดยา แล้วลงแข่งต่อ
+= คุณเล่นจบฤดูกาล และจบอีกหลายอย่าง หมอเก็บฟิล์มใบใหม่ไว้คู่กับใบเก่า ไม่พูดอะไร [spinj sppt+20 hp-15 grit+5]
+> ฉีดยาแล้วลงแข่งทั้งที่เอ็นขาด
+
+=== sx_bye | sys promo bg:stad@night cast:me,x:coach:m:60,ma
+เกมสุดท้าย
+ป้ายไฟขึ้นชื่อคุณตัวใหญ่ที่สุดที่เคยขึ้น คุณเดินช้า ๆ ไปกลางสนาม ก้มแตะพื้น มันเย็นเหมือนวันแรก
+เด็กเก็บลูกวิ่งมาถามว่า พี่ครับ ขอ{spi}ได้ไหม
+* ให้เขาไป
+= คุณเดินกลับห้องแต่งตัวด้วยถุงเท้า สิบปีต่อมามีคนส่งรูปมาให้ดู เด็กคนนั้นใส่กรอบไว้ข้างเหรียญแรกของเขา [spbye bun+15 joy+15 fame+5]
+> แขวน{spi} และให้เด็กเก็บลูกไป
+* เอากลับไปแขวนที่บ้าน
+= แม่ตอกตะปูให้เอง เบี้ยวไปนิดหนึ่ง ไม่มีใครกล้าจัดให้ตรง [spbye joy+13 rel:ma+9]
+> แขวน{spi}ไว้บนตะปูที่แม่ตอก
+
+=== sx_uni | wspo:any age:22-34 notjob:badm,foot rep:12 w:7 bg:cafe cast:me,x:creator:f:27
+รายการแล้วคุณหายไปไหน
+ทีมงานรายการหนึ่งโทรมา อยากทำตอนพิเศษเรื่องนักกีฬาที่หายไป คุณกำลังล้างจานอยู่ตอนรับสาย คุณไม่รู้สึกว่าหายไปไหน
+* ไปออกรายการ
+= พิธีกรถามว่าเสียดายไหม คุณตอบว่าตอนนี้วิ่งไปรับลูกค้าทันรถเมล์ทุกคัน คลิปนั้นคนดูสามล้าน [fame+5 joy+9 charm+4]
+* บอกว่าไม่ได้หาย
+= “งั้นขอถ่ายตอนล้างจานได้ไหมคะ” เธอถาม คุณหัวเราะจนจานเกือบแตก [joy+11]
+`);
+S(`
+=== sx_co1 | jy:0-2 w:20 must bg:gym cast:me,x:kid:m:12
+เด็กที่วิ่งช้าที่สุด
+วันแรกของการเป็นโค้ช มีเด็กคนหนึ่งวิ่งเข้าเส้นหลังสุดทุกรอบ แต่ไม่เคยหยุดเดินเลย คุณเคยเห็นคนแบบนี้ ในกระจก
+* วิ่งเป็นเพื่อนเขารอบสุดท้าย
+= รอบต่อมาเพื่อนทั้งทีมวิ่งย้อนกลับมารับ เขาเข้าเส้นคนสุดท้ายพร้อมกันสิบสี่คน [bun+15 joy+13 perf+9]
+> วิ่งเป็นเพื่อนเด็กที่ช้าที่สุดในทีม
+* ปรับท่าวิ่งให้
+= เขาก้าวสั้นไปครึ่งฝ่าเท้ามาทั้งชีวิต อาทิตย์เดียวเขาแซงไปสามคน [wit+9 perf+13 joy+7]
+
+=== sx_co2 | jlv:0-2 w:12 bg:office cast:me,x:casual:m:46,x:school:m:15
+พ่อที่ตะโกนดังกว่าโค้ช
+พ่อของนักกีฬาคนเก่งยืนตะโกนสั่งลูกทุกวินาที ลูกมองพ่อ มองคุณ แล้วส่งพลาด
+* ชวนพ่อมาจดสถิติให้ทีม
+= มือเขาไม่ว่าง ปากเลยว่าง อาทิตย์ที่สามเขาบอกคุณเบา ๆ ว่า ผมเพิ่งเห็นว่าลูกผมเก่งตอนที่ไม่มีบอล [charm+11 wit+7 perf+11 joy+9]
+> ให้พ่อที่ชอบตะโกนมาจดสถิติ
+* ขอให้พ่อรอข้างนอก
+= เขารอที่ลานจอดรถ ตะโกนจากตรงนั้นก็ได้ยิน [perf+3 str+5]
+
+=== sx_co3 | jlv:1-3 w:12 bg:airport cast:me,x:athlete:f:18
+คนที่คุณปั้น
+เด็กคนที่เคยร้องไห้เพราะตีไม่ข้ามเน็ต ยืนอยู่หน้าประตูขาออก ใส่เสื้อที่มีธงอยู่บนอก เธอถามว่า โค้ชมีอะไรจะบอกไหม
+* บอกว่าไปกินข้าวให้ครบมื้อ
+= เธอรอฟังประโยคต่อไป ไม่มี เธอหัวเราะทั้งน้ำตา “แค่นี้เองเหรอ” แค่นั้นแหละคือทั้งหมด [bun+17 joy+19 perf+13 ach:sp_coach]
+> ส่งลูกศิษย์ไปทีมชาติ บอกแค่ให้กินข้าวให้ครบ
+* ให้สายรัดข้อมือที่ใส่ในเกมแรก
+= มันเปื่อยจนแทบขาด เธอใส่ทุกนัด และเย็บมันใหม่ทุกคืน [bun+17 joy+17 perf+11 ach:sp_coach]
+> ให้สายรัดข้อมือเส้นแรกกับลูกศิษย์ทีมชาติ
+
+=== sx_co4 | jlv:2-3 w:12 bg:stad@night cast:me,x:boss:m:58
+ไล่โค้ชออก
+แพ้ห้านัดติด คนดูทั้งสนามร้องเพลงที่มีชื่อคุณ ทำนองเพราะมาก เนื้อไม่เพราะ ประธานถามว่าจะเปลี่ยนตัวไหม
+* ยืนยันใช้เด็กชุดเดิม
+= นัดที่หกเสมอ นัดที่เจ็ดชนะ นัดที่แปดคนดูร้องเพลงเดิม เปลี่ยนเนื้อเป็นขอโทษ [grit+15 perf+15 joy+13]
+> ยืนยันใช้เด็กชุดเดิมหลังแพ้ห้านัด
+* เปลี่ยนครึ่งทีม
+= ชนะนัดถัดมา เด็กที่โดนถอดนั่งปรบมืออยู่ข้างสนาม คุณไม่กล้ามองนาน [perf+13 bun-7 wit+5]
+
+=== sx_co5 | jlv:3 w:14 bg:pitch@dusk cast:me,x:kid:f:9,x:kid:m:9
+สนามที่ไม่มีรั้ว
+อะคาเดมีของคุณมีเด็กจ่ายเงินห้าสิบคน กับเด็กที่ยืนเกาะต้นไม้ดูอีกสิบสองคน
+* รื้อรั้ว
+= เด็กสิบสองคนเดินเข้ามาทีละคนเหมือนกลัวพื้นจะดัง ปีต่อมาหนึ่งในสิบสองเป็นกัปตัน [bun+23 joy+17 perf+9]
+> รื้อรั้วอะคาเดมีให้เด็กที่ยืนดูเข้ามาเล่น
+* ให้ทุนปีละสามคน
+= คุณอ่านใบสมัครสิบสองใบทั้งคืน แล้วให้ไปหกคน [bun+17 cash-60000 joy+13]
+`, 'job:coach cat:job');
+})(window.NNP);
+</script>
+<script>
+// ---------- data/spo-1bad.js ----------
+'use strict';
+// เส้นทางนักแบดมินตัน ตั้งแต่ไม้สามร้อยห้าสิบบาท ถึงมือหนึ่งของโลก
+(function (G) {
+const S = G.STORY;
+S(`
+=== bm_c1 | sys bg:bcourt@dawn cast:me,x:coach:m:47,x:athlete:f:12
+ลูกขนไก่ใช้แล้ว
+ตีห้าครึ่ง โค้ชแปะเทลูกขนไก่ใช้แล้วลงพื้น ขนหักทุกลูก “ลูกดีมันไปตรง ลูกหักสอนให้ตาไว”
+ข้าง ๆ คุณคือวาวา เด็กผู้หญิงที่ถือไม้เหมือนเกิดมาพร้อมมัน เธอมองเทปสีแดงบนไม้ของคุณ
+* ขอให้วาวาสอนจับไม้
+= “จับเหมือนจับมือคน” เธอว่า “แน่นไปเขาเจ็บ หลวมไปเขาไป” คุณจำประโยคนี้ไปทั้งชีวิต [spsk+4 charm+4 mk:bwawa]
+> วาวาสอนจับไม้แบดวันแรก
+* ตีไปเรื่อย ๆ จนกว่าจะโดน
+= ลูกที่สองร้อยสิบเอ็ดโดนกลางไม้ครั้งแรก เสียงมันไม่เหมือนลูกอื่น วาวาหันมามอง [spsk+5 grit+6]
+> ตีลูกขนไก่โดนกลางไม้ครั้งแรก ที่ลูก 211
+
+=== bm_c2 | sys bg:dorm@night cast:me,x:athlete:f:13
+หอพักหลังปิดไฟ
+สี่ทุ่ม คุณได้ยินเสียงร้องไห้จากหลายเตียง ทุกคนแกล้งหลับให้กัน เตียงข้าง ๆ เคาะเหล็กสองครั้ง
+* เคาะตอบสองครั้ง
+= แล้วทั้งห้องก็เคาะตามทีละเตียง สองครั้ง สองครั้ง จนถึงเตียงริมหน้าต่าง คืนนั้นทุกคนหลับ [bun+7 joy+9 spmd+4]
+> เคาะเตียงสองครั้งเป็นรหัสของหอพักกีฬา
+* โทรหาแม่จากโทรศัพท์หน้าหอ
+= แม่ถามว่ากินข้าวไหม คุณบอกว่ากินแล้ว แม่บอกว่าแม่ก็กินแล้ว คุณสองคนโกหกเรื่องเดียวกัน [rel:ma+9 joy+4]
+
+=== bm_c3 | sys bg:bcourt cast:me,x:athlete:m:15,x:coach:m:49
+ยี่สิบเอ็ดต่อสาม
+แข่งจริงครั้งแรก แพ้ 21 ต่อ 3 ใช้เวลาเก้านาที โค้ชแปะถามว่า “สามแต้มนั้นได้มายังไง”
+* เล่าทีละแต้ม
+= แต้มแรกเขาตีออก แต้มที่สองเสาเน็ต แต้มที่สามคุณหยอดเอง “งั้นวันนี้เธอมีหนึ่งแต้ม” โค้ชว่า “พรุ่งนี้เอาสอง” [spmd+6 wit+5 grit+5]
+> แพ้นัดแรก 21 ต่อ 3 และมีหนึ่งแต้มที่เป็นของตัวเอง
+* ขอแข่งใหม่ตอนนี้เลย
+= คู่แข่งเก็บกระเป๋าไปแล้ว เขาหันมาเห็นหน้าคุณ แล้วเปิดซิปใหม่ คุณแพ้ 21 ต่อ 7 [spsk+5 grit+8]
+> แพ้ 21 ต่อ 3 แล้วขอแข่งใหม่ แพ้ 21 ต่อ 7
+
+=== bm_c4 | sys bg:market@dawn cast:me,ma
+ไม้อันใหม่
+ไม้เทปแดงหักตอนตบ แม่หายไปจากบ้านทุกเช้ามืดหนึ่งเดือนเต็ม คุณตามไปเจอแม่ยืนแกะกุ้งอยู่หลังตลาด มือแดงไปหมด
+แม่ยื่นกล่องยาวให้ “เขาบอกว่าอันนี้แชมป์ใช้”
+* รับ แล้วนั่งแกะกุ้งด้วยกัน
+= กุ้งสองกะละมัง คุณเล่าให้แม่ฟังว่าลูกหยอดคืออะไร แม่บอกว่าเหมือนวางไข่ใส่หม้อ โค้ชบอกว่านั่นเป็นคำอธิบายที่ดีที่สุดที่เคยได้ยิน [rel:ma+17 bun+9 spsk+3 mk:bprawn]
+> แม่แกะกุ้งหนึ่งเดือนเพื่อไม้แบดอันใหม่
+* บอกแม่ว่าไม่ต้องทำแบบนี้อีก
+= “งั้นเธอก็ไปชนะให้ค่ากุ้งคุ้ม” แม่ว่า แล้วหันกลับไปแกะต่อ [rel:ma+11 grit+9 spmd+4]
+> แม่บอกให้ไปชนะให้คุ้มค่ากุ้ง
+
+=== bm_c5 | sys bg:busstation@night cast:me,x:coach:m:51
+ตั๋วเที่ยวเดียว
+คุณหนีออกจากหอพักตอนสองทุ่ม ซื้อตั๋วกลับบ้านเที่ยวเดียว โค้ชแปะนั่งอยู่บนม้านั่งก่อนแล้ว กินถั่วต้ม
+“รถออกสามทุ่มครึ่ง” เขายื่นถุงถั่วให้ “ฉันก็เคยซื้อ”
+* กินถั่วจนหมดถุง
+= รถออกไปแล้ว คุณสองคนเดินกลับ โค้ชไม่เคยพูดเรื่องนี้อีก แต่ทุกปีวันนั้นจะมีถั่วต้มถุงหนึ่งบนกระเป๋าคุณ [spmd+9 bun+7 joy+9 mk:bnut]
+> คืนที่เกือบหนีกลับบ้าน กับถั่วต้มของโค้ชแปะ
+* ขึ้นรถ
+= แม่เปิดประตูตอนตีสาม ไม่ถามอะไร ทอดไข่ให้สองฟอง เช้าวันจันทร์คุณกลับไปเอง โค้ชเหลือถั่วไว้ให้ครึ่งถุง [rel:ma+13 spmd+6 joy+6]
+> หนีกลับบ้านหนึ่งคืน แล้วกลับไปซ้อมเอง
+
+=== bm_c6 | sys bg:room@night cast:me,x:athlete:m:17
+รูมเมตจากอีกฟากโลก
+แข่งเยาวชนต่างประเทศครั้งแรก ผู้จัดจับคุณนอนห้องเดียวกับมือวางอันดับหนึ่ง เขาพูดไทยไม่ได้ คุณพูดภาษาเขาไม่ได้ พรุ่งนี้ต้องแข่งกัน
+* แบ่งมาม่าต้มยำให้
+= เขาร้องไห้เพราะเผ็ด แล้วขออีกซอง พรุ่งนี้เขาชนะคุณ 21 ต่อ 19 แล้ววิ่งมากอดข้ามเน็ต อีกหลายปีต่อมาเขายังส่งข้อความมาถามหามาม่า [charm+9 joy+13 spmd+5 mk:bmama]
+> แบ่งมาม่าต้มยำให้มือวางอันดับหนึ่ง
+* นอนหันหลังให้กัน
+= คุณได้ยินเขาเหวี่ยงไม้อยู่ในห้องน้ำตอนตีหนึ่ง คุณเลยลุกไปเหวี่ยงที่ระเบียง [spsk+6 grit+5]
+
+=== bm_c7 | sys bg:bcourt@night cast:me,x:athlete:f:21
+คู่ซ้อมของวาวา
+วาวาเป็นตัวจริงทีมชาติไปแล้ว {mk:bwawa?เธอยังจับไม้เหมือนจับมือคน|เธอจำเทปสีแดงของคุณได้} สโมสรจ้างคุณเป็นคู่ซ้อมให้เธอ แปลว่าต้องตีให้เธอเก่งขึ้น ไม่ใช่ให้ตัวเองชนะ
+* ซ้อมให้เต็มที่
+= คุณเลียนแบบคู่แข่งทุกคนของเธอจนไม่เหลือท่าของตัวเอง แล้ววันหนึ่งพบว่าคุณมีท่าของทุกคน [spsk+9 bun+9 joy+7 mk:bpair]
+> เป็นคู่ซ้อมจนมีท่าของทุกคนอยู่ในตัว
+* แอบตีเอาชนะ
+= คุณชนะเธอครั้งแรก 21 ต่อ 18 เธอวางไม้แล้วปรบมือ “นานจัง กว่าจะมา” [spsk+7 spmd+6 joy+11]
+> ชนะวาวาในการซ้อมครั้งแรก
+
+=== bm_c8 | sys bg:airport cast:me,ma,x:coach:m:57
+เสื้อที่มีธง
+เสื้อทีมชาติตัวแรกพับมาในถุงพลาสติก แม่ไม่ยอมให้ใส่จนกว่าจะรีด แม่รีดอยู่ชั่วโมงหนึ่ง รอบธงแม่ใช้ผ้าขาวรอง
+* ใส่ให้แม่ดูเป็นคนแรก
+= แม่จัดปกเสื้อซึ่งไม่มีปก แล้วบอกว่า “ตัวใหญ่ไปนิด” คุณบอกว่าพอดีแล้วแม่ [rel:ma+17 joy+17 spmd+5]
+> ใส่เสื้อทีมชาติให้แม่ดูเป็นคนแรก
+* เซ็นชื่อบนไม้เทปแดงที่หัก ฝากโค้ชแปะไว้
+= เขาแขวนไว้หน้าโรงฝึก เด็กใหม่ทุกคนถามว่าของใคร เขาตอบว่าของคนที่มีหนึ่งแต้ม [bun+13 joy+13 fame+3]
+> ไม้เทปแดงที่หักแขวนอยู่หน้าโรงฝึก
+
+=== bm_c9 | sys bg:room@dawn cast:me
+สามสิบเมืองในหนึ่งปี
+ปีนี้คุณนอนโรงแรมสามสิบเมือง เห็นสนามบินสามสิบแห่ง และไม่เคยเห็นเมืองเลยสักเมือง ตื่นมาต้องอ่านกระดาษหัวเตียงว่าอยู่ที่ไหน
+* ออกไปเดินหนึ่งชั่วโมงทุกเช้า
+= คุณรู้จักคนขายขนมปังในสิบเก้าเมือง คนหนึ่งดูถ่ายทอดสดทุกนัด และเขียนชื่อคุณผิดบนถุงทุกครั้ง [joy+17 spmd+7 charm+5]
+> รู้จักคนขายขนมปังในสิบเก้าเมือง
+* โทรหาแม่ทุกคืน ไม่ว่าที่นั่นจะกี่โมง
+= แม่เรียนชื่อเมืองจากคุณ ปิดฝาบ้านด้วยแผนที่โลกแผ่นใหญ่ ปักหมุดด้วยก้างปลา [rel:ma+15 joy+11]
+> แม่ปักหมุดแผนที่โลกตามเมืองที่คุณไปแข่ง
+
+=== bm_c10 | sys bg:bcourt@night cast:me,x:athlete:m:27
+คนที่คุณไม่เคยชนะ
+มือหนึ่งของโลกชนะคุณมาเจ็ดครั้งติด ครั้งที่แปดคุณแพ้เกมแรก ก่อนเกมสอง คุณเห็นเขาแอบยืดน่องซ้ายหลังผ้าขนหนู
+* เล่นเกมของตัวเอง
+= แรลลีสุดท้ายห้าสิบสี่ลูก คุณหยอดลูกเดียวกับแต้มแรกในชีวิต เขายืนมองมันตก แล้วเดินมาบอกว่า {mk:bmama?“ไหนล่ะมาม่า”|“ครั้งที่เจ็ดฉันก็กลัวแล้ว”} [spmd+9 joy+21 fame+7]
+> ชนะมือหนึ่งของโลกครั้งแรก ด้วยลูกหยอด
+* บีบให้เขาวิ่งไปทางซ้าย
+= คุณชนะ เขาเดินกะเผลกมาจับมือ คืนนั้นคุณส่งข้อความขอโทษ เขาตอบว่า ฉันก็จะทำแบบเดียวกัน แล้วส่งรูปน่องบวมมาให้ดู [sppt+30 joy+9 wit+7 fame+7]
+> ชนะมือหนึ่งของโลก ในวันที่เขาเจ็บน่อง
+
+=== bm_up1 | sys promo bg:office cast:me,x:coach:m:53
+มือวางในบ้านตัวเอง
+กระดาษจัดอันดับประเทศแปะอยู่หน้าสมาคม คุณไล่นิ้วจากข้างล่างขึ้นไปจนเมื่อย แล้วพบว่าชื่ออยู่บรรทัดบน ๆ
+* ถ่ายรูปส่งให้แม่
+= แม่ตอบว่า “แม่ต้องกดตรงไหน” [jobup joy+13 rel:ma+5]
+> ขึ้นเป็นมือวางระดับประเทศ
+* จดชื่อคนที่อยู่เหนือคุณ
+= มีสิบเอ็ดชื่อ คุณพับกระดาษใส่ซองไม้ ขีดออกได้สองชื่อในปีเดียว [jobup spmd+5 grit+7]
+> ขึ้นเป็นมือวางระดับประเทศ มีสิบเอ็ดชื่ออยู่ข้างบน
+
+=== bm_up2 | sys promo bg:office_gov cast:me,x:coach:f:51
+ประกาศรายชื่อทีมชาติ
+ประกาศมีสิบหกชื่อ ชื่อคุณเป็นชื่อที่สิบหก ผู้ประกาศหยุดหายใจก่อนอ่านพอดี ทั้งห้องคิดว่าจบแล้ว
+* ลุกขึ้นรับเสื้อ
+= เบอร์เสื้อที่เหลืออยู่คือเบอร์ที่ไม่มีใครเอา คุณใส่มันจนคนอื่นอยากได้ [jobup joy+19 fame+5 spmd+4]
+> ติดทีมชาติไทย เป็นชื่อสุดท้ายในประกาศ
+* หันไปหาโค้ชแปะที่นั่งแถวหลัง
+= เขากำลังก้มหน้าหาอะไรบางอย่างในถุงถั่ว นานมาก [jobup bun+9 joy+17]
+> ติดทีมชาติไทย โค้ชแปะนั่งก้มหน้าอยู่แถวหลัง
+
+=== bm_up3 | sys promo bg:bcourt cast:me,x:athlete:f:26
+ห้าสิบคนแรกของโลก
+เว็บอันดับโลกโหลดช้า หน้าแรกมีห้าสิบชื่อ ชื่อคุณอยู่บรรทัดสุดท้ายของหน้าแรก คนส่วนใหญ่ไม่กดหน้าถัดไป
+* แคปหน้าจอ
+= วาวาส่งข้อความมาว่า “ยินดีต้อนรับสู่หน้าแรก ค่าเช่าแพงนะ” [jobup joy+17 fame+5]
+> ติดห้าสิบอันดับแรกของโลก
+* ปิดเครื่อง ไปซ้อม
+= คุณตีจนไฟโรงยิมดับเอง ภารโรงรู้ข่าวแล้ว เลยเปิดให้อีกชั่วโมง [jobup spsk+4 grit+9]
+> ติดห้าสิบอันดับแรกของโลก แล้วไปซ้อมต่อ
+
+=== bm_up4 | sys promo bg:bcourt@night cast:me,x:athlete:m:20,x:creator:f:25
+ตัวเลขหลักเดียว
+สิบอันดับแรกของโลก วันนี้คนที่ขอถ่ายรูปกับคุณเป็นคู่แข่งรอบแรก เขาเอาไม้มาให้เซ็นก่อนแข่ง
+* เซ็นให้ แล้วเล่นกับเขาเต็มที่
+= 21 ต่อ 6 เขายิ้มกว้างกว่าคุณ บอกว่าหกแต้มนั้นเขาจะเล่าไปจนตาย คุณนึกถึงหนึ่งแต้มของตัวเอง [jobup bun+13 joy+17 fame+7]
+> ขึ้นสิบอันดับแรกของโลก เซ็นไม้ให้คู่แข่งรอบแรก
+* บอกว่าเซ็นให้หลังแข่ง
+= คุณเซ็นว่า เจอกันรอบชิง ห้าปีต่อมาเจอกันจริง [jobup spmd+6 joy+13 fame+6]
+> ขึ้นสิบอันดับแรกของโลก
+
+=== bm_up5 | sys promo bg:bcourt@dawn cast:me,x:coach:m:68,ma
+หมายเลขหนึ่ง
+เช้าวันอังคาร อันดับโลกอัปเดต คุณเป็นมือหนึ่งของโลก ไม่มีพลุ มีแค่ข้อความเข้าจนโทรศัพท์ร้อน คุณอยู่ที่โรงฝึกเก่า โค้ชแปะเทลูกขนไก่หักลงพื้นเหมือนเดิม
+* ตีลูกหักกับเด็ก ๆ
+= เด็กคนหนึ่งใช้ไม้พันเทปสีแดง คุณถามว่าได้มาจากไหน เขาบอกว่าแม่ซื้อให้ครับ สามร้อยห้าสิบ [jobup joy+27 bun+19 fame+15 ach:sp_one]
+> เป็นมือหนึ่งของโลก ในเช้าที่ซ้อมกับเด็กถือไม้เทปแดง
+* โทรหาแม่
+= {mk:bprawn?แม่กำลังแกะกุ้งอยู่ ไม่ได้ต้องทำแล้ว แต่แม่ชอบ|แม่ยืนอยู่หน้าแผนที่โลก} “ที่หนึ่งแล้วไปไหนต่อล่ะลูก” แม่ถาม คุณตอบว่ากลับบ้านครับแม่ [jobup joy+27 rel:ma+19 fame+15 ach:sp_one]
+> เป็นมือหนึ่งของโลก แล้วบอกแม่ว่าจะกลับบ้าน
+`.replace('กลับบ้านครับแม่', 'กลับบ้าน'));
+S(`
+=== bm_tm | rep:1 sys bg:bcourt cast:me,x:athlete:m:20
+{tmn}
+โรงยิมปิดแอร์เพื่อไม่ให้ลมกวนลูก คนดูพัดด้วยสูจิบัตร ชื่อคุณอยู่ในสายเดียวกับคนที่คุณหวังว่าจะไม่เจอ
+* ลงคอร์ต | mini:mtch
++ แต้มสุดท้ายตกในเส้น คุณคุกเข่าลงโดยไม่ได้ซ้อมท่านี้มาก่อน [tmend joy+13]
+- {tmr} คุณนั่งดูรอบที่เหลือจากอัฒจันทร์ จดท่าของทุกคนจนหมึกหมด [tmend joy-2 grit+3]
+=== bm_tm@2 | sys bg:bcourt@night cast:me,x:athlete:f:22
+{tmn}
+คู่แข่งวอร์มด้วยการกระโดดเชือกหลับตา คุณวอร์มด้วยการหายใจ กรรมการหยิบเหรียญขึ้นมา มันเป็นเหรียญบาทไทย
+* ออกไปเสี่ยงเหรียญ | mini:mtch
++ แชมป์ คุณโยนไม้ขึ้นอัฒจันทร์ แล้วต้องไปขอคืนเพราะพรุ่งนี้มีแข่งอีก [tmend joy+13 charm+3]
+- {tmr} คุณจับมือเขาแน่นกว่าปกติ เขาพยักหน้าเหมือนรู้ว่านั่นคือสัญญานัดหมาย [tmend spmd+2]
+=== bm_tm@3 | sys bg:bcourt cast:me,x:athlete:m:24,x:coach:f:48
+{tmn}
+เชือกรองเท้าขาดก่อนลงสนามสิบนาที โค้ชถอดเชือกจากรองเท้าตัวเองให้ แล้วเดินลากส้นไปนั่ง
+* ผูกเชือกให้แน่น | mini:mtch
++ โค้ชวิ่งลงมากอดจนรองเท้าหลุดไปข้างหนึ่ง รูปแชมป์ทุกใบมีรองเท้าข้างนั้นอยู่มุมล่าง [tmend joy+15]
+- {tmr} โค้ชขอเชือกคืน แล้วบอกว่าคราวหน้าซื้อสำรองไว้สองเส้น [tmend wit+2 joy-1]
+=== bm_tm@4 | sys bg:bcourt@dusk cast:me,x:athlete:f:19
+{tmn}
+คู่แข่งอายุน้อยกว่าคุณหลายปี เธอเรียกคุณว่าไอดอล แล้ววอร์มตบใส่คุณเหมือนโกรธกันมาแต่ชาติก่อน
+* ขอบคุณ แล้วลงแข่ง | mini:mtch
++ ชนะ เธอขอไม้คุณ คุณขอความเร็วของเธอ แลกกันได้แค่อย่างแรก [tmend joy+13 bun+3]
+- {tmr} เธอขอโทษที่ชนะ คุณบอกว่าอย่าขอโทษเรื่องนี้อีกเลย [tmend bun+4]
+=== bm_tm@5 | sys bg:bcourt cast:me,x:athlete:m:28
+{tmn}
+คุณเจอคู่ปรับเก่าเป็นครั้งที่สิบสี่ คุณสองคนไม่เคยคุยกันเรื่องอื่นนอกจากแบด และรู้จักกันดีกว่าคนส่วนใหญ่ในโลก
+* พยักหน้าให้กัน | mini:mtch
++ แชมป์ เขาส่งข้อความมาคำเดียวว่า ลูกนั้นดี คุณรู้ว่าลูกไหน [tmend joy+15]
+- {tmr} เขาพูดผ่านเน็ตว่า “ครั้งที่สิบห้า” [tmend spmd+3]
+
+=== bm_sea | rep:1 sys bg:bcourt@night cast:me,ma,x:athlete:f:23
+ซีเกมส์
+หมู่บ้านนักกีฬามีข้าวฟรียี่สิบสี่ชั่วโมง นักมวยเดินวนอยู่หน้าไอศกรีมโดยไม่ตัก รอบชิงแม่นั่งแถวหน้า ใส่เสื้อเบอร์คุณ กลับหน้าเป็นหลัง
+* ลงแข่งเพื่อทีมชาติ | mini:mtch
++ ธงขึ้นช้ากว่าที่ฝันไว้ คุณมองมันแล้วเห็นแม่กำลังหมุนเสื้อกลับให้ถูกด้าน [tmend joy+21 bun+5 rel:ma+9]
+- {tmr} แม่ถามว่าเหรียญนี้กินได้ไหม แล้วกัดดูจริง ๆ ไม่ว่าจะได้สีอะไร แม่กัดทุกอัน [tmend joy+7 rel:ma+7]
+=== bm_sea@2 | sys bg:bcourt cast:me,x:athlete:m:19
+ซีเกมส์อีกสมัย
+คราวนี้คุณเป็นรุ่นพี่ รุ่นน้องร่วมห้องนอนไม่หลับ เขาเคาะเตียงสองครั้ง คุณเคาะตอบ
+* ลงแข่ง | mini:mtch
++ คุณยืนบนแท่นแล้วขยับให้รุ่นน้องขึ้นมาถ่ายรูปด้วย ผู้จัดบอกว่าผิดระเบียบ แต่ยิ้ม [tmend joy+19 bun+9]
+- {tmr} รุ่นน้องได้ทอง คุณปรบมือจนมือแดงกว่าตอนแข่ง [tmend joy+9 bun+7]
+
+=== bm_wch | rep:1 sys bg:bcourt@night cast:me,x:athlete:m:26,x:coach:m:63
+ชิงแชมป์โลก
+ห้องแต่งตัวมีรูปแชมป์โลกทุกปีเรียงบนฝา รูปสุดท้ายเป็นกรอบเปล่า ผู้จัดคงไม่ได้ตั้งใจแขวนมันไว้ตรงหน้าล็อกเกอร์คุณ
+* หลับตา แล้วเดินออกไป | mini:mtch
++ แชมป์โลก คุณร้องไห้ใส่ลูกขนไก่ลูกสุดท้ายจนขนลู่ ช่างภาพขอให้ร้องอีกครั้ง คุณทำได้โดยไม่ต้องแสดงเลย [tmend joy+29 bun+7]
+> เป็นแชมป์โลกแบดมินตัน
+- {tmr} กรอบนั้นมีรูปคนอื่น คุณยืนดูอยู่นาน แล้ววัดขนาดกรอบด้วยฝ่ามือ [tmend spmd+5 grit+5]
+=== bm_wch@2 | sys bg:bcourt cast:me,x:athlete:f:24
+ชิงแชมป์โลกอีกครั้ง
+ล็อกเกอร์เดิม กรอบเปล่าอันใหม่ คุณรู้ขนาดมันแล้ว
+* ลงแข่ง | mini:mtch
++ กรอบพอดีกับหน้าคุณ คุณกะพริบตาในรูปที่เขาเลือก ไม่มีใครยอมเปลี่ยน [tmend joy+27]
+> เป็นแชมป์โลกแบดมินตัน
+- {tmr} คุณเดินผ่านกรอบโดยไม่มอง แล้วเดินย้อนกลับมามอง [tmend spmd+4]
+
+=== bm_oly | rep:1 sys bg:bcourt@night cast:me,x:coach:m:66,x:athlete:m:27
+โอลิมปิก
+สี่ปีมีครั้งเดียว ชีวิตนักแบดคนหนึ่งได้มาสองครั้งก็เก่งแล้ว ในอุโมงค์มืด ๆ โค้ชแปะยื่นถั่วต้มให้หนึ่งเม็ด {mk:bnut?ทั้งสองคนหัวเราะโดยไม่ต้องอธิบาย|บอกว่ากินแล้วขาไม่สั่น}
+* เดินเข้าแสงไฟ | mini:mtch
++ เหรียญทองหนักกว่าลูกขนไก่หนึ่งร้อยเท่า คุณคล้องให้โค้ช เขาก้มหน้าหาของในถุงถั่วอีกแล้ว ทั้งประเทศเปิดทีวีค้างไว้จนเพลงจบ [tmend joy+30 bun+11 fame+9]
+> ได้เหรียญทองโอลิมปิก แล้วคล้องให้โค้ชแปะ
+- {tmr} คนไทยหกสิบล้านคนนอนดึกพร้อมคุณ เช้ามามีคนวางพวงมาลัยไว้หน้าโรงฝึกเก่า ทั้งที่คุณไม่ได้ทอง [tmend joy+11 bun+9 fame+5]
+=== bm_oly@2 | sys bg:bcourt cast:me,x:coach:m:70
+โอลิมปิกครั้งที่สอง
+โค้ชแปะเดินไม่ไหวแล้ว เขาดูผ่านจอที่โรงฝึกเก่ากับเด็กห้าสิบคน มีถุงถั่วต้มมาในกระเป๋าคุณ ใส่ไว้ตั้งแต่เมืองไทย
+* กินหนึ่งเม็ด แล้วลงแข่ง | mini:mtch
++ คุณชูถุงถั่วให้กล้อง ไม่มีใครในโลกเข้าใจ นอกจากโรงฝึกหลังหนึ่ง [tmend joy+30 bun+13]
+> ได้เหรียญทองโอลิมปิก แล้วชูถุงถั่วต้มให้กล้อง
+- {tmr} เด็กห้าสิบคนรอรับที่สนามบิน ถือไม้ห้าสิบอัน ทำเป็นซุ้มให้คุณเดินลอด [tmend joy+15 bun+9]
+`);
+S(`
+=== bm_n1 | jlv:0-2 w:12 bg:bcourt@night cast:me,x:guard:m:61
+ภารโรงที่ตีลูกคืนได้ทุกลูก
+สี่ทุ่ม โรงยิมเหลือคุณกับภารโรง เขาวางไม้ถูพื้น ถามว่าขอตีด้วยสักเกมได้ไหม เขาใส่รองเท้าแตะ
+* เอาสิ
+= คุณแพ้ 21 ต่อ 15 เขาเคยเป็นคู่ซ้อมทีมชาติเมื่อสี่สิบปีก่อน ตอนที่ยังไม่มีเงินค่ารถไปคัดตัว ตั้งแต่นั้นคุณมีนัดทุกคืนวันพฤหัส [spsk+7 bun+9 joy+13]
+> แพ้ภารโรงที่ใส่รองเท้าแตะ 21 ต่อ 15
+* บอกว่าเหนื่อยแล้ว
+= เขาเก็บไม้ถูพื้นต่อ คุณเห็นเขาหมุนด้ามในมือแบบที่คนตีแบดหมุน [wit+3 joy-3]
+
+=== bm_n2 | jlv:1-5 w:11 bg:studio cast:me,x:creator:f:29,x:actor:m:31
+โฆษณาเครื่องดื่มชูกำลัง
+ผู้กำกับให้คุณตบลูกใส่กระป๋อง เทคที่สี่สิบเก้า กระป๋องยังยืนอยู่ คุณเป็นนักกีฬาโลก แต่กระป๋องไม่รู้
+* ขอเปลี่ยนเป็นหยอด
+= ลูกลอยช้า ๆ ไปตกบนฝากระป๋อง ทีมงานเงียบทั้งกอง โฆษณาตัวนั้นดังกว่าตัวเดิมที่เขาเขียนไว้ [cash+180000 charm+7 joy+13 fame+4]
+> ถ่ายโฆษณาด้วยลูกหยอดบนฝากระป๋อง
+* ตบต่อจนโดน
+= เทคที่เก้าสิบสอง กระป๋องลอยไปโดนไฟ เขาเก็บภาพนั้นไว้ใช้ [cash+150000 grit+5]
+
+=== bm_n3 | jlv:2-5 w:11 bg:bcourt cast:me,x:athlete:f:14,x:casual:f:41
+เด็กที่ไม่มีลูกขนไก่
+แม่ของเด็กคนหนึ่งเขียนมาว่า ลูกสาวตีลูกปิงปองกับกำแพงแทนลูกขนไก่เพราะซื้อไม่ไหว เธอแนบคลิปมา ตีไปแปดร้อยครั้งไม่ตกเลย
+* ไปหาถึงบ้าน
+= คุณเอาลูกขนไก่ไปหกหลอด เธอถามว่าใช้ลูกใหม่เลยได้ไหม คุณบอกว่าใช้ลูกหักก่อน แล้วเล่าเรื่องโค้ชแปะ [bun+19 joy+15 fame+2]
+> เอาลูกขนไก่ไปให้เด็กที่ตีปิงปองกับกำแพง
+* ส่งลูกขนไก่ไปให้ทั้งปี
+= เธอส่งขนที่หักกลับมาให้เป็นพวงมาลัยตอนปีใหม่ [bun+15 cash-9000 joy+11]
+
+=== bm_n4 | jlv:1-5 w:10 bg:hospital cast:me,x:doctor:m:46
+ผลตรวจสารต้องห้าม
+โทรศัพท์จากสมาคมตอนหกโมงเช้า ตัวอย่างของคุณมีสารที่ไม่ควรมี คุณกินแค่ยาแก้หวัดจากร้านหน้าปากซอย
+* เอากล่องยากับใบเสร็จไปทุกที่ที่ต้องไป
+= สี่เดือน กรรมการหกคน ใบเสร็จสี่สิบห้าบาทช่วยชีวิตคุณไว้ ตั้งแต่นั้นคุณถ่ายรูปทุกอย่างที่กิน รวมถึงส้มตำ [wit+11 grit+11 str+9 spmd+5]
+> พ้นข้อหาสารต้องห้ามด้วยใบเสร็จยาแก้หวัดสี่สิบห้าบาท
+* ยอมรับโทษพักสามเดือน
+= คุณกลับบ้านไปช่วยแม่ขายของ ลูกค้าถามว่าทำไมหน้าคุ้น ๆ [joy-5 rel:ma+11 spmd+4 str+5]
+
+=== bm_n5 | jlv:3-5 w:10 bg:plane@night cast:me,x:athlete:f:25
+ที่นั่งริมทางเดิน
+เครื่องบินเที่ยวเที่ยงคืน ทั้งทีมหลับหมด วาวานั่งข้างคุณ พันเทปนิ้วอยู่ในความมืด เธอบอกว่าปีหน้าจะเลิกแล้ว
+* ถามว่าจะไปทำอะไร
+= “นอน” เธอว่า “แล้วค่อยคิด” เธอหัวเราะเบา ๆ แล้วส่งม้วนเทปให้ เทปสีแดง [joy+9 bun+11 str-7]
+> วาวาบอกข่าวจะเลิกเล่น แล้วให้เทปสีแดงหนึ่งม้วน
+* ขอให้อยู่อีกปี
+= “นายอยู่แทนก็แล้วกัน” เธอหลับไปบนไหล่คุณก่อนเครื่องลง [bun+7 grit+9]
+`.replace('“นายอยู่แทน', '“เธออยู่แทน'), 'job:badm cat:job');
+})(window.NNP);
+</script>
+<script>
+// ---------- data/spo-2foot.js ----------
+'use strict';
+// เส้นทางนักฟุตบอล ตั้งแต่สตั๊ดยัดหนังสือพิมพ์ ถึงคืนฟุตบอลโลก
+(function (G) {
+const S = G.STORY;
+S(`
+=== sf_c1 | sys bg:pitch@dawn cast:me,x:coach:m:45,x:athlete:m:13
+ลูกบอลสิบเอ็ดคน
+เช้าแรกมีลูกบอลหนึ่งลูกกับเด็กยี่สิบสองคน โค้ชดำบอกว่า “ใครได้บอลเก่งไม่สำคัญ ดูว่าตอนไม่ได้บอลเธอทำอะไร”
+เด็กตัวเล็กชื่อจุกวิ่งไม่หยุดเลยทั้งที่ไม่มีใครส่งให้
+* วิ่งตามจุก
+= คุณวิ่งไปแปดกิโลเมตรโดยแตะบอลสองครั้ง โค้ชดำเรียกทั้งสองคนไว้ บอกว่าพรุ่งนี้เป็นตัวจริง [spbd+5 grit+5 mk:fjuk]
+> วิ่งแปดกิโลเมตร แตะบอลสองครั้ง ได้เป็นตัวจริง
+* แย่งบอลมาให้ได้
+= คุณได้บอล แล้วไม่รู้จะทำอะไรต่อ จุกตะโกนมาว่า “ทางนี้!” นั่นเป็นคำแรกที่เขาพูดกับคุณ [spsk+5 joy+7]
+> ได้บอลครั้งแรก แล้วส่งให้จุก
+
+=== sf_c2 | sys bg:dorm@night cast:me,x:athlete:m:14
+สตั๊ดคู่ที่สอง
+หนังสือพิมพ์ที่ปลายเท้าเปื่อยหมดแล้ว สตั๊ดยังใหญ่อยู่ คุณเจอกระดาษหนังสือพิมพ์แผ่นใหม่พับอยู่ในรองเท้าทุกวันจันทร์ ไม่มีใครรับว่าเป็นคนใส่
+* แกล้งหลับ แล้วแอบดู
+= จุกย่องมาตอนตีสี่ พับกระดาษอย่างตั้งใจ เป็นหน้าการ์ตูน คุณหลับตาต่อ และไม่เคยบอกเขาว่ารู้ [bun+11 joy+9 mk:fpaper]
+> จุกแอบพับหนังสือพิมพ์ใส่รองเท้าให้ทุกวันจันทร์
+* เขียนขอบคุณไว้ในรองเท้า
+= วันจันทร์ถัดมามีกระดาษตอบกลับว่า ไม่ใช่กู [joy+13 bun+7 mk:fpaper]
+> เขียนขอบคุณไว้ในรองเท้า ได้คำตอบว่าไม่ใช่กู
+
+=== sf_c3 | sys bg:pitch cast:me,x:school:m:14,x:coach:m:46
+ยิงเข้าประตูตัวเอง
+นัดแรกที่พ่อมาดู คุณสกัดลูกเปิดเข้าประตูตัวเองสวยมาก สวยจนผู้รักษาประตูปรบมือให้ก่อนจะนึกได้
+* ขอบอลลูกต่อไป
+= คุณขอทุกลูกจนจบเกม แพ้ 1 ต่อ 0 พ่อรอที่รถบัส บอกว่า “ลูกนั้นสวยนะ แค่ผิดฝั่ง” [spmd+7 joy+7 rel:pa+9]
+> ยิงเข้าประตูตัวเองต่อหน้าพ่อ พ่อบอกว่าสวย
+* ขอเปลี่ยนตัวออก
+= โค้ชดำส่ายหน้า “ไม่มีคนเปลี่ยน” ทั้งที่มีนั่งอยู่เจ็ดคน [spmd+6 grit+7]
+> โค้ชไม่ยอมเปลี่ยนตัวออก แม้มีตัวสำรองเจ็ดคน
+
+=== sf_c4 | sys bg:village@dusk cast:me,pa
+พ่อเดินไปทำงาน
+พ่อขายมอเตอร์ไซค์คันเดียวของบ้านเพื่อค่ารถไปคัดตัวทีมเยาวชน พ่อเดินไปทำงานแทน วันละหกกิโลเมตร พ่อบอกว่าหมอสั่งให้เดิน
+* ติดทีมให้ได้
+= คุณติด พ่อเดินมาบอกทุกบ้านด้วยตัวเอง ใช้เวลาสามชั่วโมง เพราะไม่มีมอเตอร์ไซค์ [rel:pa+17 grit+11 spmd+5 mk:fmoto]
+> พ่อขายมอเตอร์ไซค์เพื่อค่ารถไปคัดตัว
+* ถามว่าหมอคนไหนสั่ง
+= พ่อหัวเราะ คุณหัวเราะ แล้วไม่มีใครหัวเราะอยู่พักหนึ่ง พ่อยื่นค่ารถให้ “ไปเถอะ เดี๋ยวตกรถ” [rel:pa+15 bun+9 spbd+4 mk:fmoto]
+> พ่อขายมอเตอร์ไซค์ แล้วบอกว่าหมอสั่งให้เดิน
+
+=== sf_c5 | sys bg:street@rain cast:me,x:athlete:m:17,x:boss:m:50
+แมวมองใต้ร่มสีดำ
+ฝนตก มีคนกางร่มดำยืนดูอยู่คนเดียว เขาชี้มาที่คุณ แล้วบอกว่าเอาคนนี้ คุณมองจุก จุกมองพื้น
+* บอกว่าถ้าเอาคุณ ต้องดูจุกอีกครึ่งหนึ่ง
+= จุกวิ่งครึ่งหลังเหมือนฝนไล่ แมวมองหุบร่ม ยืนเปียก แล้วจดสองชื่อ [bun+19 joy+13 charm+5 mk:ftwo]
+> ขอให้แมวมองดูจุกอีกครึ่งหนึ่ง แล้วได้ไปทั้งสองคน
+* ไปคนเดียว
+= จุกเอากระดาษหนังสือพิมพ์พับมาให้ บอกว่าเผื่อสตั๊ดที่โน่นใหญ่ [joy-3 spsk+7 grit+5]
+> ไปอะคาเดมีคนเดียว พร้อมกระดาษพับจากจุก
+
+=== sf_c6 | sys bg:lockr cast:me,x:athlete:m:18,x:coach:m:55
+ม้านั่งสำรอง
+ย้ายมาทีมใหญ่ คุณนั่งสำรองสามสิบเอ็ดนัดติด รู้จักลายไม้ของม้านั่งทุกเส้น โค้ชใหม่ออกเสียงชื่อคุณผิดมาทั้งปี
+* จดทุกอย่างที่เห็นจากม้านั่ง
+= สมุดสามเล่ม นัดที่สามสิบสองกองหน้าเจ็บ คุณลงไปแล้วรู้ว่ากองหลังคนนั้นจะเสียหลักทางไหน คุณยิงในนาทีที่สอง โค้ชเรียกชื่อถูกทันที [wit+11 spmd+7 spsk+4]
+> นั่งสำรองสามสิบเอ็ดนัด จดสมุดสามเล่ม แล้วยิงในนาทีที่สอง
+* ซ้อมต่อหลังทุกคนกลับ
+= คนดูแลสนามให้กุญแจไฟคุณไว้หนึ่งดอก บอกว่าอย่าให้ค่าไฟเสียเปล่า [spsk+8 grit+9]
+> ได้กุญแจไฟสนามไว้ซ้อมคนเดียว
+
+=== sf_c7 | sys bg:pitch@night cast:me,x:guard:m:59
+สนามที่มีคนดูเก้าคน
+ไทยลีก 3 คืนวันพุธ คนดูเก้าคน สามคนเป็นแม่ของผู้รักษาประตู หนึ่งคนหลงทางมา ไฟสนามดับไปหนึ่งดวง
+* เล่นเหมือนมีเก้าหมื่น
+= คุณวิ่งไปดีใจกับคนทั้งเก้าทีละคน คนที่หลงทางกลับมาดูทุกนัดจนจบฤดูกาล [charm+9 joy+15 spmd+4]
+> ยิงประตูแล้ววิ่งไปดีใจกับคนดูทั้งเก้าคน
+* ช่วยซ่อมไฟก่อนแข่ง
+= คุณปีนขึ้นไปทั้งสตั๊ด เห็นทั้งเมืองจากบนนั้น และเห็นว่าสนามใหญ่ในตัวเมืองอยู่ไม่ไกลเลย [grit+9 joy+9 bun+5]
+
+=== sf_c8 | sys bg:lockr@night cast:me,x:athlete:m:24
+จุกอยู่ฝั่งตรงข้าม
+{mk:ftwo?จุกย้ายทีมไปเมื่อปีก่อน|จุกไต่ขึ้นมาจากลีกล่างด้วยตัวเอง} คืนนี้เขาใส่เสื้ออีกสี มีหน้าที่ประกบคุณทั้งเกม เขารู้ทุกอย่างที่คุณจะทำ
+* เล่นแบบที่ไม่เคยเล่นตอนเด็ก
+= คุณปล่อยบอลให้เพื่อนตลอดเก้าสิบนาที ชนะ 1 ต่อ 0 โดยคุณไม่ได้ยิง จุกเดินมาแลกเสื้อ ในรองเท้าเขามีกระดาษหนังสือพิมพ์ [wit+9 spmd+7 joy+13]
+> ชนะทีมของจุก แล้วแลกเสื้อกัน
+* ดวลกันตรง ๆ
+= สิบสองครั้ง คนละหก คนดูลืมดูบอลไปหลายช่วง สกอร์ 0 ต่อ 0 ที่สนุกที่สุดของปี [spsk+7 joy+17]
+> ดวลกับจุกสิบสองครั้ง เสมอกันคนละหก
+
+=== sf_c9 | sys bg:stad@night cast:me,pa,ma
+เพลงก่อนแข่ง
+นัดแรกในชุดทีมชาติ คุณยืนเรียงแถว เด็กที่จูงมือคุณลงสนามใส่สตั๊ดใหญ่ไปหนึ่งเบอร์ เสียงคนร้องเพลงดังจนอกสั่น
+พ่อกับแม่อยู่ชั้นบนสุด เพราะพ่อบอกว่าเห็นทั้งสนาม
+* ก้มถามเด็กว่ายัดอะไรไว้ในรองเท้า
+= “ทิชชูครับ” คุณบอกว่าหนังสือพิมพ์ดีกว่า โดยเฉพาะหน้าการ์ตูน เขาหัวเราะทันตอนเพลงจบพอดี [joy+21 bun+13 spmd+5]
+> สอนเด็กจูงมือให้ยัดหนังสือพิมพ์ในสตั๊ด ก่อนนัดแรกของทีมชาติ
+* มองขึ้นไปชั้นบนสุด
+= มองไม่เห็นหน้า เห็นแค่คนสองคนที่ยืนอยู่ทั้งที่ทุกคนนั่งลงแล้ว {mk:fmoto?พ่อมาด้วยมอเตอร์ไซค์คันใหม่ที่คุณซื้อให้|พ่อโบกผ้าขาวม้า} [joy+21 rel:pa+13 rel:ma+11]
+> พ่อกับแม่ยืนดูอยู่ชั้นบนสุดของสนาม
+
+=== sf_c10 | sys bg:snow cast:me,x:athlete:m:26,x:coach:m:50
+หิมะในรองเท้า
+ลีกต่างแดน อุณหภูมิติดลบสาม คุณใส่ถุงมือสองชั้น ล่ามแปลคำด่าของโค้ชเป็นไทยอย่างสุภาพจนฟังเหมือนคำอวยพร
+* เรียนภาษาเขาวันละสิบคำ
+= เดือนที่หกคุณเข้าใจว่าโค้ชไม่ได้ด่า เขาถามว่าหนาวไหม มาตลอดหกเดือน [wit+13 charm+9 joy+13]
+> เพิ่งเข้าใจว่าโค้ชถามว่าหนาวไหมมาตลอดหกเดือน
+* ทำแกงเขียวหวานเลี้ยงทั้งทีม
+= ผู้รักษาประตูร้องไห้ กัปตันขอสูตร นัดถัดมาทุกคนส่งบอลให้คุณบ่อยขึ้นผิดหูผิดตา [charm+13 joy+15 spmd+4]
+> แกงเขียวหวานทำให้เพื่อนร่วมทีมส่งบอลให้
+
+=== sf_c11 | sys bg:stad@night cast:me,x:athlete:m:27,x:creator:m:33
+แปดหมื่นคนที่ออกเสียงชื่อไม่ถูก
+ลีกใหญ่ยุโรป คนแปดหมื่นตะโกนชื่อคุณผิดพร้อมกัน เพราะมาก คุณตัดสินใจว่าจะไม่แก้
+* ยิงให้เขาตะโกนอีก
+= นาทีที่ 71 ชื่อที่ผิดนั้นดังไปถึงบ้านคุณทางทีวี พ่อตะโกนตามแบบผิด ๆ ทั้งซอยก็ตะโกนตาม [joy+25 fame+11 spsk+4]
+> คนแปดหมื่นตะโกนชื่อคุณผิด แล้วทั้งซอยก็ตะโกนตาม
+* ขอพิมพ์ชื่อไทยบนหลังเสื้อ
+= วันรุ่งขึ้นเสื้อหมดร้าน มีแฟนบอลสักชื่อคุณเป็นภาษาไทย ไม้เอกหายไปหนึ่งตัว คุณบอกเขาว่าสวยแล้ว [joy+19 fame+13 charm+5]
+> แฟนบอลสักชื่อคุณเป็นภาษาไทย ไม้เอกหายไปหนึ่งตัว
+
+=== sf_up1 | sys promo bg:office cast:me,x:boss:m:51
+เงินเดือนก้อนแรก
+สัญญาไทยลีก 3 มีสวัสดิการหนึ่งข้อ คือข้าวกลางวัน เลขานุการบอกว่าเติมข้าวได้ แต่ไข่ดาวคนละฟอง
+* เซ็นด้วยปากกาของพ่อ
+= คุณส่งเงินเดือนแรกให้บ้าน เหลือค่าสตั๊ดหนึ่งข้าง เดือนถัดไปค่อยซื้ออีกข้าง [jobup joy+13 rel:pa+7]
+> เซ็นสัญญาไทยลีก 3
+* ถามว่าขอไข่ดาวสองฟองได้ไหม
+= แม่ครัวได้ยิน ตั้งแต่นั้นไข่ของคุณมีไข่แดงสองดวงเสมอ เธอไม่เคยบอกว่าหาไข่แบบนั้นมาจากไหน [jobup joy+15 charm+4]
+> ได้ไข่แฝดทุกมื้อจากแม่ครัวของสโมสร
+
+=== sf_up2 | sys promo bg:stad cast:me,x:athlete:m:30
+หญ้าจริงทุกเส้น
+สนามไทยลีก 1 หญ้านุ่มจนคุณอยากถอดสตั๊ด กัปตันทีมบอกว่าวันแรกเขาก็ถอด แล้วโดนปรับห้าร้อย
+* ถอด
+= คุณสองคนนั่งนับเงินห้าร้อยกันคนละใบ หัวเราะจนโดนปรับอีกข้อหาเสียงดัง [jobup joy+17 charm+5]
+> ขึ้นไทยลีก 1 แล้วถอดสตั๊ดเหยียบหญ้า โดนปรับห้าร้อย
+* ก้มลงดมหญ้า
+= มันไม่มีกลิ่นดินหลังฝนแบบสนามเก่า คุณเลยคิดถึงบ้านอยู่สองวินาที แล้วเริ่มวิ่ง [jobup spmd+5 joy+11]
+> ขึ้นไทยลีก 1
+
+=== sf_up3 | sys promo bg:dorm@night cast:me,x:athlete:m:23
+รายชื่อยี่สิบสามคน
+รายชื่อทีมชาติประกาศตอนเที่ยงคืน คุณปิดเครื่องไว้เพราะไม่กล้าดู จุกโทรเข้าเครื่องของคนข้างห้อง
+* รับสาย
+= เขาไม่พูดอะไร ได้ยินแต่เสียงหอบ เขาวิ่งมาจากปากซอยเพื่อโทร [jobup joy+23 fame+7 bun+5]
+> ติดทีมชาติไทย จุกโทรมาหอบใส่หู
+* เปิดเครื่องดูเอง
+= ข้อความแรกเป็นของแม่ครัวสโมสรเก่า เป็นรูปไข่แฝด [jobup joy+21 fame+7]
+> ติดทีมชาติไทย
+
+=== sf_up4 | sys promo bg:airport@night cast:me,pa,ma
+ค่าตัวที่อ่านไม่ออก
+สโมสรต่างประเทศจ่ายค่าตัวคุณเป็นตัวเลขยาวจนพ่อนับหลักสองรอบ แล้วถามว่าเขาซื้อขาดเลยหรือ
+* บอกว่ายืมไปสามปี
+= พ่อโล่งใจ ยื่นถุงข้าวเหนียวให้ “งั้นเอาคืนมาให้ครบนะ” [jobup rel:pa+13 joy+15 fame+6]
+> ย้ายไปลีกต่างประเทศ พ่อขอให้เอาคืนมาให้ครบ
+* ซื้อบ้านให้พ่อแม่ก่อนขึ้นเครื่อง
+= แม่เดินดูทุกห้อง แล้วกลับไปนอนบ้านเก่า บอกว่าบ้านใหม่เงียบเกิน ขอเอาไก่ไปอยู่ก่อนสักอาทิตย์ [jobup cash-400000 rel:ma+17 rel:pa+13 bun+9]
+> ซื้อบ้านให้พ่อแม่ แล้วแม่ให้ไก่ไปอยู่ก่อน
+
+=== sf_up5 | sys promo bg:office@night cast:me,x:boss:m:60,x:creator:f:30
+ลีกที่เคยดูตอนตีสาม
+ตอนเด็กคุณกับจุกแอบดูลีกนี้ตอนตีสามโดยปิดเสียง วันนี้คุณนั่งอยู่ในห้องแถลงข่าวของมัน นักข่าวถามว่ารู้สึกอย่างไร
+* ถามกลับว่าที่ไทยตอนนี้กี่โมง
+= ตีสามพอดี คุณหันไปหากล้องแล้วเอานิ้วแตะปาก บอกให้เด็กที่แอบดูอยู่หรี่เสียงลงหน่อย [jobup joy+25 fame+15 charm+7]
+> ย้ายไปลีกใหญ่ยุโรป แล้วทักเด็กที่แอบดูตอนตีสาม
+* ตอบว่าหนาว
+= ทุกคนหัวเราะ คุณไม่ได้พูดเล่น [jobup joy+19 fame+13]
+> ย้ายไปลีกใหญ่ยุโรป
+
+=== sf_up6 | sys promo bg:stagen@night cast:me,x:athlete:m:26,pa
+คืนรับรางวัล
+พรมแดงยาวกว่าสนามซ้อมแรก คุณอยู่ในสิบเอ็ดคนที่ดีที่สุดของโลก สูทคับไหล่ รองเท้าหนังใหญ่ไปหนึ่งเบอร์
+* ยัดกระดาษไว้ที่ปลายเท้า
+= {mk:fpaper?จุกส่งมาให้ทางไปรษณีย์ เป็นหน้าการ์ตูน|พ่อฉีกสูจิบัตรงานให้หนึ่งหน้า} คุณเดินขึ้นเวทีโดยไม่สะดุดเลย [jobup joy+29 bun+15 fame+20 ach:sp_one]
+> เป็นดาวระดับโลก ขึ้นรับรางวัลด้วยรองเท้ายัดหนังสือพิมพ์
+* พาพ่อขึ้นไปรับแทน
+= พ่อกล่าวขอบคุณสี่นาที เรื่องมอเตอร์ไซค์สามนาทีครึ่ง ล่ามร้องไห้จนแปลไม่จบ [jobup rel:pa+21 joy+27 fame+20 ach:sp_one]
+> เป็นดาวระดับโลก แล้วให้พ่อขึ้นพูดเรื่องมอเตอร์ไซค์
+`);
+S(`
+=== sf_tm | rep:1 sys bg:pitch cast:me,x:athlete:m:21,x:coach:m:50
+{tmn}
+ห้องแต่งตัวเงียบจนได้ยินเสียงเทปพันข้อเท้า โค้ชเขียนบนกระดานคำเดียวว่า วิ่ง แล้ววางปากกา
+* ลงสนาม | mini:mtch
++ แชมป์ ถ้วยเทน้ำหกใส่หัวคุณ มันเป็นน้ำแดง เสื้อขาวกลายเป็นชมพูไปทั้งฤดูกาล [tmend joy+13]
+- {tmr} รถบัสขากลับเงียบ จนมีคนเริ่มร้องเพลง แล้วทั้งคันก็ร้องผิดคีย์พร้อมกัน [tmend joy-1 bun+3]
+=== sf_tm@2 | sys bg:stad@night cast:me,x:athlete:m:25
+{tmn}
+คนดูยกป้ายชื่อคุณ สะกดผิดสองป้ายจากสามป้าย ป้ายที่สะกดถูกเป็นของแม่คุณ
+* ลงสนาม | mini:mtch
++ คุณวิ่งไปหาป้ายที่สะกดถูกก่อนใคร [tmend joy+13 rel:ma+5]
+- {tmr} แม่พับป้ายเก็บอย่างดี บอกว่าใช้ได้อีก [tmend joy+1 rel:ma+4]
+=== sf_tm@3 | sys bg:pitch@rain cast:me,x:athlete:m:22,x:coach:m:52
+{tmn}
+ฝนตกจนบอลลอยน้ำ กรรมการลองโยนดู มันไม่เด้ง เขายักไหล่แล้วเป่านกหวีด
+* ลงสนาม | mini:mtch
++ แชมป์ ทุกคนสไลด์ลงน้ำพร้อมกันจากกลางสนามถึงธงมุม คนดูแลสนามเอามือกุมหัว [tmend joy+15]
+- {tmr} ถุงเท้าคุณหนักสองกิโล ใจหนักกว่านั้นนิดหน่อย [tmend grit+3 joy-2]
+=== sf_tm@4 | sys bg:stad@dusk cast:me,x:athlete:m:28
+{tmn}
+กัปตันเจ็บ โค้ชโยนปลอกแขนมาให้คุณโดยไม่มอง ราวกับมันเป็นของคุณมานานแล้ว
+* สวมปลอกแขน | mini:mtch
++ คุณถอดปลอกแขนไปใส่ให้กัปตันบนไม้ค้ำก่อนรับถ้วย [tmend joy+13 bun+7]
+- {tmr} ปลอกแขนหลวมไปนิดหนึ่ง คุณขอเก็บไว้จนกว่าจะพอดี [tmend spmd+3]
+=== sf_tm@5 | sys bg:pitch@night cast:me,x:athlete:m:26
+{tmn}
+คู่แข่งส่งคนประกบคุณสองคน คนหนึ่งขอถ่ายรูปก่อนเริ่มเกม อีกคนเหยียบเท้าคุณตั้งแต่ตอนจับมือ
+* ลงสนาม | mini:mtch
++ คนที่เหยียบเท้าเดินมาขอแลกเสื้อ คุณให้ พร้อมปลาสเตอร์ [tmend joy+13 charm+3]
+- {tmr} คนที่ขอถ่ายรูปบอกว่าเสียใจด้วย แล้วขออีกรูป [tmend joy+1]
+
+=== sf_aff | rep:2 sys bg:stad@night cast:me,x:athlete:m:24,x:coach:m:54
+ชิงแชมป์อาเซียน
+รถบัสทีมติดอยู่กลางถนน เพราะคนทั้งเมืองออกมายืนส่ง เด็กคนหนึ่งวิ่งขนานรถมาหกป้ายรถเมล์
+* ลงแข่งในนามทีมชาติ | mini:mtch
++ ถ้วยแห่บนรถเปิดประทุนกลางฝน คุณเจอเด็กคนนั้นที่ป้ายที่หก เขายังวิ่งอยู่ คุณดึงเขาขึ้นรถ [tmend joy+21 bun+11 fame+4]
+> ได้แชมป์อาเซียน แล้วดึงเด็กที่วิ่งตามรถขึ้นมาด้วย
+- {tmr} รถบัสขากลับขับช้ามาก คนยังยืนอยู่สองข้างทาง ปรบมือเหมือนขาไป [tmend joy+5 bun+7]
+=== sf_aff@2 | sys bg:stad@night cast:me,x:athlete:m:20
+ชิงแชมป์อาเซียนอีกครั้ง
+ดาวรุ่งข้าง ๆ คุณขาสั่น คุณบอกเขาว่าขาคุณก็สั่น แค่สั่นช้ากว่า
+* ลงแข่ง | mini:mtch
++ ดาวรุ่งยิงประตูชัย คุณเป็นคนวิ่งไปถึงเขาช้าที่สุด และกอดนานที่สุด [tmend joy+19 bun+9]
+> ได้แชมป์อาเซียนพร้อมทีมรุ่นใหม่
+- {tmr} เขาขอโทษที่ยิงพลาด คุณเล่าเรื่องยิงเข้าประตูตัวเองให้ฟังตลอดทางกลับ [tmend bun+9 joy+4]
+
+=== sf_wc | rep:3 sys bg:stad@night cast:me,x:athlete:m:27,x:coach:m:58
+ฟุตบอลโลก
+ทีมชาติไทยอยู่ในฟุตบอลโลก เป็นประโยคที่คนไทยเคยพูดเล่นมาตลอดชีวิต ร้านข้าวต้มทั้งประเทศเปิดถึงเช้า นักเรียนได้หยุดครึ่งวันโดยไม่มีใครประกาศ
+ในอุโมงค์ คุณยืนข้างคนที่ราคาแพงที่สุดในโลก เขามองธงบนอกคุณ แล้วพยักหน้า
+* เดินออกไป | mini:mtch
++ มันเป็นไปไม่ได้ คนพากย์พูดคำนี้เจ็ดครั้งแล้วเสียงหาย จุกโทรมา หอบเหมือนเดิม คุณยืนกลางสนามที่กระดาษสีร่วงใส่ มีแผ่นหนึ่งเป็นหน้าการ์ตูน [tmend joy+30 bun+15 fame+20]
+> พาทีมชาติไทยเป็นแชมป์ฟุตบอลโลก
+- {tmr} ทีมชาติไทยกลับบ้านด้วยเที่ยวบินที่มีคนมารอรับมากกว่าทีมแชมป์ คนที่สนามบินร้องเพลงเดิม ไม่มีใครร้องผิดเลยสักคำ [tmend joy+13 bun+9 fame+11]
+> ได้เล่นฟุตบอลโลกกับทีมชาติไทย
+=== sf_wc@2 | sys bg:stad cast:me,x:athlete:m:21
+ฟุตบอลโลกครั้งที่สอง
+คราวนี้ไม่มีใครพูดเล่นแล้ว เด็กที่คุณเคยจูงมือลงสนาม ใส่เสื้อเบอร์เก้าอยู่ข้างคุณ
+* เดินออกไปด้วยกัน | mini:mtch
++ เด็กเบอร์เก้ายิง คุณจ่าย ในรองเท้าเขามีกระดาษหนังสือพิมพ์อยู่ ทั้งที่รองเท้าพอดีแล้ว [tmend joy+30 bun+19 fame+18]
+> พาทีมชาติไทยเป็นแชมป์ฟุตบอลโลก
+- {tmr} คุณถอดปลอกแขนให้เบอร์เก้า บอกว่าหลวมไปนิดหนึ่งไม่เป็นไร [tmend bun+15 joy+9]
+> ส่งปลอกแขนกัปตันให้เด็กเบอร์เก้าในฟุตบอลโลก
+`);
+S(`
+=== sf_n1 | jlv:0-3 w:12 bg:stall@night cast:me,x:cook:f:55,x:casual:m:40
+ร้านข้าวต้มที่ติดรูปผิดคน
+ร้านข้าวต้มหน้าสนามติดรูปนักบอลขวัญใจ ใต้รูปเขียนชื่อคุณ แต่เป็นรูปคนอื่น เจ๊บอกว่าหน้าเหมือนกันแหละ
+* ถ่ายรูปใหม่กับเจ๊
+= ตั้งแต่นั้นมีสองรูปติดคู่กัน เจ๊บอกลูกค้าว่าเป็นพี่น้อง คุณกินข้าวต้มฟรีไปตลอดชีพ อีกคนก็เหมือนกัน [charm+7 joy+15 bun+5]
+> ร้านข้าวต้มติดรูปคุณคู่กับคนอื่นที่คิดว่าเป็นคุณ
+* ไม่บอกอะไร
+= คุณสั่งข้าวต้ม นั่งใต้รูปนั้น ไม่มีใครจำได้เลย สบายดีอย่างประหลาด [joy+13 str-7]
+
+=== sf_n2 | jlv:1-5 w:11 bg:cafe@night cast:me,x:boss:m:44
+ข้อเสนอในลานจอดรถ
+คนแปลกหน้าในเสื้อเชิ้ตเรียบร้อยบอกว่าไม่ต้องแพ้ก็ได้ แค่ให้เสียเตะมุมลูกแรก ในซองมีเงินเท่ากับเงินเดือนหกเดือน
+* จำทะเบียนรถ แล้วแจ้งสมาคม
+= มีการจับกุมสามคน คุณต้องมีคนเดินตามอยู่สองเดือน นัดถัดมาทีมคุณได้เตะมุมลูกแรก คุณหัวเราะอยู่คนเดียว [bun+21 grit+13 str+7 fame+5]
+> แจ้งจับคนจ้างล้มบอล
+* บอกว่าไม่ แล้วเดินหนี
+= เขายิ้มแล้วบอกว่าไม่เป็นไร เดี๋ยวถามคนอื่น คุณนอนไม่หลับจนรู้ว่าเขาถามใคร [bun+7 str+9]
+* รับซอง
+= เตะมุมลูกแรกออกหลังไป ไม่มีใครสังเกต คุณสังเกตทุกเตะมุมตั้งแต่นั้นมา [cash+300000 bun-23 joy-13]
+
+=== sf_n3 | jlv:2-6 w:11 bg:hospital cast:me,x:kid:m:9,x:nurse:f:33
+เบอร์เก้าเตียงสิบสอง
+เด็กชายที่รักษามะเร็งขอให้คุณยิงประตูให้หนึ่งลูกวันเสาร์นี้ คุณเล่นกองหลัง
+* สัญญา
+= นาทีที่เก้าสิบ คุณทิ้งตำแหน่งวิ่งขึ้นไปทั้งสนาม โค้ชตะโกนจนเสียงแตก คุณโหม่งเข้าด้วยหู เด็กคนนั้นดูคลิปวันละสิบสองรอบ แล้วออกจากโรงพยาบาลเดือนกันยายน [bun+23 joy+23 fame+4]
+> กองหลังโหม่งประตูด้วยหู ตามสัญญากับเด็กเตียงสิบสอง
+* บอกว่าจะพยายาม
+= คุณยิงไม่ได้ แต่ป้องกันไว้ได้สองลูกบนเส้น เด็กบอกว่าอันนั้นก็นับ [bun+15 joy+15]
+
+=== sf_n4 | jlv:1-6 w:10 bg:gym@night cast:me,x:athlete:m:19
+เด็กที่มาแย่งตำแหน่ง
+สโมสรซื้อเด็กอายุสิบเก้ามาเล่นตำแหน่งเดียวกับคุณ เขาเก่งมาก และหลงทางกลับหอทุกวัน
+* พาเดินกลับหอ และสอนทุกอย่างที่รู้
+= ปลายปีเขาได้ลงตัวจริงแทนคุณ แล้วส่งบอลให้คุณยิงทุกครั้งที่คุณลงสำรอง คุณยิงได้มากที่สุดในชีวิตปีนั้น [bun+17 joy+15 wit+5 spmd+5]
+> สอนเด็กที่มาแย่งตำแหน่ง แล้วยิงได้มากที่สุดในชีวิต
+* ซ้อมหนักกว่าเขาให้ได้
+= คุณสองคนไล่กันจนโค้ชต้องสั่งปิดยิม [spbd+6 spsk+4 grit+9 str+5]
+
+=== sf_n5 | jlv:3-6 w:10 bg:village cast:me,pa,x:kid:m:8
+สนามหน้าวัด
+กลับบ้านปีละครั้ง สนามเก่าหน้าวัดกำลังจะกลายเป็นลานจอดรถ เด็กสิบกว่าคนเตะบอลหนังลอกอยู่บนกรวด
+* ซื้อที่ดินผืนนั้นไว้
+= คุณไม่ได้สร้างอะไรเลย แค่ปลูกหญ้า พ่อเป็นคนตัดหญ้าทุกเย็น ใส่หมวกทีมชาติ บอกทุกคนว่าผมเป็นผู้จัดการสนาม [cash-250000 bun+23 joy+17 rel:pa+13]
+> ซื้อสนามหน้าวัดไว้ให้เด็ก พ่อเป็นผู้จัดการสนาม
+* เตะกับเด็กจนมืด
+= คุณแพ้ 14 ต่อ 9 เด็กบอกว่าพี่เล่นใช้ได้นะ มาอีกสิ [joy+21 bun+9]
+> แพ้เด็กหน้าวัด 14 ต่อ 9
+`, 'job:foot cat:job');
+})(window.NNP);
+</script>
+<script>
 // ---------- data/end-1.js ----------
 'use strict';
 // ฉากสุดท้าย คำไว้อาลัย ฉายา และบ้านของแม่
@@ -33231,6 +34755,28 @@ A.SC.sala = o => { const d = A.SC.pavil(o), f = x => typeof x === 'string' ? x.r
 })(window.NNP);
 </script>
 <script>
+// ---------- js/art12.js ----------
+'use strict';
+// ฉากกับชุดของนักกีฬา: โรงแบด สนามกีฬาตอนกลางคืน ห้องแต่งตัว เวที
+(function (G) {
+const A = G.art, { r, e, p, l, g, tx, op, rep, glow, lit, strk, sky, room, dk } = A, O = A.OUT, X = A.EXT, S = A.SC;
+X.rack = () => l('M17 -46 L25 -58', '#3a3f4c', 2.6) + '<g transform="translate(30 -67) rotate(32)">' + e(0, 0, 7.4, 10, 'none', strk('#c2473e', 2)) + rep(5, i => l(`M${-5 + i * 2.5} -8 V8`, '#e6eaef', .7)) + rep(6, i => l(`M-6 ${-7 + i * 2.8} H6`, '#e6eaef', .7)) + '</g>' + r(-8, -72, 16, 3, '#ffffff', 1) + l('M-12.6 -50 H12.6', '#ffffff', 1.6);
+X.ball = () => tx(0, -57, '9', '#ffffff', 13, 'font-weight="700"') + l('M-13 -74 L-9 -48 M13 -74 L9 -48', '#ffffff', 1.4);
+X.whis = () => l('M-6 -77 L0 -62 L6 -77', '#2b2f3a', 1.3) + r(-3.4, -63, 7, 4.6, '#edc968', 1.6) + r(-12, -70, 6, 3, '#ffffff', 1) + l('M-12.4 -74 L-11.6 -48 M12.4 -74 L11.6 -48', '#ffffff', 1.6);
+Object.assign(O, {
+  bplay: { t: '#c2332f', s: 1, b: 'shorts', bc: '#26304a', x: 'rack', sh: '#f4f7f8' }, fplay: { t: '#1f5fae', s: 1, b: 'shorts', bc: '#ffffff', x: 'ball', sh: '#26262e' },
+  coach: { t: '#2f6f5f', s: 1, b: 'pants', bc: '#26262e', x: 'whis', hat: 'capb', hc: '#2f6f5f', sh: '#f4f7f8' }, athlete: { t: '#e08a2a', s: 1, b: 'shorts', bc: '#33313c', sh: '#f4f7f8' }
+});
+const crowd = (y, n, h) => { const q = Math.max(2, Math.round(h / 17)), c = Math.ceil(n / q), w = 404 / c; return rep(q * c, i => { const a = i % c, b = (i / c) | 0, x = a * w + (b % 2) * w / 2 + ((i * 7) % 5) - 2, v = y + b * (h / q) + ((i * 11) % 4), z = (i * 13 + b * 5) % 20; return e(x, v, 4.6, 5.2, ['#e5c4a0', '#c98f68', '#8d5b3f', '#f2dcc0'][z % 4]) + r(x - 5, v + 4.6, 10, 9, ['#c2473e', '#3f6fae', '#e8b53a', '#5a9a72', '#f4f0e6'][z % 5], 3); }); };
+S.bcourt = o => ({ b: r(0, 0, 400, 260, '#29445a') + r(0, 0, 400, 20, '#1d3142') + rep(6, i => r(24 + i * 62, 14, 42, 6, lit('#dfe9ee', '#fffbe0'), 2) + glow(45 + i * 62, 18, 44)) + r(0, 58, 400, 62, '#1f3547') + crowd(62, 74, 46) + r(0, 116, 400, 12, '#c2332f') + rep(5, i => tx(42 + i * 80, 125, ['แบดมินตัน', 'สู้ ๆ', 'ไทย', 'แบดมินตัน', 'สู้ ๆ'][i], '#ffffff', 9)) + r(0, 128, 400, 132, '#b8834a') + p('M70 140 H330 L396 256 H4Z', '#2f8a5f') + l('M70 140 H330 L396 256 H4Z M86 140 L30 256 M314 140 L370 256 M200 140 V168 M200 212 V256 M54 168 H346 M27 214 H373', '#ffffff', 2, 'fill="none"')
+  + r(34, 158, 4, 46, '#dfe5ea') + r(362, 158, 4, 46, '#dfe5ea') + r(38, 160, 324, 26, 'rgba(230,238,242,.3)') + rep(27, i => l(`M${44 + i * 12} 162 V186`, '#e8eef2', .5, op(.6))) + rep(4, i => l(`M38 ${166 + i * 6} H362`, '#e8eef2', .5, op(.6))) + r(38, 157, 324, 4, '#ffffff'), x: [104, 300] });
+S.stad = o => ({ b: sky(120) + r(0, 58, 400, 88, '#3b4458') + p('M0 58 Q200 30 400 58 V72 Q200 46 0 72Z', '#59647c') + crowd(76, 120, 60) + rep(3, i => { const x = 48 + i * 152; return l(`M${x} 60 V10`, '#8a93a0', 4) + r(x - 24, 0, 48, 16, '#59616d', 2) + rep(5, j => e(x - 18 + j * 9, 8, 3.4, 3.6, lit('#f4f1d8', '#fffbe0'))) + glow(x, 10, 74); }) + r(0, 144, 400, 10, '#1f5fae') + rep(4, i => tx(50 + i * 100, 152, ['ฟุตบอลไทย', 'สู้ต่อไป', 'ฟุตบอลไทย', 'สู้ต่อไป'][i], '#ffffff', 8.4)) + r(0, 154, 400, 106, '#4f9f4d') + rep(8, i => i % 2 ? p(`M${i * 50} 154 h50 l${(i - 3.5) * 14} 106 h-64Z`, '#479345') : '') + l('M0 162 H400 M200 162 V260', '#ffffff', 2.2) + e(200, 214, 56, 22, 'none', strk('#ffffff', 2.2)) + g(l('M-34 0 V-42 H34 V0', '#ffffff', 3.4) + rep(8, i => l(`M${-30 + i * 8.6} -40 V-2`, '#ffffff', .7, op(.6))) + rep(5, i => l(`M-34 ${-36 + i * 9} H34`, '#ffffff', .7, op(.6))), 350, 186) + e(118, 240, 6.4, 6.4, '#ffffff') + e(118, 240, 2.2, 2.2, '#33313c'), x: [96, 290] });
+S.lockr = o => ({ b: room('#dfe4e8', '#8d959c', { fy: 184 }) + rep(6, i => r(20 + i * 62, 44, 54, 140, i % 2 ? '#2f6fae' : '#3a7cbc', 2) + r(26 + i * 62, 52, 42, 10, '#ffffff', 1) + tx(47 + i * 62, 60, String([9, 7, 10, 4, 1, 11][i]), '#26304a', 9, 'font-weight="700"') + rep(3, j => r(32 + i * 62, 70 + j * 5, 30, 1.8, '#24557f')) + r(66 + i * 62, 112, 3, 12, '#d9dee6', 1)) + p('M104 74 L116 66 H132 L144 74 L139 86 L134 82 V112 H114 V82 L109 86Z', '#1f5fae') + r(36, 196, 328, 9, '#b98a5a', 2) + rep(4, i => r(52 + i * 96, 205, 6, 22, '#8d6338')) + e(330, 236, 8, 8, '#ffffff') + e(330, 236, 2.8, 2.8, '#33313c') + r(250, 190, 26, 7, '#ffffff', 3), x: [100, 296] });
+S.stagen = o => S.stage(o); S.garden = o => S.park(o);
+['bcourt', 'lockr', 'stagen'].forEach(k => A.IN.add(k));
+})(window.NNP);
+</script>
+<script>
 // ---------- js/snd.js ----------
 'use strict';
 // เสียงทั้งหมดสังเคราะห์สด โน้ตใช้บันไดเสียงไทยเดิมเจ็ดเสียงห่างเท่ากัน ให้คล้ายระนาด
@@ -33312,6 +34858,7 @@ G.meOut = function (bg, e) {
   if (e && /^(edu_acd|edu_cad)$/.test(e.id)) return { a: 'cdta', n: 'cdtn', f: 'cdtf', p: 'pcad' }[S.ed.acd || 'p'];
   if (j && j.id === 'police') { const u = G.PU[S.pol.u]; if (e && e.jobs && e.jobs.includes('police') || bg === u.bg || bg === G.jobBg() || e && /^sys_/.test(e.id)) return G.polOut(); return 'casual'; }
   if (j && j.id === 'soldier' && S.mil) { if (e && e.jobs && e.jobs.includes('soldier') || bg === G.MU[S.mil.u].bg || bg === G.jobBg() || e && /^(sys_|y_army)/.test(e.id)) return /underwater/.test(bg) ? 'mdiv' : G.milOut(); return 'casual'; }
+  if (S.spo && e && /^s[bf]_/.test(e.id) && /bcourt|pitch|stad|gym|lockr|bcourt/.test(bg)) return S.spo.k === 'bad' ? 'bplay' : 'fplay'; if (S.spo && G.SPT.on() && a < 19 && /bcourt|pitch|stad|gym/.test(bg)) return S.spo.k === 'bad' ? 'bplay' : 'fplay'; if (j && /^(badm|foot)$/.test(j.id) && !/bcourt|pitch|stad|gym|lockr/.test(bg)) return 'casual';
   if (e && /^xam_/.test(e.id)) return 'office'; if (e && j && /^(gv_|jg_|tc_|px_first|md_|lw_|ng_call|wf_)/.test(e.id) && !/^(home|home_in|room|cafe)$/.test(b0(bg)) && e.sys) return j.id === 'doctor' ? 'doctor' : G.JOBS[j.id].out;
   if (j && /^(lawyer|judge|prosec|gov|doctor)$/.test(j.id) && /^(home|home_in|room|cafe)$/.test(b0(bg)) && bg !== G.jobBg()) return 'casual';
   if (j) { const J = G.JOBS[j.id]; if (j.id === 'doctor' && /^oproom/.test(bg)) return 'surg'; if (j.id === 'engineer' && C0() === 'com' && (e && e.jobs && e.jobs.includes('engineer') || bg === G.jobBg())) return 'dev'; if (/^z[jdgne]\d_/.test(e ? e.id : '') && !/^(home|home_in|room|cafe|temple)$/.test(b0(bg))) return j.id === 'engineer' && C0() === 'com' ? 'dev' : J.out; if (e && e.jobs && e.jobs.includes(j.id) || bg === J.bg || e && /^sys_/.test(e.id)) return J.out; }
@@ -33430,7 +34977,7 @@ function yearSheet() {
     + (S.age >= 18 && S.led ? `<dl class="kv"><dt>ปีนี้รับ</dt><dd>${nf(i)}</dd><dt>ปีนี้จ่าย</dt><dd>${nf(o)}</dd></dl>` : '')
     + G.SG.box()
     + (ui.act ? `<div class="sec st" id="actres"><h3>${esc(ui.act.n)}</h3>${ui.act.x.map(x => `<p>${esc(x)}</p>`).join('')}${chips(ui.act.chips)}</div>` : '')
-    + (G.apMax() ? `<div class="sec"><h3>${S.ap ? 'ปีนี้ยังมีแรงทำอะไรอีก' : 'แรงปีนี้หมดแล้ว'} ${dots()}</h3><div class="chs">${G.tmLeft() > 0 && S.age > 4 ? `<button class="ch" data-a="tab" data-v="ppl">ใช้เวลากับคนรอบตัว<small>เวลาว่างเหลือ ${G.tmLeft()} จาก ${G.tmMax()} ไม่ต้องใช้แรง</small></button>` : ''}${G.apWin() ? `<button class="ch" data-a="tab" data-v="job">สอบเข้าโรงเรียนเตรียมทหาร<small>${G.CD().apA === S.age && G.CD().ap.length ? 'สมัครแล้ว ' + G.CD().ap.length + ' เหล่า เตรียมตัวก่อนขึ้นปีหน้า' : 'บก เรือ อากาศ ตำรวจ สมัครได้ปีนี้'}</small></button>` : G.inCadet() && S.ap ? `<button class="ch" data-a="tab" data-v="job">นอกตารางฝึก<small>ลำดับในรุ่น ${G.MIL.crk()} จาก ${G.MIL.cn()}</small></button>` : ''}${G.ubOk() ? `<button class="ch" data-a="ub">ขึ้นทะเบียนว่างงาน<small>เงินทดแทนราว ${baht(G.ubAmt())} ขึ้นได้ภายในปีนี้ ไม่ใช้แรง</small></button>` : ''}${jobless && S.ap ? `<button class="ch" data-a="tab" data-v="job">ดูประกาศรับสมัครงาน<small>${S.age > 29 ? `ปีนี้รับคนอายุ ${S.age} อยู่ ${open} อาชีพ` : 'ยังไม่มีงานทำ'}</small></button>` : ''}${small && S.ap ? `<button class="ch" data-a="tab" data-v="job">หางานเล็ก\u00a0ๆ ทำเอง<small>${open ? 'ไม่ต้องรอใครรับ' : 'ไม่มีประกาศไหนรับคนอายุเท่าคุณแล้ว'}</small></button>` : ''}${G.away() && S.ap && !S.acts.gohome && (S.hs || 0) > 25 ? `<button class="ch" data-a="gohome">ลากลับบ้านที่${esc(G.pvT(S.prov))}<small>${S.age - S.hv > 0 ? 'ไม่ได้กลับมา ' + (S.age - S.hv) + ' ปี' : 'ปีนี้กลับไปแล้วครั้งหนึ่ง แต่ยังคิดถึง'}</small></button>` : ''}${sg.map(id => { const a = G.ACT[id], c = G.actCost(a); return `<button class="ch" data-a="act" data-v="${id}">${T(a.n)}<small>${T(a.t || '')}${c ? ' ใช้เงิน ' + baht(c) : ''}</small></button>`; }).join('')}${S.ap ? `<button class="b2" data-a="tab" data-v="act">ดูทุกอย่างที่ทำได้</button>` : ''}</div></div>` : '');
+    + (G.apMax() ? `<div class="sec"><h3>${S.ap ? 'ปีนี้ยังมีแรงทำอะไรอีก' : 'แรงปีนี้หมดแล้ว'} ${dots()}</h3><div class="chs">${G.ILL.btn()}${G.SPT.on() && S.ap ? `<button class="ch" data-a="tab" data-v="job">ซ้อมและลงแข่ง${esc(G.SPT.K[S.spo.k].n)}<small>${S.spo.inj ? 'บาดเจ็บอยู่ รักษาก่อน' : 'รายการที่ลงได้ปีนี้ ' + G.SPT.list().filter(i => !G.SPT.tmWhy(i)).length + ' รายการ'}</small></button>` : ''}${G.tmLeft() > 0 && S.age > 4 ? `<button class="ch" data-a="tab" data-v="ppl">ใช้เวลากับคนรอบตัว<small>เวลาว่างเหลือ ${G.tmLeft()} จาก ${G.tmMax()} ไม่ต้องใช้แรง</small></button>` : ''}${G.apWin() ? `<button class="ch" data-a="tab" data-v="job">สอบเข้าโรงเรียนเตรียมทหาร<small>${G.CD().apA === S.age && G.CD().ap.length ? 'สมัครแล้ว ' + G.CD().ap.length + ' เหล่า เตรียมตัวก่อนขึ้นปีหน้า' : 'บก เรือ อากาศ ตำรวจ สมัครได้ปีนี้'}</small></button>` : G.inCadet() && S.ap ? `<button class="ch" data-a="tab" data-v="job">นอกตารางฝึก<small>ลำดับในรุ่น ${G.MIL.crk()} จาก ${G.MIL.cn()}</small></button>` : ''}${G.ubOk() ? `<button class="ch" data-a="ub">ขึ้นทะเบียนว่างงาน<small>เงินทดแทนราว ${baht(G.ubAmt())} ขึ้นได้ภายในปีนี้ ไม่ใช้แรง</small></button>` : ''}${jobless && S.ap ? `<button class="ch" data-a="tab" data-v="job">ดูประกาศรับสมัครงาน<small>${S.age > 29 ? `ปีนี้รับคนอายุ ${S.age} อยู่ ${open} อาชีพ` : 'ยังไม่มีงานทำ'}</small></button>` : ''}${small && S.ap ? `<button class="ch" data-a="tab" data-v="job">หางานเล็ก\u00a0ๆ ทำเอง<small>${open ? 'ไม่ต้องรอใครรับ' : 'ไม่มีประกาศไหนรับคนอายุเท่าคุณแล้ว'}</small></button>` : ''}${G.away() && S.ap && !S.acts.gohome && (S.hs || 0) > 25 ? `<button class="ch" data-a="gohome">ลากลับบ้านที่${esc(G.pvT(S.prov))}<small>${S.age - S.hv > 0 ? 'ไม่ได้กลับมา ' + (S.age - S.hv) + ' ปี' : 'ปีนี้กลับไปแล้วครั้งหนึ่ง แต่ยังคิดถึง'}</small></button>` : ''}${sg.map(id => { const a = G.ACT[id], c = G.actCost(a); return `<button class="ch" data-a="act" data-v="${id}">${T(a.n)}<small>${T(a.t || '')}${c ? ' ใช้เงิน ' + baht(c) : ''}</small></button>`; }).join('')}${S.ap ? `<button class="b2" data-a="tab" data-v="act">ดูทุกอย่างที่ทำได้</button>` : ''}</div></div>` : '');
 }
 function chips(L) { return L && L.length ? `<ul class="cps">${L.map(c => { const t = typeof c.v === 'number', bad = c.bad && !t ? true : t ? (c.bad ? c.v > 0 : c.v < 0) : false; return `<li class="${bad ? 'b' : c.v === '' ? 'n' : ''}">${esc(c.n)}${c.v === '' || c.v === 0 ? '' : ` <b>${t ? (c.v > 0 ? '+' : '−') + (Math.round(Math.abs(c.v) * 100) / 100) : esc(c.v)}</b>`}</li>`; }).join('')}</ul>` : ''; }
 G.chipsHTML = chips;
@@ -33546,17 +35093,19 @@ const re = () => { G.save(); ui.render({ top: false }); G.flushAch(); };
 const done = G.tabDone = (n, r) => { if (!r) return; if (r.go) return G.advance(); ui.act = { n, x: r.x, chips: r.chips }; G.flushAch(); if (G.S.sc.length) return G.advance(); G.save(); G.afterAct(); };
 
 // ---------- งาน ----------
+const P0 = () => !G.S.job; // ยังไม่เป็นอาชีพ หน้านักกีฬาขึ้นก่อน
 function job() {
   const S = G.S, j = S.job, o = []; o.push('<h2>งานและการเรียน</h2>');
   if (S.age < 15) o.push(`<p class="lead">${S.age < 6 ? 'งานของวัยนี้คือกินกับนอน และคุณทำได้ดีมาก' : 'ตอนนี้งานของคุณคือไปโรงเรียน งานจ้างเริ่มทำได้ตอนอายุ 15'}</p>`);
+  if (G.SPT.on() && P0()) o.push(G.SPT.panel()); else if (S.age < 16) o.push(G.SPT.panel());
   if (G.inCadet()) o.push(G.cadPanel()); else if (G.apWin()) o.push(G.apPanel()); else if (S.g === 'f' && S.ed.st === 'hi' && S.age < 18 && 'ap_girl' in S.seen) o.push(G.apGirl());
   if (j && j.id === 'police') o.push(G.polPanel()); else if (j && j.id === 'soldier' && S.mil) o.push(G.milPanel()); else if (j && j.id === 'politic') o.push(G.pltPanel()); else if (j) {
     const J = G.JOBS[j.id], L = J.lad, nx = L[j.lv + 1], need = J.need ? J.need(j.lv) : 56 + j.lv * 5;
     o.push(`<p class="big" style="font-size:27px">${esc(G.jobName())}</p>${G.cvTitle()}<p class="lead">${esc(J.n)} ทำมา ${j.y} ปี ${j.id === 'monk' || j.id === 'homemaker' ? '' : 'เดือนละราว ' + nf(G.round2(G.salary())) + ' บาท'}</p><p style="font-size:16px;margin-top:4px">${esc(J.d)}</p>`
-      + `<p class="lb">ผลงาน ${Math.round(j.p)}${G.cvNext() || (nx ? ' ต้องเกิน ' + need + ' และอยู่ตำแหน่งนี้ครบ ' + L[j.lv][2] + ' ปีจึงมีลุ้นเลื่อนขั้น' + (J.few && J.few[j.lv] < .5 ? ' ขั้นหน้ามีเก้าอี้น้อย อาจต้องรอนาน' : '') : ' ถึงขั้นบนสุดแล้ว')}</p><div class="bar" style="--v:${j.p};--m:${need};margin-top:5px"><i></i>${nx ? '<u></u>' : ''}</div>`
+      + `<p class="lb">ผลงาน ${Math.round(j.p)}${/^(badm|foot)$/.test(j.id) ? ' ขั้นของนักกีฬาขึ้นลงตามฝีมือกับแต้มสะสม' : G.cvNext() || (nx ? ' ต้องเกิน ' + need + ' และอยู่ตำแหน่งนี้ครบ ' + L[j.lv][2] + ' ปีจึงมีลุ้นเลื่อนขั้น' + (J.few && J.few[j.lv] < .5 ? ' ขั้นหน้ามีเก้าอี้น้อย อาจต้องรอนาน' : '') : ' ถึงขั้นบนสุดแล้ว')}</p><div class="bar" style="--v:${j.p};--m:${need};margin-top:5px"><i></i>${nx ? '<u></u>' : ''}</div>`
       + `${j.id === 'gov' ? `<p class="sm">อยู่ตำแหน่งนี้มา ${j.ly} ปี</p><ol class="lad" hidden>` : '<ol class="lad">'}${L.map((l, i) => j.id === 'teacher' && !i && j.lv ? '' : `<li class="${i < j.lv ? 'dn' : i === j.lv ? 'now' : ''}">${esc(G.ladN(j.id, i))}${i === j.lv ? ' อยู่มา ' + j.ly + ' ปี' : ''}</li>`).join('')}</ol><p class="lb">ปีนี้จะทำงานแบบไหน</p>${seg('wk', [[0, 'เบามือ'], [1, 'พอดี'], [2, 'ทุ่มสุดตัว']], S.wk, 'ความทุ่มเท')}<p class="no" style="font-size:15px;color:var(--soft);margin-top:5px">${['ผลงานลด แต่ได้หายใจ', 'เดินไปเรื่อย ๆ', 'ผลงานขึ้นไว แลกกับกายและใจ'][S.wk]}</p><div class="row" style="margin-top:12px">${G.canAskPv() ? bt('askpv', '', 'ขอย้ายจังหวัด', S.ap < 1 ? 'แรงหมด' : '') : ''}${bt('quit', '', ui.sure === 'quit' ? 'กดอีกครั้งเพื่อยืนยัน' : j.id === 'monk' ? 'ลาสิกขา' : 'ลาออก')}</div>`);
   } else if (S.age >= 15 && !G.inSchool()) o.push(`<p class="lead">${!G.openAt(S.age) ? S.sm.length ? 'ไม่มีใครจ้างคนวัยนี้แล้ว แต่คุณยังมีของตัวเองให้ทำ' : 'พ้นวัยที่มีคนจ้างแล้ว จะพัก หรือทำอะไรเล็ก\u00a0ๆ ของตัวเองก็ได้' : 'retired' in S.fl ? 'พักได้แล้ว ถ้ายังอยากทำ ยังมีบางประกาศที่รับคนวัยนี้' : 'ตอนนี้ยังไม่มีงาน สมัครได้จากประกาศข้างล่าง ครั้งละหนึ่งแรง'}</p>`);
-  o.push(G.cvPanel()); if (S.job) o.push(G.wkNow()); else if (S.age >= 18 && !G.inCadet()) o.push(G.wkOut());
+  if (G.SPT.on() && !P0()) o.push(G.SPT.panel()); o.push(G.cvPanel()); if (S.job) o.push(G.wkNow()); else if (S.age >= 18 && !G.inCadet()) o.push(G.wkOut());
   if (G.pltCard) o.push(G.pltCard()); if (G.cmdPanel && !(j && /^(police|soldier|politic)$/.test(j.id))) o.push(G.cmdPanel());
   const sn = G.schoolName(); o.push(`<div class="sec"><h3>การเรียน</h3><dl class="kv">${sn ? `<dt>กำลังเรียน</dt><dd>${esc(sn)}</dd>` : ''}<dt>วุฒิ</dt><dd>${esc(G.eduName())}</dd>${S.age > 6 ? `<dt>เกรดเฉลี่ย</dt><dd>${S.ed.gpa.toFixed(2)}</dd>` : ''}${S.ed.major && S.ed.lv >= 5 ? `<dt>สาขา</dt><dd>${esc(G.majName())}</dd>` : ''}</dl></div>`);
   if (S.age >= 15 && !G.inCadet()) { const old = !S.job && G.openAt(S.age) === 0; o.push(old ? G.wkSmall() : '', G.wkBoard(), old ? '' : G.wkSmall(), G.wkSkill()); }
@@ -33573,7 +35122,7 @@ function chart(W) {
 G.wealthChart = chart;
 // ---------- ทำ ----------
 function acts() {
-  const S = G.S, L = G.ACTL.filter(a => G.ok(a) && a.id !== 'a_out'), gr = [...new Set(L.map(a => a.grp))], o = [`<h2>ปีนี้ทำอะไรดี</h2><p class="lead">เหลือแรง ${S.ap} ${G.dots()}</p>`];
+  const S = G.S, L = G.ACTL.filter(a => G.ok(a) && a.id !== 'a_out'), gr = [...new Set(L.map(a => a.grp))], o = [`<h2>ปีนี้ทำอะไรดี</h2><p class="lead">เหลือแรง ${S.ap} ${G.dots()}</p>${S.age < 15 ? '' : `<div class="chs">${G.ILL.btn()}</div>`}`];
   if (S.age >= 7 && S.faith === 'b') o.push(`<div class="sec"><h3>เซียมซีวัดข้างบ้าน</h3><p class="lead">เสี่ยงได้ปีละครั้ง ดวงมีผลกับทุกเรื่องที่ต้องลุ้น</p><div class="row" style="margin-top:8px">${bt('siam', '', 'เขย่าเซียมซี', S.acts.siam ? 'ปีนี้เสี่ยงแล้ว' : '')}</div></div>`);
   for (const g of gr) o.push(`<div class="sec"><h3>${esc(g)}</h3>${L.filter(a => a.grp === g).map(a => { const c = G.actCost(a), ap = a.ap === undefined ? 1 : a.ap, w = !G.actOk(a) ? 'ปีนี้ทำแล้ว' : S.ap < ap ? 'แรงหมด' : S.cash < c ? 'เงินไม่พอ' : ''; return `<div class="it"><div><h4>${T(a.n)}</h4><p>${T(a.t || '')}</p></div><button class="b2" data-a="act" data-v="${a.id}" ${w ? 'disabled' : ''}>${w || (c ? baht(c) : 'ทำ')}</button></div>`; }).join('')}</div>`);
   if (!L.length) o.push('<p class="sec">ตอนนี้โลกทั้งใบคือแม่ นม และเพดานมุ้ง</p>'); return o.join('');
@@ -34953,6 +36502,95 @@ Object.assign(act, {
 })(window.NNP);
 </script>
 <script>
+// ---------- js/healthui.js ----------
+'use strict';
+// หน้าสุขภาพ: โรคที่เป็นอยู่ ความเสี่ยง วิธีรักษา ตรวจสุขภาพ และวัคซีน
+(function (G) {
+const ui = G.ui, act = G.actions, esc = G.esc, baht = G.baht, bt = G.bt, I = G.ILL;
+const row = (h, p, b) => `<div class="it"><div><h4>${h}</h4><p>${p}</p></div>${b || ''}</div>`, money = v => v ? baht(v) + ' บาท' : 'ไม่เสียเงิน';
+const one = x => {
+  const d = I.D[x.k], S = G.S, tr = x.t >= S.age - 1; return `<div class="ill s${x.s}"><div class="ilh"><h3>${esc(d.n)}</h3><b>${I.ST[x.s]}</b></div><div class="ils" role="img" aria-label="ระยะ ${x.s} จาก 4">${[1, 2, 3, 4].map(i => `<i class="${i <= x.s ? 'on' : ''}"></i>`).join('')}</div>
+  <dl class="kv"><dt>เป็นมา</dt><dd>${S.age - x.a} ปี</dd>${x.k === 'knee' ? '' : `<dt>เสี่ยงเสียชีวิตปีนี้</dt><dd>${I.risk(x)}</dd>`}<dt>การรักษา</dt><dd>${Math.round(x.pg)}%</dd></dl><div class="bar" style="--v:${Math.min(100, x.pg)}" role="img" aria-label="รักษาไปแล้ว ${Math.round(x.pg)} เปอร์เซ็นต์"><i></i></div><p class="sm">${tr ? 'อยู่ในความดูแลของหมอ ครบ 100% คือหายหรือโรคสงบ' : 'ไม่ได้รักษามาเกินหนึ่งปี ความเสี่ยงสูงขึ้นกว่าสองเท่า'}</p>
+  ${I.txs(x).map(t => { const w = I.why(x, t), v = I.price(t); return row(esc(t.n), `${esc(t.d)}<br>${money(v)}${t.gate ? ' เมื่อได้ผ่าตัด' : ''}`, bt('hlt', x.k + ':' + t.id, w || 'รักษา', '', w ? 'b2 off' : 'b2').replace('data-a="hlt"', w ? 'data-a="hlt" disabled' : 'data-a="hlt"')); }).join('')}</div>`;
+};
+G.OV.hlt = () => {
+  const S = G.S, L = I.known().sort((a, b) => b.s - a.s), q = I.quiet(), p = I.pay(), h = I.hc(), w = I.ckWhy(), r = ui.hlr;
+  return ['สุขภาพ', `<div class="st" style="padding-top:12px">${r ? `<div class="sec" id="hlres" role="status"><h3>${esc(r.n)}</h3>${r.x.map(x => `<p>${esc(x)}</p>`).join('')}${G.chipsHTML(r.chips)}</div>` : ''}<p>${L.length ? 'โรคที่หมอยืนยันแล้ว ' + L.length + ' โรค' : q.length ? 'ยังไม่มีโรคที่หมอยืนยัน แต่ร่างกายกำลังบอกอะไรบางอย่าง' : 'ตอนนี้ไม่มีโรคประจำตัว'} แรงเหลือ ${S.ap} ${G.dots()}</p><p class="sm">${['ใช้สิทธิข้าราชการ รักษาโรงพยาบาลรัฐฟรี', 'ใช้บัตรทองหรือประกันสังคม โรงพยาบาลรัฐจ่ายน้อยลงมาก', 'ต้องจ่ายค่ารักษาเอง'][p]} เงินไม่พอจะกลายเป็นหนี้ค่ารักษา</p></div>
+  ${q.map(x => `<p class="wfw">${esc('ช่วงนี้' + I.D[x.k].sy)}<br><b>ยังไม่รู้สาเหตุ ควรไปตรวจ</b></p>`).join('')}${L.map(one).join('')}
+  <div class="sec"><h3>ป้องกันไว้ก่อน</h3>${row('ตรวจสุขภาพ', `เจอโรคตั้งแต่ระยะแรก และลดโอกาสเป็นโรคเรื้อรังไปสามปี<br>${money(I.ckCost())}${h.ck !== undefined ? ' ตรวจล่าสุดตอนอายุ ' + h.ck : ''}`, bt('hlc', '', w || 'ตรวจ', '').replace('<button', w ? '<button disabled' : '<button'))}${Object.keys(I.V).filter(v => G.yr() >= I.V[v].y).map(v => { const o = I.V[v], y = I.vWhy(v); return row(esc(o.n), `${esc(o.d)}<br>${money(G.round2(o.c * G.k()))} ไม่ใช้แรง`, bt('hlv', v, y || 'ฉีด', '').replace('<button', y ? '<button disabled' : '<button')); }).join('')}</div>
+  ${h.ok && h.ok.length ? `<div class="sec"><h3>ที่ผ่านมาได้แล้ว</h3><dl class="kv">${h.ok.map(o => `<dt>${esc(I.D[o[1]].n)}</dt><dd>อายุ ${o[0]}</dd>`).join('')}</dl></div>` : ''}<p class="sm" style="margin-top:14px">ตัวเลขในหน้านี้ทำไว้ให้เล่นเกม ถ้าไม่สบายจริง ๆ ไปหาหมอนะ</p>`];
+};
+const show = r => { if (!r) return; ui.hlr = r; G.snd('good'); G.flushAch(); if (G.S.sc.length) { G.closeOv(); ui.hlr = null; ui.act = { n: r.n, x: r.x, chips: r.chips }; return G.advance(); } G.save(); ui.render({ top: false }); G.openOv('hlt'); const b = document.querySelector('#ov .sh'); if (b) b.scrollTop = 0; };
+Object.assign(act, { hlo() { ui.hlr = null; G.openOv('hlt'); }, hlt(v) { const [k, t] = v.split(':'); show(I.treat(k, t)); }, hlc() { show(I.check()); }, hlv(v) { show(I.vac(v)); } });
+// ปุ่มในหน้าปฏิทินและหน้าทำ
+I.btn = () => { const S = G.S; if (S.age < 15) return ''; const L = I.known(), q = I.quiet(), m = L.reduce((a, x) => Math.max(a, x.s), 0), bad = q.length || L.some(x => x.k !== 'knee' && (x.s > 2 || x.t < S.age - 1)); return `<button class="ch${bad ? ' hot' : ''}" data-a="hlo">สุขภาพ${L.length || q.length ? '' : ' และตรวจร่างกาย'}<small>${L.length ? L.map(x => I.D[x.k].n + ' ' + I.ST[x.s]).join(', ') : q.length ? 'มีอาการที่ยังไม่รู้สาเหตุ' : 'ตรวจสุขภาพ ฉีดวัคซีน'}${m > 2 ? ' ควรรักษาโดยเร็ว' : ''}</small></button>`; };
+if (G.ACTL) G.ACTL = G.ACTL.filter(a => a.id !== 'a_check'); // ย้ายไปอยู่ในหน้าสุขภาพแล้ว
+})(window.NNP);
+</script>
+<script>
+// ---------- js/sportui.js ----------
+'use strict';
+// หน้าของนักกีฬา และการแข่งแบบเลือกจังหวะ
+(function (G) {
+const ui = G.ui, act = G.actions, esc = G.esc, bt = G.bt, seg = G.seg, mini = G.mini, R = G.R, P = G.SPT, clamp = G.clamp, baht = G.baht;
+const it = (h, p, b) => `<div class="it"><div><h4>${h}</h4><p>${p}</p></div>${b || ''}</div>`;
+P.panel = function () {
+  const S = G.S, o = S.spo;
+  if (!o) return S.ed.st === 'sec' && S.age < 16 ? `<div class="sec"><h3>โรงเรียนกีฬา</h3><p class="lead">ย้ายไปเรียนประจำที่โรงเรียนกีฬาได้จนถึง ม.3 เลือกแบดมินตันหรือฟุตบอล แล้วไต่ไปถึงทีมชาติ</p><div class="row" style="margin-top:8px">${bt('spgo', '', ui.sure === 'spgo' ? 'กดอีกครั้งเพื่อย้าย' : 'ย้ายไปโรงเรียนกีฬา')}</div></div>` : '';
+  if (!P.on()) return ''; const K = P.K[o.k], a = P.ab(), n = P.nextLv(), rk = P.rank(), L = P.list(), w = P.trWhy(), kid = P.lv() < 0;
+  return `<div class="sec" id="spp"><h3>${esc(K.n)}</h3><p class="big" style="font-size:27px">ฝีมือ ${Math.round(a)} ${P.word(a)}</p><div class="spb">${Object.keys(P.TR).map(x => `<div><span>${P.TR[x][0]}<b>${Math.round(o[x])}</b></span><div class="bar" style="--v:${o[x]}"><i></i></div></div>`).join('')}</div>
+  <dl class="kv">${o.k === 'bad' ? `<dt>อันดับโลก</dt><dd>${rk || 'ยังไม่ติดอันดับ'}</dd>` : `<dt>ประตูทั้งหมด</dt><dd>${o.go}</dd><dt>ติดทีมชาติ</dt><dd>${o.cap} นัด</dd>`}<dt>แต้มสะสม</dt><dd>${o.pt}</dd>${n ? `<dt>ขั้นต่อไป</dt><dd>${esc(n.n)}</dd><dt>ต้องมี</dt><dd>ฝีมือ ${n.ab} แต้ม ${n.pt}</dd>` : ''}</dl>
+  ${o.inj ? `<p class="wfw">บาดเจ็บอยู่ ฝีมือลดชั่วคราว และลงแข่งไม่ได้</p>${it('กายภาพและพักฟื้น', 'ใช้หนึ่งแรง หายกลับมาซ้อมได้ทันที', bt('spfx', '', 'รักษา', P.fixWhy()))}` : ''}
+  <p class="lb">ปีหน้าเน้นฝึกอะไร</p>${seg('sptr', Object.keys(P.TR).map(x => [x, P.TR[x][0]]), o.tr, 'แผนการฝึก')}<p class="sm">${P.TR[o.tr][1]}</p>${it('ซ้อมพิเศษ' + P.TR[o.tr][0], 'ใช้หนึ่งแรง ปีละไม่เกินสองครั้ง', bt('spt', '', 'ซ้อม', w))}</div>
+  <div class="sec"><h3>รายการแข่งปีนี้</h3><p class="lead">ใช้รายการละหนึ่งแรง เหลือแรง ${S.ap} ${G.dots()}</p>${L.map(id => { const t = P.TM[o.k][id], y = P.tmWhy(id), b = o.bs[id], ch = clamp(50 + (a - t.d - t.up) * 1.9, 3, 97), lock = y && !/แข่งแล้ว|แรงหมด|เจ็บ/.test(y); return it(esc(t.n), `${lock ? esc(y) : `คู่แข่งฝีมือ ${t.d} ถึง ${t.d + t.up * 2} ${ch > 74 ? 'น่าจะไหว' : ch > 45 ? 'สูสี' : 'หนักมาก'}`}<br>แชมป์ได้ ${baht(G.round2(t.pz * G.k()))} บาท${t.nt ? ' ในนามทีมชาติ' : ''}${b !== undefined ? '<br>ดีที่สุด ' + P.RS[b] : ''}`, lock ? '' : bt('sptm', id, 'ลงแข่ง', y)); }).join('') || '<p>ปีนี้ยังไม่มีรายการที่ลงได้</p>'}</div>
+  ${o.md_.length ? `<div class="sec"><h3>เหรียญและถ้วย</h3><dl class="kv">${o.md_.slice().reverse().slice(0, 12).map(m => `<dt>${esc(P.TM[o.k][m[1]].n)}</dt><dd>${P.RS[m[2]]} อายุ ${m[0]}</dd>`).join('')}</dl></div>` : ''}
+  <div class="row" style="margin-top:10px">${bt('spq', '', ui.sure === 'spq' ? 'กดอีกครั้งเพื่อเลิกเล่น' : 'เลิกเป็นนักกีฬา')}</div>`;
+};
+
+// ---------- การแข่ง ----------
+const N = { bad: 4, foot: 5 };
+const opp = (m, i) => { const o = G.S.spo, t = m.t, z = t.a[1] < 19 ? 'y' : t.d < 60 ? 'n' : 'w'; return P.OPP[o.k][z][i]; };
+const deal = (m, pool, n) => { const L = P.SIT[pool].filter(s => !m.used.has(s.q)), src = L.length >= n ? L : P.SIT[pool], r = G.shuf(src.slice()).slice(0, n); r.forEach(s => m.used.add(s.q)); return r.map(s => Object.assign({ pool }, s, { o: G.shuf(s.o.map(x => x.slice())) })); };
+const begin = m => { m.d = m.t.d + m.t.up * m.r; m.me = 0; m.op = 0; m.i = 0; m.pk = undefined; m.q = m.k2 === 'bad' ? deal(m, 'bad', N.bad) : G.shuf([...deal(m, 'atk', 3), ...deal(m, 'def', 2)]); m.st = 'q'; };
+mini.init.mtch = m => { const o = G.S.spo; m.k2 = o.k; m.t = P.TM[o.k][o.tm] || { n: 'นัดกระชับมิตร', d: 40, up: 5, a: [12, 40] }; m.r = 0; m.used = new Set(); m.log = []; m.st = 'intro'; };
+const court = m => { // ภาพสนามย่อ บอกว่าลูกไปทางไหน
+  const mi = m.i || 0, s = m.last, bad = m.k2 === 'bad'; let b = '', x = 170, y = 84;
+  if (bad) { b = '<rect x="20" y="12" width="300" height="120" rx="3" fill="#2f8a5f"/><path d="M20 24H320M20 120H320M170 12V132M118 24V120M222 24V120M20 72H118M222 72H320" stroke="#fff" stroke-width="2" fill="none"/><path d="M170 8V136" stroke="#dfe7ea" stroke-width="4"/>'; if (s) { const f = /หยอด|บล็อก|สั้น|ช้อน/.test(s.n) ? 188 : /โยน|งัด|ยาว|หลัง|ดัน/.test(s.n) ? 304 : 262; x = s.w ? f : /หยอด|บล็อก|สั้น/.test(s.n) ? 160 : 70; y = 42 + (mi * 29) % 62; } }
+  else { b = '<rect x="20" y="12" width="300" height="120" rx="3" fill="#4f9f4d"/><path d="M60 12h40v120h-40zM140 12h40v120h-40zM220 12h40v120h-40z" fill="#479345"/><path d="M20 12H320V132H20ZM170 12V132M20 44H56V100H20M320 44H284V100H320" stroke="#fff" stroke-width="2" fill="none"/><circle cx="170" cy="72" r="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M320 58h10v28h-10M20 58H10v28h10" stroke="#fff" stroke-width="3" fill="none"/>'; if (s) { x = s.df ? s.w ? 78 : 14 : s.w ? 326 : 290; y = s.w !== s.df ? 72 : 36 + (mi * 31) % 70; if (!s.df && s.w || s.df && !s.w) y = 64 + (mi * 7) % 16; } }
+  const dot = (cx, cy, c) => `<circle cx="${cx}" cy="${cy}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/>`, ps = bad ? dot(74, 58 + (mi * 13) % 34, '#c2332f') + dot(262, 60 + (mi * 17) % 30, '#26304a') : [[90, 40], [120, 96], [188, 60]].map(q => dot(q[0], q[1], '#1f5fae')).join('') + [[214, 88], [250, 48], [272, 92]].map(q => dot(q[0], q[1], '#e0a020')).join('');
+  return `<svg class="crt" viewBox="0 0 340 144" role="img" aria-label="${bad ? 'คอร์ตแบดมินตัน คุณอยู่ฝั่งซ้าย' : 'สนามฟุตบอล คุณบุกไปทางขวา'}">${b}${ps}<circle class="shu" cx="${x}" cy="${y}" r="${bad ? 5 : 6}" fill="#fff" stroke="#26262e" stroke-width="1.6"/></svg>`;
+};
+const RN = ['รอบแรก', 'รอบรองชนะเลิศ', 'รอบชิงชนะเลิศ'], top = m => `<div class="qh cvt"><span>${esc(m.t.n)}</span><span>${RN[m.r]}</span></div>`;
+mini.HTML.mtch = function () {
+  const m = mini.get(), a = P.ab(), sc = `<div class="scb"><span>คุณ<b>${m.me}</b></span><span>${esc(m.on || opp(m, m.r))}<b>${m.op}</b></span></div>`;
+  if (m.st === 'intro') return `${top(m)}<h2 id="h">${esc(opp(m, m.r))}</h2>${court(m)}<p>ฝีมือคุณ ${Math.round(a)} คู่แข่ง ${Math.round(m.t.d + m.t.up * m.r)}</p><p class="sm">${m.r ? 'ชนะอีก ' + (3 - m.r) + ' นัดได้แชมป์' : 'อ่านจังหวะแล้วเลือกให้ถูก เลือกดีช่วยได้มาก แต่ฝีมือที่ซ้อมมาก็มีผลทุกลูก ชนะสามนัดได้แชมป์'}</p><div class="chs"><button class="bt" data-a="mhs">เริ่มแข่ง</button></div>`;
+  if (m.st === 'q') { const q = m.q[m.i], pk = m.pk; return `${top(m)}${sc}${court(m)}<h2 id="h" style="font-size:22px">${esc(q.q)}</h2><div class="chs qz">${q.o.map((o, i) => `<button class="ch ${pk === i ? m.last.w ? 'ok' : 'no' : ''}" data-a="mha" data-v="${i}" ${pk === undefined ? '' : 'disabled'}>${esc(o[0])}${pk === i ? `<small>${esc(o[2])}</small>` : ''}</button>`).join('')}</div>${pk === undefined ? '' : `<p class="mhr ${m.last.w ? 'y' : 'x'}" role="status">${m.last.t}</p><div class="chs"><button class="bt" data-a="mhn">${m.i < m.q.length - 1 ? 'เล่นต่อ' : 'จบเกม'}</button></div>`}`; }
+  const win = m.wr, last = !win || m.r === 2; return `${top(m)}${sc}<h2 id="h" style="margin-top:14px">${win ? m.r === 2 ? 'แชมป์' : 'ชนะ เข้ารอบต่อไป' : m.r === 2 ? 'ได้รองแชมป์' : 'แพ้ในรอบนี้'}</h2><p>${win ? ['คู่แข่งจับมือคุณ แล้วพยักหน้าอย่างคนที่จะจำชื่อคุณไว้', 'เสียงนกหวีดดังขึ้น คุณยังวิ่งต่ออีกสามก้าวก่อนจะรู้ตัว'][m.k2 === 'bad' ? 0 : 1] : ['คุณยืนฟังเสียงสนามอยู่ครู่หนึ่ง มันเหมือนเดิมทุกอย่าง แค่ฝั่งที่ดังไม่ใช่ฝั่งคุณ'][0]}</p>${m.log.length ? `<dl class="kv">${m.log.map((l, i) => `<dt>${RN[i]}</dt><dd>${l}</dd>`).join('')}</dl>` : ''}<div class="chs"><button class="bt" data-a="mhz">${last ? 'ดูผลการแข่งขัน' : 'ไป' + RN[m.r + 1]}</button></div>`;
+};
+const on = f => v => { const m = mini.get(); if (m && m.k === 'mtch') f(m, v); };
+Object.assign(act, {
+  mhs: on(m => { if (m.st !== 'intro') return; m.on = opp(m, m.r); m.last = null; begin(m); mini.re(1); }),
+  mha: on((m, v) => {
+    if (m.st !== 'q' || m.pk !== undefined) return; const q = m.q[m.i], o = q.o[+v]; if (!o) return; m.pk = +v; const g = o[1], e = (P.ab() - m.d) / 74 + G.S.luck * .015, s = { n: o[0] }; let t;
+    if (q.pool === 'bad') { s.w = R.ch(clamp(.48 + e + [-.3, .02, .25][g], .05, .95)); const a = R.i(4, 6), b = R.i(1, 4); if (s.w) { m.me += a; m.op += b; } else { m.op += a; m.me += b; } t = s.w ? 'ได้ช่วงนี้' : g === 2 ? 'อ่านถูก แต่เขาเหนือกว่าลูกนี้' : 'เสียช่วงนี้'; }
+    else if (q.pool === 'atk') { s.w = R.ch(clamp(.4 + e + [-.3, -.02, .22][g], .04, .9)); if (s.w) m.me++; t = s.w ? 'เข้าประตู' : g === 2 ? 'จังหวะดี แต่ผู้รักษาประตูเหนือกว่า' : 'ไม่เข้า'; }
+    else if (q.pool === 'def') { s.df = true; s.w = R.ch(clamp(.6 + e + [-.3, 0, .22][g], .1, .97)); if (!s.w) m.op++; t = s.w ? 'รอดไปได้' : 'เสียประตู'; }
+    else { s.w = R.ch(clamp(.55 + e + [-.35, 0, .28][g], .05, .95)); if (s.w) m.me++; else m.op++; t = s.w ? 'เข้าแล้ว ชนะจุดโทษ' : 'ไม่เข้า แพ้จุดโทษ'; }
+    s.t = t; m.last = s; G.snd(s.w ? 'coin' : 'bad'); const y = scrollY; mini.re(); scrollTo(0, y); const b = document.querySelector('#mini .bt'); if (b) b.focus({ preventScroll: false });
+  }),
+  mhn: on(m => {
+    if (m.pk === undefined || m.st !== 'q') return; if (m.i < m.q.length - 1) { m.i++; m.pk = undefined; m.last = null; return mini.re(1); }
+    if (m.me === m.op) { m.q.push(deal(m, m.k2 === 'bad' ? 'bad' : 'pen', 1)[0]); m.i++; m.pk = undefined; m.last = null; return mini.re(1); }
+    m.wr = m.me > m.op; if (m.k2 === 'bad') { const lo = Math.min(m.me, m.op), hi = Math.max(m.me, m.op), l = clamp(Math.round(lo / hi * 21), 3, 19); m.me = m.wr ? 21 : l; m.op = m.wr ? l : 21; } m.log.push(m.me + ' ต่อ ' + m.op); m.st = 'end'; G.snd(m.wr ? 'good' : 'page'); mini.re(1);
+  }),
+  mhz: on(m => { if (m.st !== 'end') return; if (m.wr && m.r < 2) { m.r++; m.on = opp(m, m.r); m.me = m.op = 0; m.last = null; m.st = 'intro'; m.i = 0; return mini.re(1); } P.res(m.wr ? 3 : m.r); mini.end(!!m.wr); }),
+  sptr(v) { if (P.TR[v] && G.S.spo) { G.S.spo.tr = v; G.snd('tick'); G.save(); ui.render({ top: false }); } }, spt() { const r = P.train(G.S.spo.tr); if (r) { G.snd('good'); G.tabDone(r.n, r); } }, spfx() { const r = P.fix(); if (r) { G.snd('good'); G.tabDone(r.n, r); } },
+  sptm(v) { if (P.enter(v)) { G.snd('page'); G.advance(); } }, spq() { G.sure('spq', () => { const c = []; if (G.S.job && G.S.job.id === P.K[G.S.spo.k].job) G.quitJob('เลิกเล่น', c); if (P.on()) P.quit(); G.snd('page'); G.save(); ui.render({ top: false }); }); },
+  spgo() { G.sure('spgo', () => { G.S.sc.unshift('sx_pick'); G.snd('page'); G.advance(); }); }
+});
+})(window.NNP);
+</script>
+<script>
 // ---------- js/savebox.js ----------
 'use strict';
 // กล่องเซฟ: เอาทุกชีวิตออกเป็นไฟล์หรือรหัสข้อความ แล้วเปิดต่อในเครื่องอื่น
@@ -35048,7 +36686,7 @@ const sel = (key, L, v, lab) => `<label class="adl"><span>${esc(lab)}</span><sel
 const ST = [['hp', 'กาย'], ['joy', 'ใจ'], ['wit', 'หัว'], ['charm', 'เสน่ห์'], ['grit', 'อึด'], ['bun', 'บุญ']], step = (key, n, v) => `<div class="ads"><span>${n} <b>${Math.round(v)}</b></span>${b2(key + ':-10', '−10')}${b2(key + ':10', '+10')}${b2(key + ':100', 'เต็ม')}</div>`;
 const F = {
   me: S => `<div class="sec"><h3>เงินสด ${baht(S.cash)} บาท</h3>${row([b2('cash:100000', '+1 แสน'), b2('cash:1000000', '+1 ล้าน'), b2('cash:10000000', '+10 ล้าน'), b2('cash:100000000', '+100 ล้าน')])}<label class="adl"><span>ตั้งเงินสดเป็น</span><input type="text" inputmode="numeric" id="adcash" placeholder="เช่น 5000000"></label>${row([b2('cset', 'ตั้งยอดนี้'), b2('debt', 'ล้างหนี้ทั้งหมด', !G.debtSum())])}</div>
-  <div class="sec"><h3>ค่าตัวละคร</h3>${ST.map(([w, n]) => step('st.' + w, n, S.st[w])).join('')}${step('fame', 'ชื่อเสียง', S.fame)}<div class="ads"><span>เครียด <b>${Math.round(S.str)}</b></span>${b2('str:-10', '−10')}${b2('str:10', '+10')}${b2('str:0', 'หาย')}</div>${row([b2('full', 'เต็มทุกค่า'), b2('heal', 'หายทุกโรค', !S.cond.length), b2('luck', 'ดวงดีสุด', S.luck > 2)])}</div>
+  <div class="sec"><h3>ค่าตัวละคร</h3>${ST.map(([w, n]) => step('st.' + w, n, S.st[w])).join('')}${step('fame', 'ชื่อเสียง', S.fame)}<div class="ads"><span>เครียด <b>${Math.round(S.str)}</b></span>${b2('str:-10', '−10')}${b2('str:10', '+10')}${b2('str:0', 'หาย')}</div>${row([b2('full', 'เต็มทุกค่า'), b2('heal', 'หายทุกโรค', !S.cond.length && !(S.ills || []).length), b2('luck', 'ดวงดีสุด', S.luck > 2)])}</div>
   <div class="sec"><h3>เวลาและชีวิต</h3>${row([b2('ap', 'เติมแรงและเวลาว่างปีนี้'), b2('god', S.god ? 'ปิดอมตะ' : 'เปิดอมตะ')])}<p class="lb">อายุ ${S.age} ปี</p>${row([b2('age:-5', '−5 ปี', S.age < 20), b2('age:-1', '−1 ปี', S.age < 16), b2('age:1', '+1 ปี', S.age < 15), b2('age:5', '+5 ปี', S.age < 15)])}<p class="sm">ปรับอายุได้ตั้งแต่ 15 ปี คนรอบตัวจะเด็กลงหรือโตขึ้นตามไปด้วย</p></div>`,
   job: S => {
     if (S.age < 15) return '<p style="margin-top:14px">ปรับตำแหน่งได้ตั้งแต่อายุ 15</p>'; if (G.inCadet()) return '<p style="margin-top:14px">กำลังเรียนโรงเรียนทหารหรือตำรวจอยู่ ปรับตำแหน่งได้หลังเรียนจบ</p>';
@@ -35073,7 +36711,7 @@ const show = m => { ui.adm = m || ''; const S = S_(); if (S && S.job) G.promote(
 const DO = {
   cash(v) { const S = S_(); S.cash += +v; return 'เงินสดตอนนี้ ' + baht(S.cash) + ' บาท'; }, cset() { const x = $('#adcash'), n = x ? Number(x.value.replace(/[^\d.]/g, '')) : NaN; if (!x || !x.value.trim() || !Number.isFinite(n)) return 'ใส่ตัวเลขก่อน'; S_().cash = Math.min(n, 1e12); return 'ตั้งเงินสดเป็น ' + baht(S_().cash) + ' บาท'; },
   debt() { const S = S_(); for (const d in S.debt) S.debt[d] = 0; [...S.veh, ...S.prp].forEach(x => { x.ln = 0; }); return 'ไม่มีหนี้แล้ว'; }, fame(v) { const S = S_(); S.fame = +v === 100 ? 100 : clamp(S.fame + +v, 0, 100); return 'ชื่อเสียง ' + Math.round(S.fame); }, str(v) { const S = S_(); S.str = +v ? clamp(S.str + +v, 0, 100) : 0; return 'เครียด ' + Math.round(S.str); },
-  full() { const S = S_(); ST.forEach(([w]) => { S.st[w] = full; }); S.fame = full; S.str = 0; return 'เต็มทุกค่าแล้ว'; }, heal() { S_().cond = []; return 'หายทุกโรคแล้ว'; }, luck() { S_().luck = 3; return 'ดวงดีสุดแล้ว'; }, ap() { const S = S_(); S.ap = G.apMax(); S.acts = {}; return 'เติมแรงกับเวลาว่างแล้ว'; }, god() { const S = S_(); S.god = S.god ? 0 : 1; return S.god ? 'อมตะแล้ว จนกว่าจะปิด' : 'กลับมาเป็นคนธรรมดา'; }, age(v) { AD.age(S_().age + +v); return 'อายุ ' + S_().age + ' ปี'; },
+  full() { const S = S_(); ST.forEach(([w]) => { S.st[w] = full; }); S.fame = full; S.str = 0; return 'เต็มทุกค่าแล้ว'; }, heal() { S_().cond = []; S_().ills = []; return 'หายทุกโรคแล้ว'; }, luck() { S_().luck = 3; return 'ดวงดีสุดแล้ว'; }, ap() { const S = S_(); S.ap = G.apMax(); S.acts = {}; return 'เติมแรงกับเวลาว่างแล้ว'; }, god() { const S = S_(); S.god = S.god ? 0 : 1; return S.god ? 'อมตะแล้ว จนกว่าจะปิด' : 'กลับมาเป็นคนธรรมดา'; }, age(v) { AD.age(S_().age + +v); return 'อายุ ' + S_().age + ' ปี'; },
   job() { const D = ui.adj; return AD.job(D.id, +D.lv, D.u) ? 'แต่งตั้งเป็น' + G.asp(G.jobName()) + 'แล้ว' : 'แต่งตั้งไม่ได้'; }, perf() { S_().job.p = 100; return 'ผลงานเต็มแล้ว'; }, jup() { const j = S_().job, L = levels(j.id, j.id === 'soldier' ? S_().mil.u : null).map(l => l[0]), n = L[L.indexOf(j.lv) + 1]; if (n === undefined) return 'สูงสุดแล้ว'; AD.job(j.id, n, j.id === 'police' ? S_().pol.u : S_().mil && S_().mil.u); ui.adj = null; return 'เลื่อนเป็น' + G.asp(G.jobName()); }, jdn() { const j = S_().job, L = levels(j.id, j.id === 'soldier' ? S_().mil.u : null).map(l => l[0]), n = L[L.indexOf(j.lv) - 1]; if (n === undefined) return 'ต่ำสุดแล้ว'; AD.job(j.id, n, j.id === 'police' ? S_().pol.u : S_().mil && S_().mil.u); ui.adj = null; return 'ลดเป็น' + G.asp(G.jobName()); }, jx() { quiet(ch => G.quitJob('ลาออก', ch)); ui.adj = null; return 'ออกจากงานแล้ว'; },
   pop() { PL.st().pop = full; return 'คะแนนนิยมเต็ม'; }, pst() { PL.st().pst = full; PL.st().cln = full; return 'พรรครักสุดแล้ว'; }, nat() { const n = PL.nat(); ['eco', 'ord', 'tre', 'srv', 'apr', 'stb'].forEach(x => { if (n[x] !== undefined) n[x] = 95; }); return 'บ้านเมืองดีทุกด้านแล้ว'; }, ten() { PL.nat().ten = 0; return 'ความตึงเครียดเป็นศูนย์'; }, rsp() { S_().cmd.r = full; return 'บารมีเต็มแล้ว'; }, loy() { const c = S_().cmd; [...c.L, ...c.al].forEach(p => { p.l = full; }); return 'ลูกน้องรักทุกคนแล้ว'; },
   edu() { const D = ui.ade; AD.edu(+D.lv, D.mj, D.br); return 'วุฒิใหม่ ' + G.eduName(); }, gpa() { S_().ed.gpa = 4; return 'เกรด 4.00'; }, dual() { S_().ed.m2 = 'law'; return 'มีวุฒินิติศาสตร์เพิ่มแล้ว'; }, tk() { const c = S_().crr; c.tk = 'rn'; c.tka = S_().age; return 'มีใบอนุญาตว่าความแล้ว'; }, neti() { const c = S_().crr, a = S_().age; c.bar = { on: a, leg: { civ: a, crim: a, pciv: a, pcrim: a }, dn: a }; return 'จบเนติบัณฑิตแล้ว'; }, lx() { S_().crr.lx = 5; return 'ประสบการณ์กฎหมายครบแล้ว'; }, nk() { S_().crr.nk = 3; return 'มีใบนักธรรมเอกแล้ว'; }, tl() { S_().crr.tl = S_().age; return 'มีใบประกอบวิชาชีพครูแล้ว'; }, lic() { S_().crr.lic = 3; return 'เป็นวุฒิวิศวกรแล้ว'; },
