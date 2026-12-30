@@ -596,6 +596,13 @@ summary h3{font-size:18px}
 /* เส้นทางอาชีพ */
 .pnd{list-style:none;margin:4px 0 8px;padding:0}.pnd li{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--line)}.pnd b{flex:none;font-weight:400;font-size:15px;color:var(--soft)}.pnd .y b{color:var(--good);font-weight:600}
 .pps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0 12px}.pps i{height:9px;border-radius:2px;background:var(--line)}.pps .y{background:var(--good)}.pps .x{background:var(--bad)}.pps .n{background:var(--acc)}
+/* สังกัด ทีมงาน วุฒิสภา */
+.cpr{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}.cpr th,.cpr td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--line);font-weight:400}.cpr thead th{font-weight:600}.cpr tbody th{color:var(--soft);font-size:15px}.cpr .on{font-weight:700;background:var(--line)}
+.stf{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 10px}.stf button{display:block;text-align:left;min-height:64px;padding:8px 10px;border:1.5px solid var(--acc);border-radius:4px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.stf b{display:block;font-size:17px}.stf span{display:block;color:var(--soft)}.stf .em{border:1.5px dashed var(--line)}.stf .em b{font-weight:400}
+.ptop{border:2px solid var(--acc);border-radius:4px;padding:12px;margin:12px 0 0;text-align:center}.ptop h4,.pbx h4{margin:0 0 4px;font-size:18px}.pthr{display:grid;gap:8px;margin-top:8px}.pbx{border-left:4px solid var(--acc);padding:4px 0 4px 12px}.pbx p,.ptop p{margin:0;font-size:16px}
+.snl{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;padding:0;font-size:15px}.snl li{border-top:5px solid var(--line);padding-top:4px;color:var(--soft)}.snl .n{border-color:var(--acc);color:var(--ink);font-weight:600}.snl .y{border-color:var(--good);color:var(--ink)}.snl .x{border-color:var(--bad);color:var(--ink)}
+@media (min-width:560px){.pthr{grid-template-columns:repeat(3,1fr)}}
+.ch[data-a=stt][aria-pressed=true]{border-left:6px solid var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -1740,7 +1747,7 @@ G.lotto = function (two, n) { // ออกรางวัลจริงตา�
 G.siamsi = function () { const S = S_(); if (S.acts.siam || S.age < 7) return null; S.acts.siam = 1; const s = R.pick(G.SIAM); S.luck = clamp(S.luck + s.l, -3, 3); if (s.n === 28) S.fl.blank = S.age; return s; };
 
 // ---------- ปฏิทินของร้านไหน ----------
-const SP = { badm: 'ร้านขึ้นเอ็นไม้แบดเฮียเล็ก', foot: 'ร้านสตั๊ดหลังสนาม ลดทุกคู่', coach: 'ร้านนกหวีดและกรวยจราจร', judge: 'ร้านถ่ายเอกสารหน้าศาล', prosec: 'ร้านเย็บแฟ้มป้าสมร', politic: 'โรงพิมพ์ป้ายหาเสียงฟ้าหลังฝน', farmer: 'สหกรณ์โรงสีข้าวบ้านเรา', orchard: 'ร้านปุ๋ยลุงดำ สั่งสามแถมหนึ่ง', fisher: 'โรงน้ำแข็งเจริญทะเล', labor: 'ร้านวัสดุก่อสร้างทรายทอง', factory: 'ร้านข้าวแกงหน้าโรงงาน ประตู 3', mechanic: 'ร้านอะไหล่เฮียตี๋', trucker: 'ปั๊มน้ำมันกิโลเมตรที่ 88', rider: 'ร้านยางนอกยางใน ซอยเก่า', street: 'โรงงานถุงพลาสติกรุ่งเรือง', store: 'ไส้กรอกตราหมูยิ้ม', salon: 'น้ำยายืดผมตราเส้นตรง', guard: 'นิติบุคคลอาคารชุดฟ้าใส', guide: 'ร้านของฝากคุณนายแดง', banker: 'ธนาคารออมสุข สาขาหัวมุม', biz: 'สำนักงานบัญชีลงตัวพอดี', teacher: 'สหกรณ์ออมทรัพย์ครูจำกัด แต่ใจไม่จำกัด', police: 'ร้านตัดเครื่องแบบจ่าหวัง', soldier: 'ร้านขัดรองเท้าหน้าค่าย', gov: 'ร้านถ่ายเอกสารข้างอำเภอ', headman: 'ร้านเครื่องเสียงตามสายช่างน้อย', nurse: 'ร้านรองเท้าพยาบาล นุ่มถึงกะดึก', doctor: 'ร้านกาแฟโรงพยาบาล เปิด 24 ชั่วโมง', lawyer: 'ร้านถ่ายเอกสารหน้าศาล', office: 'ร้านป้ามาลี ข้าวกล่องใต้ตึก', dev: 'ร้านกาแฟแก้วที่สี่', engineer: 'ปูนซีเมนต์ตราเต่า', singer: 'เครื่องเสียงเพชรบ้านนา', actor: 'กองถ่ายข้าวกล่องพี่ตุ๊ก', creator: 'ร้านไฟวงแหวนและขาตั้ง', reporter: 'โรงพิมพ์กรอบบ่าย', boxer: 'น้ำมันมวยตราหมัดซ้าย', gamer: 'ร้านเกมน้าโจ้ ชั่วโมงละสิบห้า', crew: 'ร้านกระเป๋าลากล้อไม่ดัง', abroad: 'ร้านของชำไทยในหิมะ', monk: 'ญาติโยมสายบุญวัดข้างบ้าน', seer: 'ร้านไพ่และธูปหอมแม่ศรี', homemaker: 'ตลาดนัดวันพุธ' };
+const SP = { senator: 'ร้านตัดสูทหน้าสภา รับแก้ไหล่หลวม', badm: 'ร้านขึ้นเอ็นไม้แบดเฮียเล็ก', foot: 'ร้านสตั๊ดหลังสนาม ลดทุกคู่', coach: 'ร้านนกหวีดและกรวยจราจร', judge: 'ร้านถ่ายเอกสารหน้าศาล', prosec: 'ร้านเย็บแฟ้มป้าสมร', politic: 'โรงพิมพ์ป้ายหาเสียงฟ้าหลังฝน', farmer: 'สหกรณ์โรงสีข้าวบ้านเรา', orchard: 'ร้านปุ๋ยลุงดำ สั่งสามแถมหนึ่ง', fisher: 'โรงน้ำแข็งเจริญทะเล', labor: 'ร้านวัสดุก่อสร้างทรายทอง', factory: 'ร้านข้าวแกงหน้าโรงงาน ประตู 3', mechanic: 'ร้านอะไหล่เฮียตี๋', trucker: 'ปั๊มน้ำมันกิโลเมตรที่ 88', rider: 'ร้านยางนอกยางใน ซอยเก่า', street: 'โรงงานถุงพลาสติกรุ่งเรือง', store: 'ไส้กรอกตราหมูยิ้ม', salon: 'น้ำยายืดผมตราเส้นตรง', guard: 'นิติบุคคลอาคารชุดฟ้าใส', guide: 'ร้านของฝากคุณนายแดง', banker: 'ธนาคารออมสุข สาขาหัวมุม', biz: 'สำนักงานบัญชีลงตัวพอดี', teacher: 'สหกรณ์ออมทรัพย์ครูจำกัด แต่ใจไม่จำกัด', police: 'ร้านตัดเครื่องแบบจ่าหวัง', soldier: 'ร้านขัดรองเท้าหน้าค่าย', gov: 'ร้านถ่ายเอกสารข้างอำเภอ', headman: 'ร้านเครื่องเสียงตามสายช่างน้อย', nurse: 'ร้านรองเท้าพยาบาล นุ่มถึงกะดึก', doctor: 'ร้านกาแฟโรงพยาบาล เปิด 24 ชั่วโมง', lawyer: 'ร้านถ่ายเอกสารหน้าศาล', office: 'ร้านป้ามาลี ข้าวกล่องใต้ตึก', dev: 'ร้านกาแฟแก้วที่สี่', engineer: 'ปูนซีเมนต์ตราเต่า', singer: 'เครื่องเสียงเพชรบ้านนา', actor: 'กองถ่ายข้าวกล่องพี่ตุ๊ก', creator: 'ร้านไฟวงแหวนและขาตั้ง', reporter: 'โรงพิมพ์กรอบบ่าย', boxer: 'น้ำมันมวยตราหมัดซ้าย', gamer: 'ร้านเกมน้าโจ้ ชั่วโมงละสิบห้า', crew: 'ร้านกระเป๋าลากล้อไม่ดัง', abroad: 'ร้านของชำไทยในหิมะ', monk: 'ญาติโยมสายบุญวัดข้างบ้าน', seer: 'ร้านไพ่และธูปหอมแม่ศรี', homemaker: 'ตลาดนัดวันพุธ' };
 G.sponsor = function () {
   const S = S_(); if (S.job) return SP[S.job.id]; const st = S.ed.st;
   return S.age < 6 ? 'ร้านนมผงและผ้าอ้อม เจ๊นก' : st === 'pri' ? 'ร้านป้าอ้อย ของชำ' : st === 'sec' || st === 'hi' ? 'สหกรณ์โรงเรียน' : st === 'voc' || st === 'hvoc' ? 'ร้านเสื้อช็อปหน้าวิทยาลัย' : st === 'uni' ? 'ร้านถ่ายเอกสารหลังมอ' : S.age > 74 ? 'ศูนย์อนามัยประจำตำบล' : S.age > 58 ? 'ชมรมหมากรุกใต้ต้นไม้' : 'ร้านข้าวแกงแม่ประนอม';
@@ -1792,7 +1799,7 @@ G.asKid = function () { // เกิดเป็นลูกของตัว�
 
 // ---------- บันทึก ----------
 G.pack = ui => JSON.stringify({ v: 1, at: Date.now(), M: G.M, S: G.S, ui });
-G.unpack = function (o) { if (typeof o === 'string') o = JSON.parse(o); if (!o || o.v !== 1 || !o.M) return null; G.M = Object.assign({ v: 1, lives: [], days: {}, seen: {}, ach: {}, jobs: {}, bun: 0, frag: 0 }, o.M, { set: Object.assign({ snd: 1, pace: 0 }, o.M.set) }); G.S = o.S || null; if (G.S && G.S.P && G.S.P.sp === undefined) delete G.S.P.sp; G.CV.mig(); if (G.migWork) G.migWork(); if (G.migPol) G.migPol(); if (G.migMil) G.migMil(); if (G.migHome) G.migHome(); if (G.migPpl) G.migPpl(); if (G.migBuy) G.migBuy(); if (G.migFr) G.migFr(); if (G.migPlt) G.migPlt(); if (G.CMD) G.CMD.wake(); return o; };
+G.unpack = function (o) { if (typeof o === 'string') o = JSON.parse(o); if (!o || o.v !== 1 || !o.M) return null; G.M = Object.assign({ v: 1, lives: [], days: {}, seen: {}, ach: {}, jobs: {}, bun: 0, frag: 0 }, o.M, { set: Object.assign({ snd: 1, pace: 0 }, o.M.set) }); G.S = o.S || null; if (G.S && G.S.P && G.S.P.sp === undefined) delete G.S.P.sp; G.CV.mig(); G.HP.mig(); if (G.migWork) G.migWork(); if (G.migPol) G.migPol(); if (G.migMil) G.migMil(); if (G.migHome) G.migHome(); if (G.migPpl) G.migPpl(); if (G.migBuy) G.migBuy(); if (G.migFr) G.migFr(); if (G.migPlt) G.migPlt(); if (G.CMD) G.CMD.wake(); return o; };
 })(window.NNP);
 </script>
 <script>
@@ -5914,6 +5921,48 @@ Object.assign(G.TXX, { ptn: () => { const t = P.tier(); return t ? t.n : 'งา
 P.SIT = {}; P.TR = {};
 P.add = (id, tr, src) => { P.TR[id] = tr; P.SIT[id] = src.trim().split(/\n\s*\n/).map(b => { const [q, ...o] = b.split('\n'); return { q, o: o.map(l => { const m = /^([210]) (.+?) \| (.+)$/.exec(l); if (!m) throw Error('path ' + l); return [m[2], +m[1], m[3]]; }) }; }); };
 Object.assign(G.ACHS, { p_big: ['งานใหญ่งานแรก', 'ทำงานใหญ่ประจำปีสำเร็จ'], p_five: ['ห้าจากห้า', 'ทำงานใหญ่ได้สมบูรณ์แบบ'], p_wrld: ['คนทั้งโลกมองอยู่', 'สำเร็จในงานระดับโลก'], p_street: ['จากรถเข็นถึงทั้งโลก', 'เป็นตำนานสตรีตฟู้ด'], p_nurse: ['ไฟดวงสุดท้ายของตึก', 'เป็นพยาบาลทรงคุณวุฒิ'], p_rider: ['ทุกประตูทั้งประเทศ', 'เป็นเจ้าของเครือข่ายขนส่ง'], p_singer: ['ร้องภาษาไทยให้โลกฟัง', 'เป็นศิลปินระดับโลก'], p_boxer: ['ค่ายที่ธงขึ้นทุกชาติ', 'เป็นเจ้าของค่ายมวยระดับโลก'], p_farmer: ['ข้าวที่ดีที่สุดในโลก', 'เป็นเจ้าของพันธุ์ข้าวแชมป์โลก'] });
+})(window.NNP);
+</script>
+<script>
+// ---------- js/hosp.js ----------
+'use strict';
+// แพทย์และพยาบาล: เลือกสังกัดรัฐหรือเอกชน เงินเดือน สิทธิ บำนาญ และการย้ายข้ามฝั่ง
+(function (G) {
+const { R, clamp, round2, baht } = G, S_ = () => G.S, k = () => G.k(), JB = G.JOBS, H = G.HP = {}, IDS = ['doctor', 'nurse'];
+const MUL = { doctor: [1.85, 1.85, 1.95, 2.05, 2.1, 2.1, 2.15], nurse: [1.55, 1.5, 1.5, 1.45, 1.45, 1.45, 1.5] };
+const NM = {
+  doctor: ['แพทย์ทั่วไป โรงพยาบาลเอกชน', 'แพทย์ประจำ โรงพยาบาลเอกชน', 'แพทย์อาวุโส โรงพยาบาลเอกชน', 'แพทย์ที่ปรึกษา โรงพยาบาลเอกชน', 'หัวหน้าศูนย์แพทย์เอกชน', 'รองผู้อำนวยการแพทย์เอกชน', 'ผู้อำนวยการโรงพยาบาลเอกชน'],
+  nurse: ['พยาบาลใหม่ โรงพยาบาลเอกชน', 'พยาบาลประจำแผนกเอกชน', 'พยาบาลอาวุโส โรงพยาบาลเอกชน', 'หัวหน้าแผนกพยาบาลเอกชน', 'ผู้จัดการฝ่ายการพยาบาล', 'รองผู้อำนวยการพยาบาลเอกชน', 'ผู้อำนวยการพยาบาลทั้งเครือ']
+};
+H.on = () => { const j = S_() && S_().job; return !!j && IDS.includes(j.id); };
+H.pv = id => { const j = S_() && S_().job; return !!j && IDS.includes(j.id) && !!j.pv && (!id || id === j.id); };
+// ข้าราชการได้บำนาญและเกษียณ 60 เอกชนใช้ประกันสังคมและทำได้ถึง 68
+for (const id of IDS) { const J = JB[id]; Object.defineProperty(J, 'pen', { get: () => H.pv(id) ? 'sso' : 'gov', enumerable: true, configurable: true }); Object.defineProperty(J, 'ret', { get: () => H.pv(id) ? 68 : 60, enumerable: true, configurable: true }); }
+const nm0 = JB.doctor.nm; JB.doctor.nm = i => { const c = S_().crr || {}; return H.pv('doctor') && !c.res ? NM.doctor[i] + (c.sp && i > 0 && i < 4 ? ' สาขา' + G.SPEC[c.sp].n : '') : nm0(i); }; JB.nurse.nm = i => H.pv('nurse') ? NM.nurse[i] : JB.nurse.lad[i][0];
+const ln0 = G.ladN; G.ladN = (id, i) => IDS.includes(id) ? JB[id].nm(i) : ln0(id, i);
+const pay0 = JB.doctor.pay; JB.doctor.pay = j => pay0(j) * (j.pv && !(S_().crr || {}).res ? MUL.doctor[j.lv] : 1); JB.nurse.pay = j => JB.nurse.lad[j.lv][1] * (1 + Math.min(j.ly, 10) * .022) * (j.pv ? MUL.nurse[j.lv] : 1);
+H.pay = pv => { const j = S_().job; if (!H.on()) return 0; const o = j.pv; j.pv = pv; const v = round2(JB[j.id].pay(j) * k()); if (o === undefined) delete j.pv; else j.pv = o; return v; };
+const au0 = JB.doctor.auto; JB.doctor.auto = (S, j) => { if (j.pv && j.lv === 0) { if (j.ly >= 3) { G.promote(1, null); S.note.push('ครบสามปี ป้ายชื่อหน้าห้องตรวจเปลี่ยนเป็น' + G.jobName()); return true; } return false; } return au0(S, j); };
+const keep = () => { const S = S_(), h = S.jh[S.jh.length - 1]; if (H.on() && h) h.nm = G.jobName(); };
+const set0 = G.setJob, pro0 = G.promote; G.setJob = function (id, lv, chips) { set0(id, lv, chips); if (IDS.includes(id)) { keep(); S_().sc.unshift('hp_pick'); } }; G.promote = function (d, c) { pro0(d, c); keep(); };
+
+// ---------- เลือกและย้าย ----------
+H.set = function (pv, chips, mv) { // ตั้งสังกัดตอนเริ่มงาน
+  const S = S_(), j = S.job; if (!H.on()) return; const was = G.CV.wf(); if (pv) j.pv = 1; else delete j.pv; keep(); if (pv && was && (mv || j.y > 0 || Object.keys((S.crr.wf || {}).r || {}).length)) G.CV.wfLose(chips); if (!pv) G.CV.wfBack();
+  chips.push({ n: pv ? 'เงินเดือนเอกชน' : 'เงินเดือนราชการ', v: baht(round2(G.salary())), m: 1 }, { n: pv ? 'ไม่มีสิทธิรักษาฟรี' : 'มีสิทธิรักษาฟรีทั้งบ้าน', v: '', bad: !!pv });
+};
+H.why = function () { const S = S_(), j = S.job, c = S.crr || {}; if (!H.on()) return 'x'; if (c.res) return 'เรียนเฉพาะทางให้จบก่อน'; if (S.acts.hpm) return 'ปีนี้ย้ายแล้ว'; if (j.pv && S.age > 55) return 'รัฐรับถึงอายุ 55'; if (S.ap < 1) return 'แรงหมด'; return ''; };
+H.odds = () => { const S = S_(); return clamp(.45 + (S.st[S.job.id === 'doctor' ? 'wit' : 'grit'] - 50) / 90 + (S.job.p - 50) / 140, .2, .95); };
+H.move = function () { // ข้ามฝั่ง
+  const S = S_(), j = S.job, chips = []; if (H.why()) return null; S.ap--; S.acts.hpm = 1;
+  if (j.pv) { if (!R.ch(H.odds())) return { x: ['ผลสอบติดบอร์ดหน้าโรงพยาบาลอำเภอ คุณอยู่ลำดับสำรองที่สอง คนที่หนึ่งยังไม่ลาออก'], chips: [{ n: 'ยังไม่ได้บรรจุ', v: '', bad: 1 }] }; const d = j.lv > 1 ? 1 : 0; if (d) G.promote(-1, chips); j.ly = 0; H.set(0, chips); S.log.push({ a: S.age, y: G.yr(), t: 'ย้ายสังกัด', c: '', k: 'กลับมาบรรจุเป็นข้าราชการ' }); return { x: ['เงินเดือนลดลงเกินครึ่ง เก้าอี้ตัวใหม่เก่ากว่าตัวเดิม พยาบาลเวรเช้าถามว่ามาทำไม คุณบอกว่าที่นี่มีคนรอเยอะกว่า' + (d ? ' ตำแหน่งเริ่มต่ำลงหนึ่งขั้น' : '')], chips }; }
+  const sal = G.salary(); if (S.gov >= 10) { const p = sal * clamp(S.gov * .02, .2, .7) / k(); S.pens += p; chips.push({ n: 'บำนาญเดือนละ', v: baht(round2(p * k())), m: 1 }); } S.gov = 0; H.set(1, chips, 1); j.ly = 0; S.log.push({ a: S.age, y: G.yr(), t: 'ย้ายสังกัด', c: '', k: 'ลาออกจากราชการไปอยู่โรงพยาบาลเอกชน' });
+  return { x: ['พื้นที่ใหม่เป็นหินอ่อน ลิฟต์มีเพลง บัตรพนักงานหนักกว่าบัตรเก่า คุณคืนบัตรข้าราชการที่ช่องสาม เจ้าหน้าที่เจาะรูตรงรูปหน้าคุณพอดี'], chips };
+};
+G.FXX.push([/^hp:([gp])$/, (m, c) => { if (H.on() && !!S_().job.pv !== (m[1] === 'p')) { if (m[1] === 'p' && S_().job.y > 0 && S_().gov >= 10) { const p = G.salary() * clamp(S_().gov * .02, .2, .7) / k(); S_().pens += p; S_().gov = 0; } H.set(m[1] === 'p' ? 1 : 0, c); } else if (H.on()) H.set(m[1] === 'p' ? 1 : 0, c); }]);
+Object.assign(G.CK, { hpv: () => () => H.pv(), hgov: () => () => H.on() && !H.pv() });
+Object.assign(G.TXX, { hpg: () => baht(H.pay(0)), hpp: () => baht(H.pay(1)), hpj: () => S_().job && S_().job.id === 'nurse' ? 'พยาบาล' : 'หมอ' });
+H.mig = () => { const S = S_(); if (S && S.job && S.job.id === 'doctor' && S.fl && 'private_doc' in S.fl && !S.job.pv && S.fl.private_doc >= S.age - S.job.y) S.job.pv = 1; };
 })(window.NNP);
 </script>
 <script>
@@ -11801,7 +11850,7 @@ S(`
 โรงพยาบาลเอกชนส่งคนมาทาบทาม เครื่องมือใหม่ พื้นหินอ่อน กลิ่นลาเวนเดอร์ ห้องพักแพทย์มีเตียงจริง ๆ
 วันนี้ที่โรงพยาบาลคุณ คนไข้นอนอยู่ตรงระเบียงสิบเอ็ดเตียง
 * ไป
-= คุณนอนครบแปดชั่วโมงเป็นครั้งแรกในรอบหกปี คนไข้ทุกคนมีชื่อขึ้นต้นด้วยคุณ บางคืนคุณยังฝันว่าเดินผ่านระเบียงนั้น [cash+1200000 str-21 hp+6 joy+3 bun-5 perf+7 f:private_doc]
+= คุณนอนครบแปดชั่วโมงเป็นครั้งแรกในรอบหกปี คนไข้ทุกคนมีชื่อขึ้นต้นด้วยคุณ บางคืนคุณยังฝันว่าเดินผ่านระเบียงนั้น [cash+1200000 str-21 hp+6 joy+3 bun-5 hp:p perf+7 f:private_doc]
 > ย้ายไปโรงพยาบาลเอกชน
 * อยู่
 = เธอถามว่าทำไม คุณชี้ไปที่ลุงเตียงระเบียงซึ่งกำลังแบ่งส้มให้เตียงข้าง ๆ เธออยู่คุยกับลุงนานจนลืมเก็บนามบัตร [bun+17 perf+13 joy+7 grit+5]
@@ -17291,11 +17340,133 @@ G.YEAR.push(function (S) { // ผลประจำปีของคนที�
 })(window.NNP);
 </script>
 <script>
+// ---------- js/staff.js ----------
+'use strict';
+// ทีมงานประจำตัวของสมาชิกรัฐสภา: ผู้เชี่ยวชาญ 1 ผู้ชำนาญการ 2 ผู้ช่วยดำเนินงาน 5 รวมไม่เกินแปดคน
+(function (G) {
+const { R, clamp, yr } = G, S_ = () => G.S, T = G.STF = {}, PL = G.PLT;
+T.POS = { x: { n: 'ผู้เชี่ยวชาญประจำตัว', max: 1, pay: 24000, m: 1.7, d: 'คิดเรื่องยาก เขียนร่าง อ่านงบ' }, s: { n: 'ผู้ชำนาญการประจำตัว', max: 2, pay: 15000, m: 1.3, d: 'ดูแลงานเฉพาะด้าน' }, h: { n: 'ผู้ช่วยดำเนินงาน', max: 5, pay: 15000, m: 1, d: 'ลงพื้นที่ รับเรื่อง ประสานงาน' } };
+T.TASK = { law: ['กฎหมายและอภิปราย', 'ผลงาน'], area: ['ลงพื้นที่', 'คนในเขต'], med: ['สื่อและเอกสาร', 'ชื่อเสียง'], care: ['รับเรื่องร้องเรียน', 'บุญและความสะอาด'], plan: ['ประสานงานสภา', 'น้ำหนักในพรรค'] };
+T.TS = Object.keys(T.TASK); T.PS = ['x', 's', 'h'];
+const TR = ['พิมพ์เร็วกว่าคิด', 'จำชื่อคนได้ทั้งอำเภอ', 'ไม่เคยรับสายเกินสองตื๊ด', 'พกปากกาสามด้าม ให้ยืมด้ามที่เขียนไม่ออก', 'กินข้าวตรงเวลาเสมอ', 'อ่านราชกิจจานุเบกษาก่อนนอน', 'เถียงเก่ง แต่เถียงก่อนประชุม ไม่เถียงในประชุม', 'รู้จักวินมอเตอร์ไซค์ทุกวิน', 'ถ่ายรูปไม่เคยติดนิ้ว', 'มีร่มสำรองให้ทุกคน ยกเว้นตัวเอง', 'จดทุกอย่าง แม้แต่เรื่องที่ขอว่าอย่าจด', 'หลับตาแล้วยังตอบมาตราถูก'];
+const SRC = { new: 'ส่งใบสมัครมาเอง', pty: 'พรรคแนะนำมา', kin: 'ญาติของคุณ', old: 'เคยอยู่ทีมเดียวกัน', camp: 'เคยช่วยหาเสียง' };
+T.SRC = SRC;
+T.sen = () => { const j = S_().job; return !!j && j.id === 'senator'; };
+T.can = () => { const S = S_(), p = S && S.plt; return !!(S && S.job && (S.job.id === 'senator' || S.job.id === 'politic' && p && (p.k === 'mp' || p.k === 'pl') && S.job.lv >= 5)); };
+T.L = () => S_().stf || (S_().stf = []);
+T.n = t => T.L().filter(p => p.t === t).length; T.free = t => T.POS[t].max - T.n(t); T.age = p => yr() - p.by;
+const mk = (w, hi) => { const g = R.ch(.5) ? 'm' : 'f', by = yr() - R.i(23, 56), M = G.mkName(g, by), a = {}, mn = R.pick(T.TS), b = R.i(30, 52) + (hi ? 14 : 0); for (const t of T.TS) a[t] = clamp(Math.round(b + R.f(-14, 14) + (t === mn ? 22 : 0)), 12, 94); return { id: R.i(1e5, 1e9), nk: M.nk, nm: M.nm, g, by, a, l: w === 'kin' ? R.i(66, 88) : w === 'pty' ? R.i(38, 60) : R.i(48, 70), w, tr: R.i(0, TR.length - 1) }; };
+T.tr = p => TR[p.tr % TR.length]; T.best = p => T.TS.slice().sort((a, b) => p.a[b] - p.a[a])[0]; T.avg = p => T.TS.reduce((s, t) => s + p.a[t], 0) / 5;
+T.pool = function () { const S = S_(), y = yr(); if (!S.stc || S.stc.y !== y) { const L = [mk('new', 1), mk('new'), mk('camp'), mk('new'), T.sen() ? mk('new', 1) : mk('pty'), mk('kin')]; for (const o of (S.sto || []).slice(0, 3)) L.unshift(Object.assign({}, o, { w: 'old' })); S.stc = { y, L }; } return S.stc.L; };
+T.hWhy = (p, t) => !T.can() ? 'ยังไม่มีสิทธิ์ตั้งทีม' : T.free(t) < 1 ? 'เต็มแล้ว' : t === 'x' && Math.max(...T.TS.map(q => p.a[q])) < 60 ? 'ความสามารถสูงสุดต้องถึง 60' : '';
+T.hire = function (id, t) { const S = S_(), L = T.pool(), p = L.find(x => x.id === id); if (!p || !T.POS[t] || T.hWhy(p, t)) return null; S.stc.L = L.filter(x => x !== p); if (S.sto) S.sto = S.sto.filter(x => x.id !== id); const q = Object.assign({}, p, { t, ta: T.best(p), y: S.age }); T.L().push(q); if (T.L().length === 8) G.ach('stf8'); const c = [{ n: T.POS[t].n, v: p.nk }]; if (p.w === 'kin') c.push(...G.fx(['cln-4'])); return { x: [p.w === 'kin' ? p.nk + 'เริ่มงานวันจันทร์ นักข่าวถามนามสกุลตั้งแต่วันอังคาร' : p.w === 'old' ? p.nk + 'กลับมาพร้อมแก้วกาแฟใบเดิม โต๊ะตัวเดิมยังมีรอยแก้วอยู่' : p.nk + 'มาถึงก่อนเวลาสิบเก้านาที ' + T.tr(p)], chips: c }; };
+T.fire = function (id) { const S = S_(), p = T.L().find(x => x.id === id); if (!p) return null; S.stf = T.L().filter(x => x !== p); T.L().forEach(q => { q.l = clamp(q.l - 3, 0, 100); }); return { x: [p.nk + 'เก็บของลงกล่องใบเดียว คืนกุญแจ แล้วปิดไฟดวงที่คุณลืมปิดทุกคืน'], chips: [{ n: 'ทีมงานเหลือ', v: T.L().length + ' คน' }] }; };
+T.task = (id, t) => { const p = T.L().find(x => x.id === id); if (p && T.TASK[t]) p.ta = t; };
+T.upWhy = p => p.t === 'x' ? 'สูงสุดแล้ว' : T.free(p.t === 'h' ? 's' : 'x') < 1 ? 'ตำแหน่งบนเต็ม' : p.t === 's' && Math.max(...T.TS.map(q => p.a[q])) < 60 ? 'ต้องเก่งถึง 60' : '';
+T.up = function (id) { const p = T.L().find(x => x.id === id); if (!p || T.upWhy(p)) return null; p.t = p.t === 'h' ? 's' : 'x'; p.l = clamp(p.l + 12, 0, 100); return { x: [p.nk + 'อ่านคำสั่งแต่งตั้งสองรอบ แล้วถามว่าต้องเปลี่ยนป้ายชื่อเองไหม'], chips: [{ n: p.nk, v: T.POS[p.t].n }] }; };
+T.meetWhy = () => S_().acts.stm ? 'ปีนี้ประชุมแล้ว' : G.tmLeft() < 1 ? 'เวลาหมด' : T.L().length < 1 ? 'ยังไม่มีทีม' : '';
+T.meet = function () { const S = S_(); if (T.meetWhy()) return null; S.acts.stm = 1; S.acts.tm = (S.acts.tm || 0) + 1; T.L().forEach(p => { p.l = clamp(p.l + R.i(5, 10), 0, 100); p.a[p.ta] = clamp(p.a[p.ta] + 2, 0, 97); }); return { x: [R.pick(['คุณเลี้ยงข้าวทั้งทีมที่ร้านหลังสภา ไม่มีใครพูดเรื่องงานเกินสิบนาที เป็นสถิติใหม่', 'ประชุมสั้นที่สุดของปี ทุกคนพูดคนละหนึ่งเรื่อง เรื่องสุดท้ายคือขอเก้าอี้ที่ไม่หมุนเอง', 'คุณถามว่าปีนี้ผมทำอะไรพลาดบ้าง เงียบไปสามวินาที แล้วทุกคนเปิดสมุดพร้อมกัน'])], chips: [{ n: 'ใจของทีม', v: '+' }] }; };
+T.eff = t => T.L().filter(p => p.ta === t).reduce((s, p) => s + p.a[t] / 100 * T.POS[p.t].m * (.6 + p.l / 200), 0);
+T.fxs = () => { const s = T.sen(), e = t => T.eff(t), o = []; const v = { law: e('law') * 3, area: e('area') * 2.6, med: e('med') * 1.1, care: e('care'), plan: e('plan') * 2.4 }; o.push(['ผลงาน', v.law + (s ? v.area * .5 : 0)], [s ? 'บุญ' : 'คนในเขต', s ? v.care + v.area * .3 : v.area + v.care * .8], ['ชื่อเสียง', v.med], [s ? 'ความเป็นอิสระ' : 'น้ำหนักในพรรค', v.plan]); return o; };
+G.YEAR.push(function (S) {
+  if (S.dead || !S.stf || !S.stf.length) return; if (!T.can()) { S.sto = S.stf.filter(p => p.l > 44).sort((a, b) => b.l - a.l).slice(0, 6); S.note.push('พ้นตำแหน่งแล้ว ทีมงาน ' + S.stf.length + ' คนต้องคืนบัตรพร้อมคุณ'); S.stf = []; delete S.stc; return; }
+  const s = T.sen(), p = S.plt, e = t => T.eff(t); S.job.p = clamp(S.job.p + e('law') * 3 + (s ? e('area') * 1.3 : 0), 0, 100); S.fame = clamp(S.fame + e('med') * 1.1 * (1 - S.fame / 110), 0, 100); S.st.bun = clamp(S.st.bun + e('care') * .6, 0, 100); S.str = clamp(S.str - T.L().length * .5, 0, 100);
+  if (s) { if (S.sen) S.sen.ind = clamp(S.sen.ind + e('plan') * 1.6, 0, 100); } else if (p) { p.pop = clamp(p.pop + (e('area') * 2.6 + e('care') * .8) * (1 - p.pop / 115), 0, 100); p.pst = clamp(p.pst + e('plan') * 2.4 * (1 - p.pst / 115), 0, 100); p.cln = clamp(p.cln + e('care') * .7, 0, 100); }
+  for (const q of T.L()) { q.a[q.ta] = clamp(q.a[q.ta] + R.f(.6, 2.4), 0, 97); q.l = clamp(q.l + R.f(-4, 3) - (S.wk > 1 ? 2.5 : 0) + (S.st.bun > 60 ? 1 : 0), 0, 100); if (q.w === 'kin' && p) p.cln = clamp(p.cln - 2, 0, 100); }
+  const g = T.L().find(q => q.l < 24 || T.age(q) > 66); if (g) { S.stf = T.L().filter(q => q !== g); S.note.push(g.nk + (T.age(g) > 66 ? ' ทีมงานของคุณขอพัก ฝากสมุดเบอร์โทรไว้ให้ทั้งเล่ม' : ' ทีมงานของคุณลาออก วางบัตรไว้บนโต๊ะโดยไม่เขียนอะไร')); }
+});
+const byL = () => T.L().slice().sort((a, b) => b.l - a.l), nk = i => () => { const L = byL(); return L.length ? L[Math.min(i, L.length - 1)].nk : 'ทีมงาน'; };
+Object.assign(G.TXX, { sf1: nk(0), sf2: nk(1), sfl: () => { const L = byL(); return L.length ? L[L.length - 1].nk : 'ทีมงาน'; }, sfx: () => { const x = T.L().find(p => p.t === 'x') || byL()[0]; return x ? x.nk : 'ทีมงาน'; }, sfk: () => { const x = T.L().find(p => p.w === 'kin') || byL()[0]; return x ? x.nk : 'ทีมงาน'; }, sfn: () => T.L().length });
+Object.assign(G.CK, { stn: v => { const r = G.rng(v); return () => T.can() && G.inr(T.L().length, r); }, stx: () => () => T.can() && T.n('x') > 0, stkin: () => () => T.can() && T.L().some(p => p.w === 'kin'), stlow: () => () => T.can() && T.L().some(p => p.l < 42) });
+G.FXX.push([/^stl([+-]\d+)$/, (m, c) => { T.L().forEach(p => { p.l = clamp(p.l + +m[1], 0, 100); }); if (T.L().length) c.push({ n: 'ใจของทีม', v: +m[1] }); }], [/^stgo:(kin|low)$/, (m, c) => { const x = m[1] === 'kin' ? T.L().find(p => p.w === 'kin') : byL()[T.L().length - 1]; if (x) { S_().stf = T.L().filter(p => p !== x); c.push({ n: x.nk + 'ออกจากทีม', v: '' }); } }], [/^stlow([+-]\d+)$/, (m, c) => { const x = byL()[T.L().length - 1]; if (x) { x.l = clamp(x.l + +m[1], 0, 100); c.push({ n: 'ใจของ' + x.nk, v: +m[1] }); } }], [/^stup:(\w+)$/, (m, c) => { T.L().forEach(p => { if (p.a[m[1]] !== undefined) p.a[m[1]] = clamp(p.a[m[1]] + 4, 0, 97); }); if (T.L().length) c.push({ n: 'ทีมเก่งขึ้นเรื่อง' + T.TASK[m[1]][0], v: '' }); }]);
+Object.assign(G.ACHS, { stf8: ['แปดคนแปดโต๊ะ', 'มีทีมงานประจำตัวครบแปดคน'] });
+})(window.NNP);
+</script>
+<script>
+// ---------- js/senate.js ----------
+'use strict';
+// วุฒิสภา: สมัครรับเลือกจากกลุ่มอาชีพ หรือเข้ามาในฐานะอดีตผู้บัญชาการเหล่าทัพ และขั้นตอนโปรดเกล้าฯ แต่งตั้ง
+(function (G) {
+const { R, clamp, yr } = G, S_ = () => G.S, JB = G.JOBS, PL = G.PLT, V = G.SEN = {}, TERM = 5;
+V.GR = { adm: 'บริหารราชการและความมั่นคง', law: 'กฎหมายและกระบวนการยุติธรรม', edu: 'การศึกษา', hea: 'การสาธารณสุข', rice: 'ทำนาและพืชไร่', farm: 'สวน ปศุสัตว์ และประมง', emp: 'พนักงานและลูกจ้าง', env: 'สิ่งแวดล้อม ผังเมือง และพลังงาน', sme: 'กิจการขนาดกลางและเล็ก', biz: 'ผู้ประกอบกิจการอื่น', tour: 'การท่องเที่ยว', ind: 'อุตสาหกรรม', tech: 'วิทยาศาสตร์และเทคโนโลยี', wom: 'สตรี', old: 'ผู้สูงอายุ คนพิการ และชาติพันธุ์', art: 'ศิลปะ ดนตรี และกีฬา', civ: 'ประชาสังคม', med: 'สื่อมวลชนและนักเขียน', pro: 'วิชาชีพและอาชีพอิสระ', oth: 'กลุ่มอื่น ๆ' };
+const GM = { police: 'adm', soldier: 'adm', gov: 'adm', headman: 'adm', lawyer: 'law', judge: 'law', prosec: 'law', teacher: 'edu', doctor: 'hea', nurse: 'hea', farmer: 'rice', fisher: 'farm', orchard: 'farm', office: 'emp', banker: 'emp', factory: 'emp', store: 'emp', guard: 'emp', labor: 'emp', trucker: 'emp', abroad: 'emp', street: 'sme', mechanic: 'sme', salon: 'sme', biz: 'biz', guide: 'tour', crew: 'tour', engineer: 'ind', dev: 'tech', singer: 'art', actor: 'art', boxer: 'art', badm: 'art', foot: 'art', coach: 'art', gamer: 'art', reporter: 'med', creator: 'med', rider: 'pro', seer: 'pro' };
+const J = JB.senator = { n: 'สมาชิกวุฒิสภา', cat: 'การเมือง', st: 'wit', pen: 'none', sts: 9, d: 'ไม่มีป้ายหาเสียง ไม่มีพรรค มีแต่ร่างกฎหมายหนาเท่าหมอน', out: 'pol1', bg: 'senate', req: { min: 40 }, mr: .1, damp: { fame: .7, str: .85 }, deep: .5, lad: [['สมาชิกวุฒิสภา', 113000, 1], ['ประธานกรรมาธิการวุฒิสภา', 115000, 1], ['รองประธานวุฒิสภา', 116000, 1], ['ประธานวุฒิสภา', 120000, 0]] };
+J.reqf = () => ['ต้องผ่านการคัดเลือก สว.']; J.oddsf = () => 0; J.lvf = () => 0; J.need = l => 54 + l * 6; J.few = [1.3, .7, .45, 1]; J.promo = (S, j) => 'sn_u' + (j.lv + 1);
+J.enter = S => { const s = V.st(); if (!s.y || s.y + TERM < yr()) { s.y = yr(); s.end = yr() + TERM; } s.run = null; const p = S.plt; if (p) { p.p = null; p.run = null; p.led = 0; p.k = null; p.own = null; p.min = null; p.lop = 0; } S.fl.exsen = S.fl.exsen === undefined ? S.age : S.fl.exsen; };
+J.leave = S => { const s = V.st(); s.out = yr(); s.dn = 1; };
+V.st = () => { const S = S_(); return S.sen || (S.sen = { y: 0, end: 0, ind: 60, grp: null, via: null, run: null, dn: 0, out: 0 }); };
+V.on = () => { const j = S_() && S_().job; return !!j && j.id === 'senator'; };
+V.isY = y => y % 5 === 2; V.next = () => { let y = yr() + 1; while (!V.isY(y)) y++; return y; };
+V.yrs = () => { const S = S_(), o = {}; for (const h of S.jh) { const g = GM[h.id] || (/^(politic|senator|monk|homemaker)$/.test(h.id) ? null : 'oth'); if (g) o[g] = (o[g] || 0) + (h.b === null ? S.age : h.b) - h.a; } return o; };
+V.groups = () => { const S = S_(), o = V.yrs(), L = Object.keys(o).filter(g => o[g] >= 10).sort((a, b) => o[b] - o[a]); if (S.g === 'f') L.push('wom'); if (S.age >= 60) L.push('old'); return L; };
+V.cmdr = () => { const S = S_(); return S.mil && (S.mil.top || 0) >= 17 ? 'ผู้บัญชาการเหล่าทัพ' : S.pol && (S.pol.top || 0) >= 18 ? 'ผู้บัญชาการตำรวจแห่งชาติ' : ''; };
+const base = () => { const S = S_(), s = S.sen || {}, h = S.jh.filter(x => x.id === 'politic' && x.lv >= 5).map(x => x.b === null ? S.age : x.b), l = h.length ? Math.max(...h) : -99; if (V.on()) return 'เป็น สว. อยู่แล้ว'; if (s.dn) return 'เป็น สว. ได้วาระเดียว'; if (S.age < 40) return 'ต้องอายุ 40 ปีขึ้นไป'; if (S.job && S.job.id === 'monk') return 'บวชอยู่'; if (S.job && S.job.id === 'politic' && S.job.lv > 0) return 'ต้องพ้นตำแหน่งการเมืองก่อน'; if (S.age - l < 5) return 'ต้องพ้นจาก สส. หรือรัฐมนตรีครบ 5 ปี'; if (S.plt && S.plt.ban > yr()) return 'ถูกตัดสิทธิ์อยู่'; if (PL.nat().jt) return 'ตอนนี้ไม่มีรัฐสภา'; if (S.rgc === 'abroad') return 'ต้องกลับมาอยู่เมืองไทยก่อน'; return ''; };
+V.why = () => { const S = S_(), b = base(); if (b) return b; if (S.sen && S.sen.run) return 'สมัครไว้แล้ว'; if (!V.groups().length) return 'ต้องทำงานด้านเดียวกันครบ 10 ปี'; if (V.next() !== yr() + 1) return 'เปิดรับสมัครปี ' + (V.next() - 1); if (S.cash < 2500 * G.k()) return 'ค่าสมัคร ' + G.baht(G.round2(2500 * G.k())); return ''; };
+const drop = (S, chips) => { const p = S.plt; if (p && p.p) { chips.push({ n: 'ลาออกจากพรรค' + PL.pn(p.p), v: '' }); p.p = null; p.led = 0; p.run = null; p.own = null; } };
+V.quitGov = (chips) => { const S = S_(); if (!PL.mustQuit()) return; const nm = G.jobName(), sj = S.job.id; if (S.gov >= 10 && JB[sj].pen === 'gov') { G.retire(null); delete S.fl.retired; G.CV.wfLose(chips); } else G.quitJob('ลาออกไปเป็น สว.', null); chips.push({ n: 'ลาออกจาก' + nm, v: '' }); };
+V.apply = function (g) { const S = S_(), chips = []; if (V.why() || !V.groups().includes(g)) return null; const s = V.st(), c = G.round2(2500 * G.k()); S.cash -= c; chips.push({ n: 'ค่าสมัคร', v: '−' + G.baht(c), m: 1, bad: 1 }); drop(S, chips); s.grp = g; s.run = { y: yr() + 1 }; S.log.push({ a: S.age, y: yr(), t: 'สมัคร สว.', c: '', k: 'สมัครรับเลือกเป็น สว. กลุ่ม' + V.GR[g] }); return { x: ['ใบสมัครให้แนะนำตัวได้ไม่เกินห้าบรรทัด คุณเขียนไปเก้า แล้วตัดคำว่าประสบการณ์ออกสี่ครั้ง ห้ามหาเสียง ห้ามติดป้าย คนที่จะเลือกคุณคือคนที่ลงสมัครแข่งกับคุณ'], chips }; };
+V.unrun = () => { if (S_().sen) S_().sen.run = null; };
+V.cWhy = () => { const c = V.cmdr(); if (!c) return 'x'; const S = S_(), b = base(); if (b) return b; return ''; };
+V.take = function (via, chips) { const S = S_(), s = V.st(); drop(S, chips); V.quitGov(chips); s.via = via; s.ind = clamp(56 + (S.st.bun - 50) * .3 + (via === 'cmd' ? -8 : 4), 30, 84); G.setJob('senator', 0, chips); delete S.fl.retired; S.job.p = 50; if (G.CMD) G.CMD.rsp(4, chips); G.ach('sen_in'); S.sc.push('kg_open'); };
+
+// ---------- การเลือกสามระดับ ----------
+V.LV = [['ระดับอำเภอ', 3, 40], ['ระดับจังหวัด', 2, 51], ['ระดับประเทศ', 10, 62]];
+V.rep = () => { const S = S_(), o = V.yrs(), g = S.sen && S.sen.grp, y = o[g] || 14; return 21 + Math.min(19, y * .62) + S.fame * .2 + (S.cmd ? S.cmd.r * .17 : 0) + (S.st.charm - 50) * .12 + S.luck; };
+V.pass = (l, s) => clamp(.5 + (s - V.LV[l][2]) / 34, .04, .97);
+
+// ---------- งานในวุฒิสภา ----------
+V.ACT = [
+  { id: 'bill', n: 'กลั่นกรองร่างกฎหมาย', d: 'อ่านทุกมาตรา แล้วส่งกลับพร้อมขีดแดง', u: 'ap', chk: 'wit', fx: ['perf+9', 'srv+2', 'wit+1'], nf: ['perf-2', 'str+4'], x: ['คุณเจอคำว่าและที่ควรเป็นคำว่าหรือ คำเดียวนั้นเปลี่ยนชีวิตคนสี่หมื่นคน', 'ร่างกลับไปพร้อมขีดแดงสิบเก้าจุด สภาผู้แทนรับแก้สิบเจ็ด'], no: ['คุณอ่านถึงมาตราเก้าสิบ แล้วพบว่าอ่านฉบับเก่ามาตลอด'] },
+  { id: 'ask', n: 'ตั้งกระทู้ถามรัฐบาล', d: 'ถามสั้น รอคำตอบยาว', u: 'ap', chk: 'charm', fx: ['perf+7', 'fame+3', 'senind+3'], nf: ['perf-1', 'str+3'], x: ['รัฐมนตรีตอบสามสิบนาที คุณถามซ้ำด้วยคำเดิม คราวนี้เขาตอบสองประโยค', 'คำถามของคุณถูกตัดเป็นคลิปยี่สิบวินาที คำตอบไม่ได้อยู่ในคลิป'], no: ['รัฐมนตรีติดภารกิจ คำถามของคุณได้นั่งรอแทน'] },
+  { id: 'com', n: 'ศึกษาเรื่องยากในกรรมาธิการ', d: 'รายงานหนา คนอ่านน้อย แต่คนที่อ่านคือคนที่ต้องแก้', u: 'ap', chk: 'grit', fx: ['perf+9', 'eco+1', 'srv+2'], nf: ['perf+1', 'str+5'], x: ['รายงานสามร้อยหน้า มีอธิบดีคนหนึ่งโทรมาถามเรื่องหน้าสองร้อยสิบ คุณรู้เลยว่าเขาอ่านจริง'], no: ['ผู้ชี้แจงสี่หน่วยงานพูดตรงกันทุกคำว่าไม่ใช่หน่วยงานของเขา'] },
+  { id: 'vet', n: 'ตรวจประวัติผู้ถูกเสนอชื่อเข้าองค์กรอิสระ', d: 'มีคนโทรมาฝากก่อนที่แฟ้มจะมาถึง', u: 'ap', chk: 'wit', fx: ['perf+6', 'senind+7', 'cln+3', 'grit+1'], nf: ['senind-6', 'str+4'], x: ['คุณโหวตตามแฟ้ม ไม่ใช่ตามโทรศัพท์ คืนนั้นโทรศัพท์เงียบดี'], no: ['คุณโหวตไปแล้วค่อยมารู้ว่าทุกคนที่โทรมาฝาก ฝากชื่อเดียวกัน'] },
+  { id: 'meet', n: 'รับฟังประชาชนต่างจังหวัด', d: 'ไม่มีเขต เลยไปได้ทุกเขต', u: 'tm', fx: ['bun+3', 'perf+3', 'str+2'], x: ['ชาวบ้านถามว่า สว. ต่างจาก สส. ยังไง คุณอธิบายด้วยหม้อสองใบกับกระชอนหนึ่งอัน', 'ป้าคนหนึ่งบอกว่าไม่เคยมีใครมาถามหลังเลือกตั้งเสร็จ คุณบอกว่าผมไม่มีเลือกตั้งครับป้า'] }
+];
+V.aWhy = a => { const S = S_(); return S.acts['sn:' + a.id] ? 'ปีนี้ทำแล้ว' : a.u === 'tm' && G.tmLeft() < 1 ? 'เวลาหมด' : a.u === 'ap' && S.ap < 1 ? 'แรงหมด' : ''; };
+V.odds = a => { const S = S_(), t = G.STF.eff({ bill: 'law', ask: 'med', com: 'law', vet: 'plan', meet: 'area' }[a.id]); return clamp(.5 + (S.st[a.chk] - 50) / 70 + t * .1, .12, .95); };
+V.do = function (id) { const S = S_(), a = V.ACT.find(x => x.id === id); if (!V.on() || !a || V.aWhy(a)) return null; S.acts['sn:' + id] = 1; if (a.u === 'tm') S.acts.tm = (S.acts.tm || 0) + 1; else S.ap--; const ok = !a.chk || R.ch(V.odds(a)); return { x: [G.tx(R.pick(ok ? a.x : a.no))], chips: G.fx(ok ? a.fx : a.nf) }; };
+
+// ---------- โปรดเกล้าฯ แต่งตั้ง: บันทึกตามแบบแผน ----------
+V.crown = (t, app) => { const S = S_(); S.log.push({ a: S.age, y: yr(), t: app ? 'โปรดเกล้าฯ แต่งตั้ง' : 'รัฐสภา', c: '', k: app ? 'มีพระบรมราชโองการโปรดเกล้าฯ แต่งตั้งเป็น' + t : t }); if (app) S.note.push('มีพระบรมราชโองการโปรดเกล้าฯ แต่งตั้งคุณเป็น' + t); };
+const lt0 = PL.lvTo; let lastLv = null; // นายกฯ และรัฐมนตรีถวายสัตย์ก่อนรับหน้าที่
+G.YEAR.push(function (S) { lastLv = null; });
+const watch = () => { const S = S_(); if (!S || S.dead || !S.job) return; const j = S.job, key = j.id + ':' + j.lv + (S.plt && j.id === 'politic' ? ':' + (S.plt.min || '') + (j.lv === 11 && S.nat && S.nat.gov ? S.nat.gov.y : '') : ''); if (S.kgk === key) return; const old = S.kgk; S.kgk = key; if (old === undefined && j.y > 0) return;
+  if (j.id === 'politic') { if (j.lv === 11 || j.lv >= 7 && j.lv < 10) { if (!S.sc.includes('kg_oath')) S.sc.push('kg_oath'); } else if (j.lv === 5 && !(S.seen.kg_open >= 0) && !S.sc.includes('kg_open')) S.sc.push('kg_open'); }
+  else if (j.id === 'judge') { if (j.lv === 1 && !S.sc.includes('kg_judge')) S.sc.push('kg_judge'); }
+  else if (j.id === 'senator' && j.lv >= 2) V.crown(G.jobName(), 1); else if (j.id === 'gov' && j.lv >= 6) V.crown(G.jobName(), 1);
+  else if (j.id === 'soldier' && S.mil || j.id === 'police') { const r = (j.id === 'police' ? G.PRK[j.lv] : G.MRK[S.mil.b][j.lv]) || [''], o = old && old.split(':')[0] === j.id ? (j.id === 'police' ? G.PRK[+old.split(':')[1]] : G.MRK[S.mil.b][+old.split(':')[1]]) || [''] : ['']; if (r[1] !== o[1] && /^พล(ตรี|โท|เอก|เรือ|อากาศ|ตำรวจ(ตรี|โท|เอก))/.test(r[1])) { S.log.push({ a: S.age, y: yr(), t: 'พระราชทานยศ', c: '', k: 'ได้รับพระราชทานยศ' + r[1] }); S.note.push('มีพระบรมราชโองการโปรดเกล้าฯ พระราชทานยศ' + r[1]); } } };
+const ns0 = G.nextScene; G.nextScene = function () { watch(); return ns0.apply(this, arguments); };
+
+// ---------- ผ่านไปหนึ่งปี ----------
+G.YEAR.push(function (S) {
+  if (S.dead) return; const s = S.sen, y = yr();
+  if (V.on()) { S.sc = S.sc.filter(x => !/^(pl_inv|pm_call)$/.test(x)); if (PL.nat().jt) { G.quitJob('วุฒิสภาสิ้นสุดลง', null); S.note.push('รัฐสภาสิ้นสุดลง ตำแหน่ง สว. ของคุณจึงหมดไปด้วย'); return; } s.ind = clamp(s.ind + (62 - s.ind) * .04 + R.f(-3, 2), 0, 100); if (y >= s.end) S.sc.push('sn_end'); return; }
+  if (s && s.run) { if (s.run.y === y && !PL.nat().jt && !(S.job && /^(politic|monk)$/.test(S.job.id) && S.job.lv > 0)) S.sc.unshift('sn_sel'); else if (s.run.y <= y) s.run = null; }
+  if (V.cmdr() && !V.cWhy() && !(S.job && /^(soldier|police)$/.test(S.job.id)) && !(S.seen.sn_inv > S.age - 6) && !S.sc.includes('sn_inv') && R.ch(.5)) S.sc.push('sn_inv');
+});
+const mq0 = PL.mustQuit; PL.mustQuit = () => !G.HP.pv() && mq0(); // โรงพยาบาลเอกชนไม่ใช่ข้าราชการ
+const rw0 = PL.runWhy, jw0 = PL.joinWhy, fw0 = PL.foundWhy, cool = () => { const s = S_().sen; return V.on() ? 'สว. สังกัดพรรคหรือลงสมัครไม่ได้' : s && s.out && yr() < s.out + 2 ? 'พ้นจาก สว. ต้องเว้นถึงปี ' + (s.out + 2) : ''; };
+PL.runWhy = kd => cool() || rw0(kd); PL.joinWhy = id => V.on() ? cool() : jw0(id); PL.foundWhy = () => V.on() ? cool() : fw0();
+G.FXX.push([/^sen:(in|cmd|out|end|no)$/, (m, c) => { const S = S_(), w = m[1]; if (w === 'in') V.take('sel', c); else if (w === 'cmd') V.take('cmd', c); else if (w === 'no') { if (S.sen) S.sen.run = null; } else if (V.on()) { G.quitJob(w === 'end' ? 'ครบวาระห้าปี' : 'ลาออกจาก สว.', c); if (S.age >= 60) S.fl.retired = S.age; } }], [/^senind([+-]\d+)$/, (m, c) => { const s = V.st(); s.ind = clamp(s.ind + +m[1], 0, 100); c.push({ n: 'ความเป็นอิสระ', v: +m[1] }); }], [/^crown$/, () => { V.crown(G.jobName(), 1); }]);
+Object.assign(G.CK, { senind: v => { const m = /^([<>])(\d+)$/.exec(v); return () => V.on() && (m[1] === '>' ? S_().sen.ind > +m[2] : S_().sen.ind < +m[2]); }, sencmd: () => () => V.on() && S_().sen.via === 'cmd' });
+Object.assign(G.TXX, { sng: () => V.GR[(S_().sen || {}).grp] || 'บริหารราชการและความมั่นคง', snc: () => V.cmdr() || 'ผู้บัญชาการ', snr: () => { const r = V.lr; return r ? r : 'ผ่านครบสามระดับ'; }, jbn: () => G.jobName() });
+(G.ENGFLAGS = G.ENGFLAGS || []).push('exsen');
+Object.assign(G.ACHS, { sen_in: ['สภาที่ไม่มีป้ายหาเสียง', 'ได้เป็นสมาชิกวุฒิสภา'], sen_top: ['ค้อนของสภาสูง', 'ได้เป็นประธานวุฒิสภา'] });
+const p1 = G.promote; G.promote = function (d, c) { p1(d, c); if (V.on() && S_().job.lv === 3) G.ach('sen_top'); };
+})(window.NNP);
+</script>
+<script>
 // ---------- data/news.js ----------
 'use strict';
 // บันทึกการอัปเดตของเกม ใหม่สุดอยู่บนสุด: [เลขรุ่น, วันที่, หัวเรื่อง, [[หัวข้อ, รายละเอียด], ...]]
 (function (G) {
 G.NEWS = [
+  [15, '30 ธันวาคม 2569', 'สองสภา และทางเลือกของหมอ', [
+    ['รัฐหรือเอกชน', 'หมอกับพยาบาลเลือกได้ตั้งแต่วันแรก เอกชนเงินเดือนสูงกว่ามาก แต่ไม่มีสิทธิรักษาฟรีและบำนาญ ย้ายข้ามฝั่งได้ในหน้างาน'],
+    ['ทีมงาน สส. แปดคน', 'ผู้เชี่ยวชาญ 1 ผู้ชำนาญการ 2 ผู้ช่วยดำเนินงาน 5 เลือกคน มอบงาน เลื่อนตำแหน่ง ประชุมทีม และรับมือเวลามีคนฝากชื่อญาติ'],
+    ['วุฒิสภา', 'อายุ 40 ขึ้นไปและทำงานด้านเดียวกันครบสิบปี สมัครได้จาก 20 กลุ่มอาชีพ ผ่านอำเภอ จังหวัด ประเทศ อดีตผู้บัญชาการเหล่าทัพเข้ารับการสรรหาได้โดยตรง'],
+    ['พระมหากษัตริย์ทรงเป็นประมุข', 'ดูโครงสร้างการปกครองได้ในหน้าการเมือง ตำแหน่งสำคัญมีขั้นตอนโปรดเกล้าฯ แต่งตั้งและถวายสัตย์ปฏิญาณตามแบบแผน']
+  ]],
   [14, '30 ธันวาคม 2569', 'หกอาชีพ หกจุดสูงสุด', [
     ['ไปได้ไกลกว่าเดิม', 'คนขายอาหารไปถึงตำนานสตรีตฟู้ด พยาบาลถึงผู้ทรงคุณวุฒิ ไรเดอร์ถึงเจ้าของเครือข่ายขนส่ง นักร้องถึงศิลปินระดับโลก นักมวยถึงแชมป์โลกแล้วเปิดค่าย ชาวนาถึงข้าวที่ดีที่สุดในโลก'],
     ['ฝึกฝีมือสามด้าน', 'แต่ละอาชีพมีสามเรื่องให้ฝึก เลือกได้ว่าปีนี้เน้นอะไร ดูได้ในหน้างาน พร้อมเงื่อนไขก่อนขึ้นแต่ละขั้น'],
@@ -29133,6 +29304,9 @@ S(`
 * บอกว่าอยากเรียนเฉพาะทาง
 = “เลือกสาขาจากคนไข้ที่หมอฝันถึง” เธอว่า คุณนอนคิดทั้งคืน ฝันถึงอยู่หลายคน [jobup joy+11 wit+5 f:wantspec]
 > ใช้ทุนครบสามปี ตั้งใจจะเรียนเฉพาะทาง
+* ย้ายไปโรงพยาบาลเอกชน
+= เธอฉีกปฏิทินเล่มที่สี่ให้คุณเอาไปด้วย บอกว่าที่นู่นเขาคงมีปฏิทินสวยกว่า [jobup hp:p joy+7 bun-3]
+> ใช้ทุนครบสามปี ย้ายไปโรงพยาบาลเอกชน
 
 === md_res1 | rep:1 sys bg:hospital@dawn cast:me,x:doctor:f:29,x:doctor:m:58
 แพทย์ประจำบ้านปีหนึ่ง
@@ -34078,6 +34252,357 @@ S(`
 })(window.NNP);
 </script>
 <script>
+// ---------- data/hosp-1.js ----------
+'use strict';
+// เลือกสังกัดของแพทย์และพยาบาล กับเรื่องของโรงพยาบาลเอกชน โรงพยาบาลและคนไข้แต่งขึ้นทั้งหมด
+(function (G) {
+const S = G.STORY;
+S(`
+=== hp_pick | rep:1 sys bg:hospital cast:me,x:boss:f:54,x:boss:m:48
+รัฐหรือเอกชน
+ใบประกอบวิชาชีพยังอุ่นจากเครื่องพิมพ์ มีจดหมายสองฉบับบนโต๊ะ ฉบับหนึ่งมีตราครุฑ อีกฉบับกระดาษหนากว่าและหอม
+โรงพยาบาลรัฐให้เดือนละราว {hpg} บาท มีสิทธิรักษาฟรีทั้งบ้านและบำนาญ เอกชนให้เดือนละราว {hpp} บาท แต่ไม่มีสิทธิรักษาฟรี
+* บรรจุที่โรงพยาบาลรัฐ
+= คุณเซ็นชื่อในช่องที่เล็กกว่าชื่อ วันแรกมีคนไข้รอก่อนคุณมาถึงสองร้อยคน แม่ถามว่าเบิกค่าหมอได้แล้วใช่ไหม [hp:g bun+7 joy+7]
+> เริ่มงานที่โรงพยาบาลรัฐ
+* ไปโรงพยาบาลเอกชน
+= วันแรกมีคนแจกบัตรที่จอดรถ กาแฟดี เก้าอี้ปรับได้หกทาง เงินเดือนเดือนแรกคุณนับศูนย์สองรอบ [hp:p joy+7 str-3]
+> เริ่มงานที่โรงพยาบาลเอกชน
+`);
+S(`
+=== hq_bill | hpv w:12 bg:hospital cast:me,x:casual:m:44,x:kid:f:6
+ใบเสนอราคา
+พ่อคนหนึ่งอ่านใบเสนอราคาค่ารักษาลูกสามรอบ เขาพับมันเล็กลงทุกครั้งที่อ่านจบ เด็กถามว่าพ่อทำอะไร เขาบอกว่าพับเรือ
+* โทรหาเพื่อนที่โรงพยาบาลรัฐ
+= เพื่อนบอกว่าเตียงว่างหนึ่งเตียงถ้ามาก่อนบ่ายสอง คุณส่งขึ้นรถด้วยตัวเอง เด็กฝากเรือลำนั้นไว้ให้ [bun+17 joy+11 perf-3]
+> ส่งคนไข้เด็กไปโรงพยาบาลรัฐทันก่อนบ่ายสอง
+* ขอลดค่ารักษากับผู้บริหาร
+= ผู้บริหารถามว่าลดให้คนนี้แล้วคนหน้าล่ะ คุณบอกว่าคนหน้าก็จะมาขออีกครับ ได้ลดครึ่งหนึ่ง [grit+9 bun+13 perf-1 joy+7]
+> ต่อรองค่ารักษาให้คนไข้เด็กได้ครึ่งหนึ่ง
+
+=== hq_vip | hpv w:10 bg:ward cast:me,x:boss:m:61,x:nurse:f:33
+ห้องสวีตชั้นสิบเก้า
+คนไข้ห้องสวีตอยากให้ตรวจทุกอย่างที่เครื่องมี เขาไม่ได้ป่วย เขาแค่เกษียณเมื่อวาน
+* ตรวจเท่าที่จำเป็น แล้วนั่งคุย
+= คุณนั่งสี่สิบนาที เขาเล่าเรื่องโรงงานแรกของเขา ผลเลือดปกติทุกตัว ที่ไม่ปกติคือบ้านเงียบ [bun+11 charm+7 joy+9]
+> คนไข้ห้องสวีตไม่ได้ป่วย เขาแค่เกษียณ
+* ตรวจให้หมดตามที่ขอ
+= ใช้เวลาสองวัน ใบเสร็จยาวเท่าแขน เจอก้อนเล็ก ๆ หนึ่งก้อนที่ไม่มีใครคิดว่าจะมี คุณเองก็พูดไม่ออก [perf+9 cash+18000 wit+3]
+> ตรวจคนไข้ที่ไม่ป่วยจนเจอโรคจริง
+
+=== hq_kpi | hpv jy:1- w:10 bg:office cast:me,x:office:f:36,x:boss:m:50
+ยอดต่อหัว
+ประชุมเช้ามีกราฟหนึ่งแผ่น แกนตั้งคือรายได้ต่อคนไข้หนึ่งคน เส้นของคุณอยู่ต่ำสุด และตรงที่สุด
+* บอกว่าคนไข้ผมกลับมาซ้ำน้อยที่สุดด้วย
+= ห้องเงียบ ฝ่ายบัญชีเปิดอีกตาราง แล้วพูดเบา ๆ ว่าจริงค่ะ เดือนต่อมากราฟนั้นมีแกนเพิ่มอีกหนึ่งแกน [grit+11 wit+7 joy+9 perf+3]
+> ทำให้กราฟยอดต่อหัวมีแกนคนไข้ไม่กลับมาซ้ำ
+* สั่งตรวจเพิ่มอีกนิด
+= เส้นขยับขึ้น คุณได้ที่จอดรถใกล้ลิฟต์ และเริ่มจำหน้าคนไข้ได้น้อยลง [cash+45000 perf+9 bun-9 joy-5]
+
+=== hq_own | hpv jy:2- w:10 bg:hospital@night cast:me,ma
+หมอที่ไม่มีสิทธิ
+แม่เวียนหัวตอนดึก คุณพามาที่โรงพยาบาลตัวเอง เจ้าหน้าที่การเงินเป็นคนที่กินข้าวกับคุณทุกเที่ยง เธอยื่นใบแจ้งหนี้มาโดยไม่สบตา ส่วนลดพนักงานสิบเปอร์เซ็นต์
+* จ่าย แล้วไม่บอกแม่
+= แม่ถามว่าที่นี่ฟรีใช่ไหมเพราะลูกทำงานที่นี่ คุณบอกว่าครับ แม่ชมว่าโรงพยาบาลดี [cash-28000 bun+7 joy+3 rel:ma+5]
+> จ่ายค่ารักษาแม่ในโรงพยาบาลของตัวเอง
+* พาแม่ไปโรงพยาบาลรัฐเช้าวันรุ่งขึ้น
+= คุณนั่งรอคิวแบบคนไข้ครั้งแรกในรอบหลายปี สี่ชั่วโมง แม่คุยกับคนข้าง ๆ จนได้สูตรแกงมาสองสูตร [cash-300 grit+5 wit+5 rel:ma+5]
+> นั่งรอคิวโรงพยาบาลรัฐกับแม่สี่ชั่วโมง
+
+=== hq_free | hpv jy:3- w:9 bg:village cast:me,x:elder:f:74,x:elder:m:70
+วันเสาร์ที่ไม่มีใบเสร็จ
+อนามัยบ้านเกิดขอคนช่วยตรวจเดือนละวัน ไม่มีค่าตอบแทน มีขนมกล้วย
+* ไปทุกเดือน
+= เดือนที่สี่มีคนมารอตั้งแต่ตีห้า ยายคนหนึ่งบอกว่าไม่ได้ป่วย มาดูว่าคุณยังมาอยู่ไหม [bun+19 joy+15 str+3]
+> ไปตรวจฟรีที่บ้านเกิดเดือนละวัน
+* ส่งเครื่องวัดความดันไปแทน
+= สามเครื่องใช้ได้ดี เขาส่งรูปมาทุกปี ในรูปมีเก้าอี้ว่างหนึ่งตัวข้างเครื่อง [cash-6000 bun+7]
+> ส่งเครื่องวัดความดันไปบ้านเกิด
+
+=== hq_call | hgov jy:2- w:9 bg:hospital@dawn cast:me,x:boss:m:47
+สายจากตึกหินอ่อน
+โรงพยาบาลเอกชนโทรมาตอนคุณเพิ่งลงเวรดึก เขาถามว่าอยากได้เดือนละเท่าไหร่ คุณมองรองเท้าตัวเอง มันคนละข้างกัน
+* บอกว่ายังไม่ไป
+= เขาบอกว่าจะโทรมาใหม่ปีหน้า คุณกลับไปเปลี่ยนรองเท้า คนไข้เตียงสามเป็นคนบอกว่าคู่ของมันอยู่ใต้เตียงแก [grit+7 bun+7 joy+7]
+> ปฏิเสธโรงพยาบาลเอกชนตอนเพิ่งลงเวรดึก
+* ย้ายไปอยู่เอกชน
+= คุณเก็บของลงกล่องใบเดียว รองเท้าคู่ใหม่เข้าคู่กันตั้งแต่วันแรก สิทธิรักษาของทั้งบ้านจบลงวันเดียวกัน [hp:p joy+7 bun-3]
+> ลาออกจากราชการไปอยู่โรงพยาบาลเอกชน
+`, 'job:doctor,nurse cat:job');
+})(window.NNP);
+</script>
+<script>
+// ---------- data/stf-1.js ----------
+'use strict';
+// เรื่องของทีมงานประจำตัวสมาชิกรัฐสภา คนและเหตุการณ์แต่งขึ้นทั้งหมด
+(function (G) {
+const S = G.STORY;
+S(`
+=== sw_first | stn:0-0 w:26 pr:3 bg:office cast:me,x:office:f:51
+แปดเก้าอี้ว่าง
+เจ้าหน้าที่สภายื่นแบบฟอร์มให้ คุณตั้งทีมได้แปดคน ผู้เชี่ยวชาญหนึ่ง ผู้ชำนาญการสอง ผู้ช่วยดำเนินงานห้า ค่าตอบแทนสภาเป็นคนจ่าย
+เธอบอกว่าคนส่วนใหญ่กรอกช่องนามสกุลเร็วมาก เพราะเหมือนของตัวเอง
+* ขอเวลาเลือกคน
+= เธอพยักหน้าช้า ๆ แล้วเลื่อนกล่องกระดาษทิชชูกลับเข้าลิ้นชัก เหมือนปีนี้อาจไม่ต้องใช้ [wit+3 cln+2]
+> ได้สิทธิ์ตั้งทีมงานประจำตัวแปดคน
+* ถามว่าคนเก่งที่สุดที่เธอเคยเห็นเป็นยังไง
+= “คนที่กล้าบอกเจ้านายว่าอย่าเพิ่งพูดค่ะ” เธอตอบโดยไม่ต้องคิด [wit+7]
+> ได้คำแนะนำเรื่องเลือกทีมงานจากเจ้าหน้าที่สภา
+
+=== sw_night | stn:3- w:10 bg:office@night cast:me,x:office:m:29,x:office:f:34
+คืนก่อนอภิปราย
+เที่ยงคืน {sf1}ยังนั่งตัดข้อความให้เหลือเจ็ดนาที {sf2}หลับพิงเครื่องถ่ายเอกสาร เครื่องอุ่นพอดี
+* ให้ทุกคนกลับ แล้วทำต่อเอง
+= ตีสองคุณพบว่าหน้าเก้าหายไป ตีสองสิบนาที {sf1}ส่งข้อความมาว่าหน้าเก้าอยู่ใต้แก้วค่ะ [stl+7 str+4 perf+5]
+> ให้ทีมงานกลับบ้านคืนก่อนอภิปราย
+* อยู่ด้วยกันจนเสร็จ
+= ร่างที่สิบสี่ตัดคำว่าอย่างไรก็ตามออกได้หมด ทุกคนปรบมือให้คำที่หายไป [stl+3 stup:law perf+9 str+5]
+> ตัดบทอภิปรายจนเหลือเจ็ดนาทีกับทีมงาน
+
+=== sw_wrong | stn:2- w:9 bg:newsroom cast:me,x:office:m:26,x:reporter:f:35
+ตัวเลขผิดหนึ่งหลัก
+{sfl}ใส่เลขศูนย์เกินมาหนึ่งตัวในเอกสารที่คุณอ่านออกทีวีไปแล้ว นักข่าวโทรมาก่อนที่ใครจะรู้ตัว
+* รับว่าคุณผิดเอง
+= ข่าวสั้นมาก เพราะไม่มีอะไรให้เถียง {sfl}ลบเลขศูนย์ตัวนั้นด้วยปากกาแดง แล้วติดไว้ข้างจอตลอดมา [stl+9 stlow+13 fame-2 cln+5 bun+5]
+> รับผิดแทนทีมงานเรื่องเลขศูนย์เกินมาหนึ่งตัว
+* บอกว่าทีมงานพิมพ์ผิด
+= จริงทุกคำ แต่บ่ายวันนั้นห้องทำงานเงียบกว่าทุกวัน ไม่มีใครถามว่าจะเอากาแฟไหม [stl-9 stlow-17 fame+1]
+> โทษทีมงานออกทีวี
+
+=== sw_kin | stkin w:15 rep:6 bg:press cast:me,x:reporter:m:41,x:reporter:f:29
+นามสกุลเดียวกัน
+นักข่าวถือรายชื่อทีมงานมาหนึ่งแผ่น วงกลมสีแดงอยู่รอบชื่อ{sfk} เขาถามว่าได้มาเพราะความสามารถหรือเพราะวันรวมญาติ
+* ให้{sfk}ออก แล้วเปิดรับสมัครใหม่
+= {sfk}บอกว่าเข้าใจ แล้วถามว่าปีใหม่ยังจับของขวัญด้วยกันใช่ไหม คุณบอกว่าใช่ [stgo:kin cln+11 bun+3 joy-3]
+> ให้ญาติออกจากทีมงาน
+* บอกว่าให้ดูผลงาน
+= นักข่าวขอดูผลงาน คุณเปิดแฟ้มให้ดู แฟ้มหนาพอใช้ แต่ข่าวลงแค่รูปวงกลมสีแดง [cln-7 fame+2 stl-2]
+> ให้ญาติอยู่ต่อในทีมงาน
+
+=== sw_ghost | stn:1-7 w:9 bg:home@dusk cast:me,aunt
+ขอแค่ชื่อ
+ป้าขอให้ใส่ชื่อลูกชายในทีม ไม่ต้องมาทำงานก็ได้ แค่มีชื่อ เงินเดือนแบ่งกันครึ่งหนึ่ง ป้าพูดเหมือนชวนแบ่งมะม่วง
+* บอกป้าว่าไม่ได้
+= ป้างอนไปสองสัปดาห์ แล้วส่งมะม่วงมาหนึ่งถุง ไม่แบ่งครึ่ง [grit+9 cln+7 bun+7]
+> ไม่ใส่ชื่อคนที่ไม่มาทำงานลงในทีม
+* ใส่ชื่อไว้ก่อน
+= เงินเข้าทุกสิ้นเดือน เก้าอี้ตัวนั้นสะอาดที่สุดในห้อง เพราะไม่เคยมีใครนั่ง [cash+90000 cln-15 dbt+1 stl-7]
+> มีชื่อทีมงานที่ไม่เคยมาทำงาน
+
+=== sw_case | stn:3- w:10 bg:village cast:me,x:elder:f:71,x:office:f:27
+เรื่องที่เจ็ดร้อยสิบสอง
+{sf2}รับเรื่องร้องเรียนมาเจ็ดร้อยสิบเอ็ดเรื่อง เรื่องต่อไปเป็นของยายที่บัตรประชาชนบอกว่าตายไปแล้วหกปี ยายยืนฟังอยู่ตรงนั้น
+* พายายไปอำเภอด้วยกัน
+= ใช้เวลาหนึ่งวัน พยานสามคน และขนมชั้นหนึ่งถาด ตอนเย็นยายเป็นคนเป็นตามกฎหมาย แกขอถ่ายรูปบัตรใหม่ยิ้ม [bun+15 joy+13 stl+5 stup:care]
+> พายายที่ตายตามเอกสารไปทำบัตรประชาชนใหม่
+* ให้{sf2}ตามเรื่องต่อ
+= สามเดือน {sf2}ส่งรูปยายถือบัตรมาให้ดู ข้างหลังเขียนว่าฟื้นแล้วค่ะ [stup:care stl+3 bun+7]
+> ทีมงานช่วยยายที่ตายตามเอกสารได้สำเร็จ
+
+=== sw_offer | stn:2- w:9 bg:parl@dusk cast:me,x:office:m:33,x:boss:m:55
+คนมาทาบทาม
+อีกพรรคเสนอให้{sf1}ย้ายไปอยู่ด้วย เงินมากกว่าเดิมเท่าตัว {sf1}มาบอกคุณเอง ยืน ไม่นั่ง
+* บอกว่าไปเถอะ แต่ขอเวลาหาคนแทนหนึ่งเดือน
+= {sf1}ยืนอีกพัก แล้วนั่งลง บอกว่าขี้เกียจจำรหัสประตูใหม่ [stl+9 bun+7 joy+9]
+> ทีมงานที่ดีที่สุดเลือกอยู่ต่อ
+* ถามว่าขาดอะไรอยู่
+= “อยากให้พี่อ่านบันทึกที่ผมเขียนครับ ทุกหน้า” คุณอ่านทั้งหมดคืนนั้น หน้าสุดท้ายเขียนว่าขอบคุณที่อ่านถึงตรงนี้ [stl+11 wit+7 perf+5]
+> อ่านบันทึกของทีมงานครบทุกหน้า
+
+=== sw_low | stlow w:12 rep:5 bg:office@night cast:me,x:office:f:28
+คนที่กลับก่อน
+{sfl}เริ่มกลับบ้านตรงเวลา ไม่กินข้าวกับใคร ตอบว่าค่ะคำเดียว คุณเจอประกาศรับสมัครงานค้างอยู่บนเครื่องพิมพ์
+* ถามตรง ๆ ว่าเหนื่อยไหม
+= {sfl}บอกว่าลูกเข้า ป.1 แล้วยังไม่เคยไปรับทันสักวัน พรุ่งนี้คุณสลับเวรให้ ใบประกาศบนเครื่องพิมพ์หายไป [stlow+23 bun+11 joy+7]
+> สลับเวรให้ทีมงานไปรับลูกทัน
+* ปล่อยให้ตัดสินใจเอง
+= สัปดาห์ต่อมามีแจกันว่างบนโต๊ะ คุณเพิ่งรู้ว่าดอกไม้ในห้องมาจากใคร [stgo:low joy-5]
+> เสียทีมงานไปหนึ่งคนโดยไม่ได้ถามอะไรเลย
+
+=== sw_expert | stx w:10 bg:parl cast:me,x:office:m:46,x:pol1:f:58
+กระดาษแผ่นเล็ก
+ระหว่างประชุม {sfx}เลื่อนกระดาษมาหนึ่งแผ่น เขียนว่า มาตรา 14 ขัดกับมาตรา 3 เหลือเวลาพูดสองนาที คุณยังไม่ได้เปิดถึงมาตรา 14
+* ลุกขึ้นอ่านตามกระดาษ
+= ทั้งห้องพลิกหน้าพร้อมกัน เสียงเหมือนนกบินขึ้น ร่างถูกถอนไปแก้ {sfx}มองเพดานเหมือนไม่เกี่ยว [perf+13 fame+3 stl+5]
+> จับได้ว่ากฎหมายสองมาตราขัดกัน เพราะกระดาษแผ่นเล็ก
+* บอกที่ประชุมว่าใครเป็นคนเจอ
+= คุณพูดชื่อ{sfx}ลงในบันทึกการประชุม มันจะอยู่ตรงนั้นตลอดไป เจ้าตัวขอถ่ายเอกสารหน้านั้นสามชุด [perf+9 stl+13 bun+7 joy+7]
+> ใส่ชื่อทีมงานลงในบันทึกการประชุมสภา
+`, 'job:politic,senator cat:job');
+})(window.NNP);
+</script>
+<script>
+// ---------- data/sen-1.js ----------
+'use strict';
+// วุฒิสภาและพิธีการตามแบบแผน ผู้คน ร่างกฎหมาย และเหตุการณ์แต่งขึ้นทั้งหมด
+(function (G) {
+const S = G.STORY;
+// คำถามตอนแนะนำตัว: ระดับ 0 อำเภอ 1 จังหวัด 2 ประเทศ  ตัวเลือก [คำ, คะแนน, ผล]
+G.SENQ = [
+  { l: 0, q: 'ผู้สมัครอีกสิบเอ็ดคนนั่งรอในหอประชุมอำเภอ ทุกคนมองพื้น', o: [['ชวนคุยเรื่องงานที่เขาทำ', 2, 'คนเลี้ยงผึ้งเล่ายี่สิบนาที แล้วจดเบอร์คุณไว้'], ['แจกเอกสารแนะนำตัวห้าบรรทัด', 1, 'ถูกกติกา ทุกคนพับใส่กระเป๋าเหมือนกันหมด'], ['นั่งเงียบ ๆ รอเรียกชื่อ', 0, 'คนเรียกชื่อคุณผิด ไม่มีใครช่วยแก้']] },
+  { l: 0, q: 'มีเวลาพูดคนละหนึ่งนาที คุณเป็นคนที่เก้า', o: [['เล่าเรื่องเดียวที่เคยแก้ได้จริง', 2, 'คนที่สิบขอผ่าน บอกว่าไม่รู้จะพูดอะไรต่อ'], ['ไล่ตำแหน่งทั้งหมดที่เคยเป็น', 0, 'หมดเวลาตอนถึงปี 2541'], ['บอกว่าอยากทำอะไรในวุฒิสภา', 1, 'ชัดเจนดี แต่ซ้ำกับคนที่สี่']] },
+  { l: 0, q: 'คนหนึ่งกระซิบว่าถ้าเลือกเขา เขาจะเลือกคุณ', o: [['บอกว่าขอฟังทุกคนก่อน', 2, 'คนข้างหลังได้ยิน แล้วพยักหน้า'], ['ตกลง', 0, 'เขาตกลงแบบนี้กับอีกหกคน'], ['ยิ้มแล้วเปลี่ยนเรื่อง', 1, 'เขายิ้มตอบ ทั้งคู่ไม่รู้ว่าใครเข้าใจว่าอะไร']] },
+  { l: 1, q: 'ระดับจังหวัด คนเลือกมาจากกลุ่มอื่นด้วย ไม่มีใครรู้จักงานของคุณ', o: [['อธิบายงานด้วยของที่ทุกคนเคยใช้', 2, 'คุณใช้ร่มอธิบายระบบงบประมาณ คนจำร่มได้'], ['ใช้คำทางเทคนิคให้ดูน่าเชื่อถือ', 0, 'มีคนถามว่าพูดภาษาไทยอยู่หรือเปล่า'], ['บอกว่าอ่านในเอกสารได้', 1, 'สองคนอ่าน คนหนึ่งอ่านกลับหัว']] },
+  { l: 1, q: 'มีคนถามว่าเคยทำอะไรพลาดที่สุด', o: [['เล่าตามจริง และเล่าว่าแก้ยังไง', 2, 'ห้องเงียบแบบที่ฟังอยู่'], ['บอกว่าทำงานหนักเกินไป', 0, 'มีเสียงถอนหายใจจากสามกลุ่มอาชีพ'], ['เล่าเรื่องขำ ๆ', 1, 'ทุกคนหัวเราะ แล้วลืมว่าถามอะไร']] },
+  { l: 1, q: 'พักเที่ยง โต๊ะกินข้าวแบ่งเป็นก๊วนชัดเจน', o: [['นั่งโต๊ะที่ไม่มีใครรู้จักคุณ', 2, 'คุณได้เรื่องประมงมาเต็มสมุด และได้ปลาเค็มหนึ่งห่อ'], ['นั่งกับคนกลุ่มเดียวกัน', 1, 'สบายใจ แต่คะแนนกลุ่มนี้มีอยู่แล้ว'], ['กินในรถ', 0, 'แอร์เย็น ไม่มีใครเห็นคุณอีกเลยจนบ่าย']] },
+  { l: 2, q: 'ระดับประเทศ คนสามพันในห้องเดียว ห้ามใช้โทรศัพท์', o: [['เดินทักทีละคน จำชื่อให้ได้', 2, 'คุณจำได้สี่สิบเอ็ดชื่อ ลืมชื่อตัวเองไปครู่หนึ่ง'], ['ยืนที่เดียวให้คนเดินผ่าน', 1, 'คนถามคุณว่าห้องน้ำอยู่ไหนสิบเก้าครั้ง'], ['ตามคนที่ดูเป็นหัวหน้ากลุ่ม', 0, 'เขาก็กำลังตามอีกคนหนึ่งอยู่']] },
+  { l: 2, q: 'มีโพยกระดาษแผ่นเล็กเลื่อนมาตรงหน้า ในนั้นมีสิบเบอร์', o: [['เลื่อนคืน แล้วแจ้งเจ้าหน้าที่', 2, 'แถวนั้นนั่งตัวตรงขึ้นทั้งแถว'], ['ทำตกไว้ใต้โต๊ะ', 1, 'คนข้างหลังเก็บขึ้นมาอ่าน'], ['อ่านก่อน', 0, 'เบอร์ของคุณไม่อยู่ในนั้น']] },
+  { l: 2, q: 'รอบสุดท้าย คุณเลือกตัวเองได้หนึ่งคะแนน อีกหนึ่งต้องให้คนอื่น', o: [['เลือกคนที่เก่งกว่าคุณในเรื่องหนึ่ง', 2, 'เขาได้เข้าไปด้วย สองปีต่อมาคุณสองคนแก้กฎหมายฉบับเดียวกัน'], ['เลือกคนที่คะแนนน้อย จะได้ไม่แซง', 0, 'คนคิดแบบนี้เยอะ เขาเลยได้ที่หนึ่ง'], ['เลือกคนที่ชวนคุณกินข้าว', 1, 'ข้าวอร่อยจริง']] }
+];
+S(`
+=== sn_sel | rep:1 sys bg:office_gov cast:me,x:gov:f:49,x:farmer:m:58
+วันเลือก สว.
+คนที่มาเลือกคือคนที่ลงสมัคร กลุ่มของคุณคือ{sng} ต้องผ่านอำเภอ จังหวัด แล้วไปถึงระดับประเทศ
+เจ้าหน้าที่เก็บโทรศัพท์ของทุกคนใส่ถุงมีเบอร์ คุณได้ถุงเบอร์ 19
+* เข้าห้อง | mini:snsel
++ เจ้าหน้าที่ประกาศชื่อคุณเป็นหนึ่งในสองร้อย ถุงเบอร์ 19 คืนมาพร้อมสายที่ไม่ได้รับหกสิบสี่สาย [sen:in joy+17 fame+7]
+> ได้รับเลือกเป็นสมาชิกวุฒิสภา
+- {snr} คุณรับถุงเบอร์ 19 คืน มีสายที่ไม่ได้รับหนึ่งสาย แม่ถามว่าเย็นนี้กินอะไร [sen:no joy-7 grit+5]
+> ยังไม่ได้รับเลือกเป็น สว.
+
+=== sn_inv | rep:2 sys bg:home@dusk cast:me,x:gov:m:57
+จดหมายถึงอดีตผู้บัญชาการ
+คุณเคยเป็น{snc} กรรมการสรรหาส่งจดหมายมาเชิญให้เข้ารับการคัดเลือกเป็นสมาชิกวุฒิสภา คนถือจดหมายมายืนตัวตรงกว่าเสาบ้าน
+* รับ
+= คุณถอดเครื่องแบบใส่ตู้มาตั้งนานแล้ว คราวนี้ต้องใช้สูท สูทหลวมไปตรงไหล่ ตรงที่เคยมีเครื่องหมาย [sen:cmd joy+11 fame+5]
+> เข้าวุฒิสภาในฐานะอดีตผู้บัญชาการ
+* ขออยู่บ้านรดน้ำต้นไม้
+= เขาทำความเคารพ แล้วชมต้นมะม่วง คุณยกมือรับ มือยังจำท่าได้เอง [joy+9 bun+5]
+> ปฏิเสธเก้าอี้วุฒิสภา
+
+=== sn_u1 | sys promo bg:senate cast:me,x:pol1:f:62,x:office:m:40
+ประธานกรรมาธิการ
+เขาเลือกคุณเป็นประธานกรรมาธิการ ห้องประชุมอยู่ชั้นใต้ดิน ไม่มีหน้าต่าง แต่มีไมค์ยี่สิบตัว
+* เปิดประชุมตรงเวลา
+= เก้าโมงตรงมีคุณกับไมค์ยี่สิบตัว สัปดาห์ถัดมาทุกคนมาเก้าโมงห้านาที ถือว่าเร็วมาก [jobup grit+7 joy+9 perf+5]
+> เป็นประธานกรรมาธิการวุฒิสภา
+* ให้คนนอกมาพูดก่อนกรรมาธิการ
+= ชาวประมงพูดสิบนาที รายงานเปลี่ยนไปสี่สิบหน้า [jobup bun+11 wit+5 joy+9]
+> เป็นประธานกรรมาธิการที่ให้ชาวบ้านพูดก่อน
+
+=== sn_u2 | sys promo bg:senate cast:me,x:pol1:m:66
+คนนั่งแทน
+ที่ประชุมเลือกคุณเป็นรองประธานวุฒิสภา งานหลักคือขึ้นไปนั่งตอนประธานพัก และรู้ว่าไมค์ใครควรดับ
+* ดับไมค์คนที่พูดเกินเวลาทุกคน รวมทั้งเพื่อน
+= เพื่อนไม่คุยด้วยสองวัน แล้วเดินมาบอกว่าประชุมเลิกเร็วขึ้นสี่ชั่วโมง ขอบใจ [jobup senind+9 grit+7 joy+9]
+> เป็นรองประธานวุฒิสภา ดับไมค์ทุกคนเท่ากัน
+* ให้พูดจนจบ
+= ประชุมเลิกตีสาม ทุกคนได้พูด แม่บ้านได้ฟังครบทุกคน [jobup charm+7 joy+7 str+4]
+> เป็นรองประธานวุฒิสภาที่ให้ทุกคนพูดจนจบ
+
+=== sn_u3 | sys promo bg:senate cast:me,x:pol1:f:60,x:gov:m:58
+ประธานวุฒิสภา
+ผลการลงมติออกมาแล้ว ที่ประชุมเลือกคุณ ชื่อของคุณถูกนำขึ้นทูลเกล้าฯ ตามขั้นตอนของรัฐธรรมนูญ เพื่อทรงแต่งตั้งเป็นประธานวุฒิสภา
+* รับหน้าที่
+= มีพระบรมราชโองการโปรดเกล้าฯ แต่งตั้ง คุณรับหน้าที่ต่อหน้าสมาชิกทั้งสองร้อยคน แล้วเปิดประชุมตามระเบียบวาระ [jobup joy+17 fame+9 grit+7]
+> ได้เป็นประธานวุฒิสภา
+
+=== sn_end | rep:1 sys bg:senate@dusk cast:me,x:office:f:52
+ครบห้าปี
+วันสุดท้ายของวาระ เก้าอี้ของคุณยังจำทรงคุณได้ เจ้าหน้าที่บอกว่าเป็น สว. ได้คนละวาระเดียว แล้วถามว่าจะเอาป้ายชื่อกลับบ้านไหม
+* เอากลับ
+= ป้ายนั้นไปอยู่บนโต๊ะกินข้าว หลานอ่านว่าท่าน แล้วถามว่าท่านจะเอาข้าวเพิ่มไหม [sen:end joy+13]
+> ครบวาระ สว. ห้าปี
+* ทิ้งไว้ให้คนต่อไปดูว่าตัวหนังสือต้องใหญ่แค่ไหน
+= เธอเก็บไว้ในลิ้นชัก ในนั้นมีป้ายของคนก่อนคุณอีกสิบเอ็ดอัน ทุกคนพูดประโยคคล้าย ๆ กัน [sen:end wit+5 joy+11]
+> ครบวาระ สว. ทิ้งป้ายชื่อไว้ในลิ้นชักสภา
+
+=== kg_oath | rep:1 sys bg:cerem cast:me,x:white:m:58,x:white:f:55
+ถวายสัตย์ปฏิญาณ
+มีพระบรมราชโองการโปรดเกล้าฯ แต่งตั้งคุณเป็น{jbn} คุณสวมชุดปกติขาว เข้าเฝ้าฯ เพื่อถวายสัตย์ปฏิญาณก่อนเข้ารับหน้าที่ ตามที่รัฐธรรมนูญกำหนด
+* กล่าวคำถวายสัตย์ปฏิญาณ
+= คุณกล่าวว่าจะจงรักภักดี จะทำหน้าที่ด้วยความซื่อสัตย์สุจริตเพื่อประโยชน์ของประเทศและประชาชน และจะรักษาไว้ซึ่งรัฐธรรมนูญทุกประการ จากนี้คุณเริ่มงานได้ [crown grit+5 joy+7]
+> ถวายสัตย์ปฏิญาณก่อนเข้ารับหน้าที่
+
+=== kg_judge | rep:1 sys bg:cerem cast:me,x:white:f:52,x:white:m:49
+ถวายสัตย์ก่อนนั่งบัลลังก์
+คุณได้รับโปรดเกล้าฯ แต่งตั้งเป็นผู้พิพากษา ก่อนเข้ารับหน้าที่ต้องเข้าเฝ้าฯ ถวายสัตย์ปฏิญาณ เพราะศาลพิจารณาพิพากษาคดีในพระปรมาภิไธยพระมหากษัตริย์
+* กล่าวคำถวายสัตย์ปฏิญาณ
+= คุณกล่าวว่าจะปฏิบัติหน้าที่ด้วยความซื่อสัตย์สุจริต ปราศจากอคติ เพื่อความยุติธรรมแก่ประชาชน [grit+7 bun+5 joy+7]
+> ถวายสัตย์ปฏิญาณเป็นผู้พิพากษา
+
+=== kg_open | rep:1 sys bg:cerem cast:me,x:white:m:61,x:white:f:50
+รัฐพิธีเปิดประชุมรัฐสภา
+สมาชิกทั้งสองสภาในชุดปกติขาวเข้าร่วมรัฐพิธีเปิดประชุมรัฐสภา ประเทศไทยปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข
+จากนั้นแต่ละสภาประชุมนัดแรก สมาชิกใหม่ต้องปฏิญาณตนต่อที่ประชุมก่อนทำหน้าที่
+* ปฏิญาณตนในที่ประชุมสภา
+= คุณอ่านคำปฏิญาณพร้อมสมาชิกคนอื่น ว่าจะทำหน้าที่ด้วยความซื่อสัตย์สุจริต เพื่อประโยชน์ของประเทศและประชาชน [grit+5 joy+7]
+> ปฏิญาณตนเป็นสมาชิกรัฐสภา
+`);
+S(`
+=== sq_spoon | w:11 bg:senate cast:me,x:pol1:m:69,x:pol1:f:57
+กระชอนกับหม้อ
+ร่างกฎหมายผ่านสภาผู้แทนมาแล้ว รีบมากจนมีหน้าสิบสองซ้ำกันสองแผ่น เพื่อน สว. บอกว่าโหวตไปเถอะ เดี๋ยวไม่ทันรถ
+* ขอแก้ก่อน
+= หน้าสิบสองแผ่นที่สองไม่ได้ซ้ำ มันต่างกันหนึ่งบรรทัด และบรรทัดนั้นคือเรื่องค่าปรับ คนทั้งห้องตกรถพร้อมกัน [perf+11 wit+7 senind+5 str+3]
+> เจอหน้าสิบสองที่ไม่ได้ซ้ำกันจริง
+* โหวตผ่าน
+= รถออกตรงเวลา ปีต่อมาคุณได้ใบสั่ง ค่าปรับคือบรรทัดนั้น [senind-5 joy+3 cash-2000]
+> โหวตผ่านร่างกฎหมายที่มีหน้าซ้ำ
+
+=== sq_phone | w:11 rep:3 bg:senate@night cast:me,x:boss:m:59
+โทรศัพท์ก่อนลงมติ
+พรุ่งนี้ต้องลงมติเลือกคนเข้าองค์กรอิสระ คืนนี้มีสายเข้าหกสาย ทุกสายเริ่มด้วยคำว่าไม่ได้มาล็อบบี้นะ
+* ปิดเครื่อง อ่านแฟ้ม
+= แฟ้มหนาสองร้อยหน้า คุณอ่านจบตอนตีสี่ และเปลี่ยนใจจากที่คิดไว้ตอนหัวค่ำ [senind+11 wit+7 cln+4 str+5]
+> ปิดโทรศัพท์คืนก่อนลงมติ
+* รับสาย ฟังทุกฝ่าย
+= หกคนพูดชมคนเดียวกันด้วยคำเดียวกัน คุณเริ่มสงสัยเพราะเขาเก่งเกินไป [charm+5 wit+5 senind-3]
+> รับโทรศัพท์หกสายคืนก่อนลงมติ
+
+=== sq_uniform | sencmd w:14 bg:senate cast:me,x:soldier:m:46,x:pol1:f:55
+ลูกน้องเก่ามาชี้แจงงบ
+นายทหารที่เคยเป็นลูกน้องคุณมาชี้แจงงบประมาณ เขาเผลอทำความเคารพคุณก่อนประธาน ในเอกสารมีรายการหนึ่งที่คุณเคยเซ็นเอง
+* ถามรายการนั้นก่อนใคร
+= เขาหน้าซีด คุณบอกว่าผมเซ็นเองผมถึงรู้ว่าต้องถามตรงไหน งบถูกตัดไปสามส่วน เขาส่งกระเช้ามาปีใหม่ เขียนว่าขอบคุณที่สอนอีกครั้ง [senind+11 cln+7 rsp+4 grit+7]
+> ถามงบที่ตัวเองเคยเซ็นไว้
+* ขอถอนตัวจากวาระนี้
+= คุณลุกไปนั่งข้างนอก กินกาแฟกับคนขับรถ บันทึกการประชุมเขียนไว้หนึ่งบรรทัด คนที่อ่านเจอพยักหน้า [senind+7 cln+5 joy+5]
+> ถอนตัวจากวาระที่เกี่ยวกับงานเก่า
+
+=== sq_young | w:10 bg:senate cast:me,x:uni:f:20,x:uni:m:21
+คำถามจากชั้นลอย
+นักศึกษามาดูงาน คนหนึ่งยกมือถามว่าเรามีสองสภาไว้ทำไมคะ เพื่อน สว. สามคนก้มผูกเชือกรองเท้าพร้อมกัน
+* ตอบว่าไว้อ่านซ้ำ
+= “คนเขียนมักไม่เห็นคำผิดของตัวเอง” คุณบอก เธอยื่นรายงานของเธอให้คุณอ่าน มีคำผิดเจ็ดที่ [wit+9 joy+13 charm+5]
+> อธิบายให้นักศึกษาฟังว่ามีสองสภาไว้อ่านซ้ำ
+* ถามกลับว่าเธอคิดว่ายังไง
+= เธอตอบสิบนาที ดีกว่าที่คุณเตรียมไว้ คุณขอจดไปใช้ และบอกที่มาทุกครั้ง [bun+7 wit+9 joy+11]
+> ขอยืมคำตอบของนักศึกษาไปใช้ในสภา
+
+=== sq_sea | w:10 bg:harbor@dawn cast:me,x:fisher:m:60,x:office:f:31
+ลงเรือไปดูมาตรา 9
+มาตรา 9 เขียนเรื่องขนาดตาอวน กรรมาธิการไม่มีใครเคยจับอวน ชาวประมงชวนขึ้นเรือตอนตีสี่
+* ไป
+= คุณอ้วกสองรอบ จับอวนหนึ่งรอบ กลับมาแก้ตัวเลขในมาตรา 9 หนึ่งตัว ทั้งอ่าวหายใจออกพร้อมกัน [hp-3 bun+13 perf+11 joy+11]
+> ลงเรือประมงแล้วกลับมาแก้กฎหมายหนึ่งตัวเลข
+* ขอให้เขาเอาอวนมาที่สภา
+= อวนยาวเต็มทางเดินชั้นสอง กลิ่นอยู่ไปถึงวันศุกร์ ทุกคนเข้าใจมาตรา 9 ดีมาก [wit+9 perf+9 joy+9]
+> เอาอวนเข้าสภาเพื่ออธิบายกฎหมาย
+
+=== sq_sleep | w:10 bg:senate@dusk cast:me,x:reporter:f:27,x:pol1:m:71
+รูปตอนหลับตา
+มีรูปคุณหลับตาในห้องประชุมขึ้นหน้าหนึ่ง คุณแค่กะพริบ แต่ช้า
+* ส่งบันทึกการประชุมชั่วโมงนั้นให้นักข่าว
+= ในชั่วโมงนั้นคุณถามไปสิบสองข้อ นักข่าวลงแก้ให้ในหน้าหก รูปเดิมยังอยู่หน้าหนึ่ง [grit+7 fame+3 wit+3]
+> ถูกถ่ายรูปตอนกะพริบตาช้า
+* ยอมรับว่าง่วงจริง
+= “ประชุมมาสิบเก้าชั่วโมงครับ” คุณบอก วันต่อมามีคนส่งหมอนรองคอมาที่สภายี่สิบใบ [charm+9 joy+11 fame+5]
+> ยอมรับว่าง่วงในสภา ได้หมอนยี่สิบใบ
+
+=== sq_law | w:10 bg:village@dusk cast:me,x:elder:f:77,x:headman:m:55
+กฎหมายที่คุณแก้มาถึงบ้าน
+ยายเพื่อนบ้านถือจดหมายราชการมาให้อ่านให้ฟัง คุณอ่านไปครึ่งหน้าแล้วจำได้ ประโยคนี้คุณเป็นคนแก้เอง ยายถามว่ามันแปลว่าอะไร
+* แปลให้ยาย แล้วจดไว้แก้อีกรอบ
+= แปลแล้วเหลือหกคำ ยายว่าแล้วทำไมเขาไม่เขียนหกคำ คุณเอาคำถามนี้กลับไปถามในสภา [bun+13 wit+9 perf+7 joy+9]
+> ยายถามว่าทำไมกฎหมายไม่เขียนหกคำ
+* บอกยายว่าคุณเขียนเอง
+= ยายมองคุณนานมาก แล้วบอกว่าคราวหน้าเขียนให้คนอ่านนะลูก [bun+9 joy+13 wit+5]
+> บอกยายว่าเป็นคนเขียนกฎหมายฉบับนั้น
+`, 'job:senator cat:job');
+})(window.NNP);
+</script>
+<script>
 // ---------- data/end-1.js ----------
 'use strict';
 // ฉากสุดท้าย คำไว้อาลัย ฉายา และบ้านของแม่
@@ -36544,6 +37069,22 @@ S.stagen = o => S.stage(o); S.garden = o => S.park(o);
 })(window.NNP);
 </script>
 <script>
+// ---------- js/art13.js ----------
+'use strict';
+// ห้องประชุมวุฒิสภา หอพิธีการ และชุดปกติขาว
+(function (G) {
+const A = G.art, { r, e, p, l, g, tx, op, rep, glow, lit, strk, sky, room, dk } = A, O = A.OUT, X = A.EXT, S = A.SC;
+X.pwhite = () => l('M0 -76 V-46', '#d9dde4', 1.2) + rep(5, i => e(0, -73 + i * 6.4, 1.3, 1.3, '#d8b04a')) + r(-13.4, -78, 7, 3.2, '#1f2a4a', 1) + r(6.4, -78, 7, 3.2, '#1f2a4a', 1) + r(-13, -77.4, 6, .9, '#d8b04a') + r(7, -77.4, 6, .9, '#d8b04a') + r(-10, -70, 6, 2, '#c8273a', .6) + r(-10, -67.6, 6, 2, '#2b2f77', .6);
+Object.assign(O, { white: { t: '#fafbfc', s: 2, b: 'pants', bf: 'skirt', bc: '#f1f3f6', x: 'pwhite', sh: '#22201e' } });
+const flag = (x, y, s) => g(r(-2.6, 0, 5.2, 3, '#7a5a42') + l('M0 0 V-46', '#d9b56a', 1.8) + e(0, -47, 2, 2, '#edc968') + rep(5, i => r(.9, -44 + [0, 2.6, 5.2, 10.4, 13][i], 18, [2.6, 2.6, 5.2, 2.6, 2.6][i], ['#c8273a', '#ffffff', '#2b2f77', '#ffffff', '#c8273a'][i])), x, y, s || 1);
+const seats = (y, n, w, c) => rep(n, i => { const x = 200 + (i - (n - 1) / 2) * w; return r(x - w * .4, y, w * .8, 15, c, 4) + r(x - w * .4, y + 9, w * .8, 8, dk(c, .2), 2); });
+S.senate = o => ({ b: r(0, 0, 400, 260, '#d6dbe4') + r(0, 0, 400, 26, '#eef1f5') + rep(8, i => r(18 + i * 48, 8, 28, 6, lit('#dfe6ee', '#fff6d8'), 2) + glow(32 + i * 48, 14, 28)) + r(0, 26, 400, 110, '#5b6b8c') + rep(10, i => r(i * 40 + 3, 30, 34, 104, i % 2 ? '#52617f' : '#64759a')) + r(128, 40, 144, 40, '#1f2a3c', 3) + tx(200, 57, 'วุฒิสภา', '!#ffe9b0', 12, 'font-weight="700"') + tx(200, 73, 'สมาชิก ๒๐๐ คน', '!#b8d8f0', 9) + flag(104, 134, 1.5) + flag(284, 134, 1.5) + r(146, 100, 108, 34, '#7a5236', 2) + r(138, 94, 124, 8, '#94683f', 2) + r(0, 134, 400, 126, '#34507a') + p('M0 134 H400 V142 H0Z', '#2a4266') + seats(148, 11, 32, '#9a6a3c') + seats(172, 10, 37, '#a87646') + p('M176 144 H224 L252 260 H148Z', '#41608c'), x: [104, 300] });
+// หอพิธีการแบบกลาง ๆ มีเสา ม่าน ธงชาติ และแท่นอ่านคำปฏิญาณ
+S.cerem = o => ({ b: r(0, 0, 400, 260, '#efe6d2') + r(0, 0, 400, 30, '#f8f2e4') + r(0, 28, 400, 5, '#c9a65a') + rep(6, i => r(14 + i * 68, 33, 26, 141, '#fbf7ec') + r(10 + i * 68, 33, 34, 8, '#dcc48a', 1) + r(10 + i * 68, 166, 34, 9, '#dcc48a', 1) + l(`M${22 + i * 68} 42 V165 M${32 + i * 68} 42 V165`, '#e6dcc2', 1.4)) + rep(5, i => p(`M${46 + i * 68} 60 Q${61 + i * 68} 40 ${76 + i * 68} 60 V150 H${46 + i * 68}Z`, lit('#cfe3ee', '#33406a')) + p(`M${46 + i * 68} 60 Q${50 + i * 68} 108 ${46 + i * 68} 150 H${52 + i * 68} Q${58 + i * 68} 100 ${53 + i * 68} 50Z`, '#a8322a') + p(`M${76 + i * 68} 60 Q${72 + i * 68} 108 ${76 + i * 68} 150 H${70 + i * 68} Q${64 + i * 68} 100 ${69 + i * 68} 50Z`, '#a8322a')) + rep(2, i => { const x = 130 + i * 140; return l(`M${x} 0 V20`, '#c9a65a', 1.6) + p(`M${x - 20} 22 Q${x} 38 ${x + 20} 22 L${x + 14} 20 H${x - 14}Z`, '#d8b65e') + rep(5, j => e(x - 16 + j * 8, 19, 2, 3.4, '!#fff6d8')) + glow(x, 20, 46); }) + r(0, 174, 400, 86, '#c9ae7c') + r(0, 174, 400, 5, '#a88a56') + p('M150 179 H250 L306 260 H94Z', '#a8322a') + p('M156 179 H161 L108 260 H101Z M239 179 H244 L299 260 H292Z', '#d8b65e') + flag(28, 184, 1.5) + flag(350, 184, 1.5), x: [110, 300] });
+['senate', 'cerem'].forEach(k => A.IN.add(k));
+})(window.NNP);
+</script>
+<script>
 // ---------- js/snd.js ----------
 'use strict';
 // เสียงทั้งหมดสังเคราะห์สด โน้ตใช้บันไดเสียงไทยเดิมเจ็ดเสียงห่างเท่ากัน ให้คล้ายระนาด
@@ -36764,7 +37305,7 @@ const nail = '<svg class="nail" viewBox="0 0 90 22" aria-hidden="true"><path d="
 function calHTML() {
   const S = G.S, e = ui.ev ? G.EV[ui.ev] : null, story = /scene|res|mini|coin/.test(ui.ph) && e;
   const hv = story && ui.ph === 'mini' && G.mini.get() && G.mini.get().k === 'visit'; const pic = hv ? picFor({ id: 'hv' + S.age, t: 'วันที่ได้อยู่บ้าน', bg: 'home' + ['', '@dusk', '@dawn', '@night'][(S.vis ? S.vis.did.length : 0) % 4], cast: ['me', ...G.folks().slice(0, 3), 'dog'].join(',') }, 'grin') : story ? picFor(e, ui.mood) : idlePic(), body = ui.ph === 'scene' ? sceneSheet(e) : ui.ph === 'res' ? resSheet(e) : ui.ph === 'coin' ? coinSheet(e) : ui.ph === 'mini' ? `<div class="st" id="mini"></div>` : yearSheet();
-  return `<section class="cal">${nail}<div class="bind"></div><div class="pic0">${pic}</div><p class="spon">สวัสดีปีใหม่ ${thd(G.yr())} จาก${esc(G.sponsor())}</p><div class="und"><div class="pad${padN()}">${body}</div></div></section>`;
+  return `<section class="cal">${nail}<div class="bind"></div><div class="pic0">${pic}</div><p class="spon">${/^kg_/.test(ui.ev || '') && /^(scene|res|result|mini)$/.test(ui.ph) ? 'พุทธศักราช ' + thd(G.yr()) : 'สวัสดีปีใหม่ ' + thd(G.yr()) + ' จาก' + esc(G.sponsor())}</p><div class="und"><div class="pad${padN()}">${body}</div></div></section>`;
 }
 
 // ---------- วาดหน้าจอ ----------
@@ -36821,7 +37362,7 @@ const act = G.actions = {
   },
   tab(v) { ui.tab = v; if (v !== 'cal') ui.side = v; G.snd('tick'); render({ top: !wide() }); },
   act(v) { const a = G.ACT[v], r = G.doAct(v); if (!r) return; ui.act = { n: G.tx(a.n), x: r.x, chips: r.chips }; G.snd('tap'); flushAch(); if (G.S.sc.length) return G.advance(); save(); afterAct(); },
-  menu() { G.openOv('menu'); }, me() { G.openOv('log'); }, ov(v) { G.openOv(v); }, close() { G.closeOv(); },
+  menu() { G.openOv('menu'); }, me() { G.openOv('log'); }, ov(v) { const i = String(v).indexOf(":"); if (i < 0) G.openOv(v); else G.openOv(v.slice(0, i), v.slice(i + 1)); }, close() { G.closeOv(); },
   snd() { const s = G.M.set; s.snd = s.snd ? 0 : 1; G.sndInit(); G.snd('good'); G.save(); G.openOv(ui.ov); }, pace(v) { G.M.set.pace = +v; G.save(); G.openOv(ui.ov); }
 };
 function afterAct() { // แสดงผลของกิจกรรมโดยไม่กระโดดไปไหน
@@ -36867,14 +37408,14 @@ function job() {
   if (S.age < 15) o.push(`<p class="lead">${S.age < 6 ? 'งานของวัยนี้คือกินกับนอน และคุณทำได้ดีมาก' : 'ตอนนี้งานของคุณคือไปโรงเรียน งานจ้างเริ่มทำได้ตอนอายุ 15'}</p>`);
   if (G.SPT.on() && P0()) o.push(G.SPT.panel()); else if (S.age < 16) o.push(G.SPT.panel());
   if (G.inCadet()) o.push(G.cadPanel()); else if (G.apWin()) o.push(G.apPanel()); else if (S.g === 'f' && S.ed.st === 'hi' && S.age < 18 && 'ap_girl' in S.seen) o.push(G.apGirl());
-  if (j && j.id === 'police') o.push(G.polPanel()); else if (j && j.id === 'soldier' && S.mil) o.push(G.milPanel()); else if (j && j.id === 'politic') o.push(G.pltPanel()); else if (j) {
+  if (j && j.id === 'police') o.push(G.polPanel()); else if (j && j.id === 'soldier' && S.mil) o.push(G.milPanel()); else if (j && j.id === 'politic') o.push(G.pltPanel()); else if (j && j.id === 'senator') o.push(G.senPanel()); else if (j) {
     const J = G.JOBS[j.id], L = J.lad, nx = L[j.lv + 1], need = J.need ? J.need(j.lv) : 56 + j.lv * 5;
     o.push(`<p class="big" style="font-size:27px">${esc(G.jobName())}</p>${G.cvTitle()}<p class="lead">${esc(J.n)} ทำมา ${j.y} ปี ${j.id === 'monk' || j.id === 'homemaker' ? '' : 'เดือนละราว ' + nf(G.round2(G.salary())) + ' บาท'}</p><p style="font-size:16px;margin-top:4px">${esc(J.d)}</p>`
       + `<p class="lb">ผลงาน ${Math.round(j.p)}${/^(badm|foot)$/.test(j.id) ? ' ขั้นของนักกีฬาขึ้นลงตามฝีมือกับแต้มสะสม' : G.cvNext() || (nx ? ' ต้องเกิน ' + need + ' และอยู่ตำแหน่งนี้ครบ ' + L[j.lv][2] + ' ปีจึงมีลุ้นเลื่อนขั้น' + (J.few && J.few[j.lv] < .5 ? ' ขั้นหน้ามีเก้าอี้น้อย อาจต้องรอนาน' : '') : ' ถึงขั้นบนสุดแล้ว')}</p><div class="bar" style="--v:${j.p};--m:${need};margin-top:5px"><i></i>${nx ? '<u></u>' : ''}</div>`
       + `${j.id === 'gov' ? `<p class="sm">อยู่ตำแหน่งนี้มา ${j.ly} ปี</p><ol class="lad" hidden>` : '<ol class="lad">'}${L.map((l, i) => j.id === 'teacher' && !i && j.lv ? '' : `<li class="${i < j.lv ? 'dn' : i === j.lv ? 'now' : ''}">${esc(G.ladN(j.id, i))}${i === j.lv ? ' อยู่มา ' + j.ly + ' ปี' : ''}</li>`).join('')}</ol><p class="lb">ปีนี้จะทำงานแบบไหน</p>${seg('wk', [[0, 'เบามือ'], [1, 'พอดี'], [2, 'ทุ่มสุดตัว']], S.wk, 'ความทุ่มเท')}<p class="no" style="font-size:15px;color:var(--soft);margin-top:5px">${['ผลงานลด แต่ได้หายใจ', 'เดินไปเรื่อย ๆ', 'ผลงานขึ้นไว แลกกับกายและใจ'][S.wk]}</p><div class="row" style="margin-top:12px">${G.canAskPv() ? bt('askpv', '', 'ขอย้ายจังหวัด', S.ap < 1 ? 'แรงหมด' : '') : ''}${bt('quit', '', ui.sure === 'quit' ? 'กดอีกครั้งเพื่อยืนยัน' : j.id === 'monk' ? 'ลาสิกขา' : 'ลาออก')}</div>`);
   } else if (S.age >= 15 && !G.inSchool()) o.push(`<p class="lead">${!G.openAt(S.age) ? S.sm.length ? 'ไม่มีใครจ้างคนวัยนี้แล้ว แต่คุณยังมีของตัวเองให้ทำ' : 'พ้นวัยที่มีคนจ้างแล้ว จะพัก หรือทำอะไรเล็ก\u00a0ๆ ของตัวเองก็ได้' : 'retired' in S.fl ? 'พักได้แล้ว ถ้ายังอยากทำ ยังมีบางประกาศที่รับคนวัยนี้' : 'ตอนนี้ยังไม่มีงาน สมัครได้จากประกาศข้างล่าง ครั้งละหนึ่งแรง'}</p>`);
-  if (G.SPT.on() && !P0()) o.push(G.SPT.panel()); o.push(G.PTH.panel()); o.push(G.cvPanel()); if (S.job) o.push(G.wkNow()); else if (S.age >= 18 && !G.inCadet()) o.push(G.wkOut());
-  if (G.pltCard) o.push(G.pltCard()); if (G.cmdPanel && !(j && /^(police|soldier|politic)$/.test(j.id))) o.push(G.cmdPanel());
+  if (G.SPT.on() && !P0()) o.push(G.SPT.panel()); o.push(G.HP.panel()); o.push(G.PTH.panel()); o.push(G.cvPanel()); if (S.job) o.push(G.wkNow()); else if (S.age >= 18 && !G.inCadet()) o.push(G.wkOut());
+  if (G.pltCard) o.push(G.pltCard(), G.senCard()); if (G.cmdPanel && !(j && /^(police|soldier|politic)$/.test(j.id))) o.push(G.cmdPanel());
   const sn = G.schoolName(); o.push(`<div class="sec"><h3>การเรียน</h3><dl class="kv">${sn ? `<dt>กำลังเรียน</dt><dd>${esc(sn)}</dd>` : ''}<dt>วุฒิ</dt><dd>${esc(G.eduName())}</dd>${S.age > 6 ? `<dt>เกรดเฉลี่ย</dt><dd>${S.ed.gpa.toFixed(2)}</dd>` : ''}${S.ed.major && S.ed.lv >= 5 ? `<dt>สาขา</dt><dd>${esc(G.majName())}</dd>` : ''}</dl></div>`);
   if (S.age >= 15 && !G.inCadet()) { const old = !S.job && G.openAt(S.age) === 0; o.push(old ? G.wkSmall() : '', G.wkBoard(), old ? '' : G.wkSmall(), G.wkSkill()); }
   if (S.jh.length) o.push(`<div class="sec"><h3>ที่ผ่านมา</h3><dl class="kv">${S.jh.slice().reverse().map(h => `<dt>${esc(G.lvName(h.id, h.lv, h))}</dt><dd>อายุ ${h.a}${h.b === null ? ' ถึงวันนี้' : h.b === h.a ? '' : ' ถึง ' + h.b}</dd>`).join('')}</dl></div>`);
@@ -36970,7 +37511,7 @@ function chart() { // จำนวนอาชีพที่รับคนแ�
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="จำนวนอาชีพที่รับคนแต่ละวัย มากที่สุด ${hi} อาชีพ อายุ ${me} เหลือ ${n} อาชีพ"><path d="${d}V${Y(0)}H${X(a0)}Z" fill="var(--acc)" opacity=".16"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/><path d="M${X(a0)} ${Y(0)}H${W - 14}" stroke="var(--soft)" stroke-width="1"/><path d="M${x} ${Y(0)}V26" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${x}" cy="${Y(n)}" r="5.5" fill="var(--acc)" stroke="var(--paper)" stroke-width="2"/><text x="${tx}" y="17" text-anchor="middle" fill="var(--ink)" font-size="14.5" font-weight="600">อายุ ${me} ${n ? `รับอยู่ ${n} อาชีพ` : 'ไม่มีใครรับแล้ว'}</text>${[15, 25, 35, 45, 55, 65].map(a => `<text x="${X(a)}" y="${H - 5}" text-anchor="${a === 15 ? 'start' : 'middle'}" fill="var(--soft)" font-size="14">${a}</text>`).join('')}</svg>`;
 }
 G.wkBoard = function () {
-  const S = G.S, j = S.job, ids = Object.keys(JB).filter(id => id !== 'politic' && (!j || id !== j.id)), old = ids.filter(id => G.tooOld(id)), can = ids.filter(id => !old.includes(id) && !/^(judge|prosec)$/.test(id) && !G.jobReq(id).length), no = ids.filter(id => !old.includes(id) && !can.includes(id)), n = G.openAt(S.age), o = [];
+  const S = G.S, j = S.job, ids = Object.keys(JB).filter(id => id !== 'politic' && id !== 'senator' && (!j || id !== j.id)), old = ids.filter(id => G.tooOld(id)), can = ids.filter(id => !old.includes(id) && !/^(judge|prosec)$/.test(id) && !G.jobReq(id).length), no = ids.filter(id => !old.includes(id) && !can.includes(id)), n = G.openAt(S.age), o = [];
   const row = id => {
     if (id === 'police') return G.polRows(); if (id === 'soldier') return G.milRows(); if (id === 'judge' || id === 'prosec' || id === 'teacher' && G.CV.newT()) return G.cvRow(id); const J = JB[id], q = G.jobReq(id), l = J.lad[G.startLevel(id)], pay = r2(l[1] * k()), mx = G.ageMax(id), left = mx - S.age, ag = mx < 100 && S.age > 24 ? ` รับถึงอายุ ${mx}${left < 4 ? left ? ' อีก ' + left + ' ปี' : ' ปีนี้ปีสุดท้าย' : ''}` : '';
     return `<div class="it"><div><h4>${esc(J.n)}</h4><p>${q.length ? 'ยังขาด ' + esc(q.join(' และ ')) : `เริ่มเป็น${esc(G.asp(l[0]))}${pay > 5 ? ' ราวเดือนละ ' + nf(pay) : ''}`}${ag}</p></div>${q.length ? '' : bt('job', id, `${J.self ? 'เริ่มทำ' : 'สมัคร'} ${Math.round(G.applyOdds(id) * 100)}%`, S.ap < 1 ? 'แรงหมด' : S.tried[id] === S.age ? 'ปีนี้ลองแล้ว' : '')}</div>`;
@@ -37978,7 +38519,7 @@ const chev = '<span class="no">ดู</span>';
 
 // ---------- การ์ดของคนที่ยังไม่ได้เป็นนักการเมือง ----------
 G.pltCard = function () {
-  const S = G.S; if (S.age < 18 || G.inCadet() || S.job && S.job.id === 'monk') return ''; if (S.job && S.job.id === 'politic') return ''; const p = P(), n = N(), o = [], ban = p.ban > G.yr();
+  const S = G.S; if (S.age < 18 || G.inCadet() || S.job && S.job.id === 'monk') return ''; if (S.job && /^(politic|senator)$/.test(S.job.id)) return ''; const p = P(), n = N(), o = [], ban = p.ban > G.yr();
   o.push(`<div class="sec"><details ${ui.pop ? 'open' : ''} data-pop><summary><h3>การเมือง</h3></summary><p class="sm">เริ่มจากสภาท้องถิ่นก็ได้ หรือเข้าพรรคแล้วไปสภาใหญ่ ไกลสุดคือนายกรัฐมนตรี</p><div class="chs" style="margin-top:10px"><button class="ch" data-a="ov" data-v="nat">บ้านเมืองตอนนี้<small>${n.jt ? 'ตอนนี้ไม่มีสภา' : esc(PL.pmName()) + 'เป็นนายกฯ เลือกตั้งใหญ่ปี ' + n.nx}</small></button>${ban ? '' : `<button class="ch" data-a="ov" data-v="pty">${p.p ? 'พรรคของคุณ ' + esc(PL.pn(p.p)) : 'สมัครเป็นสมาชิกพรรค'}<small>${p.p ? 'ดูพรรคอื่น หรือตั้งพรรคเอง' : 'ต้องมีก่อนลงสมัคร สส. หรือจะตั้งพรรคเองก็ได้'}</small></button>`}</div>`);
   if (ban) o.push(`<p style="margin-top:10px">คุณถูกตัดสิทธิ์ทางการเมือง${p.ban > G.yr() + 60 ? 'ตลอดชีวิต' : 'ถึงปี ' + p.ban}</p>`); else { o.push(bar('คนในพื้นที่รู้จักคุณ', p.pop, p.pop > 60 ? 'เดินตลาดหนึ่งรอบใช้เวลาครึ่งวัน' : p.pop > 34 ? 'คนพยักหน้าให้ก่อนนึกชื่อออก' : 'ยังต้องแนะนำตัวทุกครั้ง'), runs()); if (p.p || p.run) o.push(`<details><summary>สร้างชื่อระหว่างรอเลือกตั้ง</summary>${gacts()}</details>`); }
   return o.join('') + '</details></div>';
@@ -37995,7 +38536,7 @@ G.pltPanel = function () {
     if (l >= 5 && l < 10) { const s = p.gv ? l < 6 ? 'พรรคอยู่ฝั่งรัฐบาล ยิ่งน้ำหนักในพรรค ผลงาน และจำนวนสมัยมาก ยิ่งมีชื่อในโผรัฐมนตรี' : l < 9 ? 'ทำผลงานต่อไป ปรับ ครม. ครั้งหน้ามีลุ้นขึ้นอีกขั้น' : 'เหลือเก้าอี้เดียวที่สูงกว่านี้ ต้องเป็นหัวหน้าพรรคแล้วชนะเลือกตั้ง' : 'เป็นฝ่ายค้านยังไม่มีตำแหน่งในรัฐบาล แต่อภิปรายดี\u00a0ๆ คนจำได้นาน'; o.push(`<p class="lb">ขั้นต่อไป</p><p style="font-size:16px">${s}</p>`); }
   }
   const lw = PL.leadWhy(); o.push(`<div class="chs" style="margin-top:12px"><button class="ch" data-a="ov" data-v="nat">บ้านเมืองตอนนี้<small>${n.jt ? 'ไม่มีสภา' : 'ที่นั่งในสภา คะแนนนิยม ความตึงเครียด'}</small></button>${lw === null ? '' : `<button class="ch" data-a="pld" ${lw ? 'disabled' : ''}>ชิงตำแหน่งหัวหน้าพรรค<small>${lw || 'ใช้หนึ่งแรง โอกาสราว ' + pc(PL.leadOdds()) + '%'}</small></button>`}${l < 10 && !p.led ? `<button class="ch" data-a="ov" data-v="pty">${p.p ? 'ย้ายพรรคหรือตั้งพรรคเอง' : 'เข้าพรรคการเมือง'}<small>ต้องสังกัดพรรคก่อนลงสมัคร สส.</small></button>` : ''}</div>`);
-  o.push(`<div class="sec"><h3>งานปีนี้ <span>แรง ${S.ap} เวลาว่าง ${G.tmLeft()}</span></h3>${gacts()}</div>`); if (l !== 10 && !(l === 11 && !p.run)) o.push(runs()); if (G.cmdPanel) o.push(G.cmdPanel());
+  o.push(`<div class="sec"><h3>งานปีนี้ <span>แรง ${S.ap} เวลาว่าง ${G.tmLeft()}</span></h3>${gacts()}</div>`); if (G.STF.can()) o.push(G.stfPanel()); if (l !== 10 && !(l === 11 && !p.run)) o.push(runs()); if (G.cmdPanel) o.push(G.cmdPanel());
   if (!top) o.push(`<p class="lb">ปีนี้จะทำงานแบบไหน</p>${seg('wk', [[0, 'เบามือ'], [1, 'พอดี'], [2, 'ทุ่มสุดตัว']], S.wk, 'ความทุ่มเท')}`); if (p.hist.length) o.push(`<details><summary>เส้นทางการเมือง</summary><dl class="kv">${p.hist.slice().reverse().map(h => `<dt>${esc(h[1])}</dt><dd>อายุ ${h[0]}</dd>`).join('')}</dl></details>`);
   o.push(`<div class="row" style="margin-top:12px">${bt('quit', '', ui.sure === 'quit' ? 'กดอีกครั้งเพื่อยืนยัน' : l === 11 ? 'ลาออกจากนายกฯ และการเมือง' : l === 10 ? 'ลงจากอำนาจแล้วกลับบ้าน' : 'เลิกเล่นการเมือง')}</div>`); return o.join('');
 };
@@ -38393,6 +38934,91 @@ Object.assign(act, {
   pxg(v) { if (P.enter(v)) { G.snd('page'); G.advance(); } }
 });
 P.btn = () => { if (!P.on() || !G.S.ap) return ''; const n = P.list().filter(i => !P.why(i)).length, K = P.K[G.S.job.id]; return `<button class="ch" data-a="tab" data-v="job">${esc(K.n)}<small>${n ? 'งานใหญ่ที่รับได้ปีนี้ ' + n + ' งาน' : 'ฝึกฝีมือเพื่อขึ้นขั้นต่อไป'}</small></button>`; };
+})(window.NNP);
+</script>
+<script>
+// ---------- js/pubui.js ----------
+'use strict';
+// หน้าจอของสังกัดโรงพยาบาล ทีมงานประจำตัว วุฒิสภา และโครงสร้างการปกครอง
+(function (G) {
+const ui = G.ui, act = G.actions, esc = G.esc, bt = G.bt, seg = G.seg, mini = G.mini, R = G.R, baht = G.baht, H = G.HP, T = G.STF, V = G.SEN, PL = G.PLT, clamp = G.clamp, pc = v => Math.round(v * 100);
+const bar = (n, v, w) => `<p class="lb">${n} <b>${Math.round(v)}</b></p><div class="bar" style="--v:${v};margin-top:5px"><i></i></div>${w ? `<p class="sm">${esc(w)}</p>` : ''}`, it = (h, p, b) => `<div class="it"><div><h4>${h}</h4><p>${p}</p></div>${b || ''}</div>`;
+const mo0 = G.meOut; G.meOut = function (bg, e) { if (e && /^kg_/.test(e.id)) return 'white'; const j = G.S && G.S.job, b = String(bg || '').split('@')[0]; if (j && j.id === 'senator' && !/^(funeral|wedding)$/.test(b)) return /^(home|home_in|room|hospital|ward|plane|bed|beach|cafe|temple)$/.test(b) ? 'casual' : 'pol1'; return mo0(bg, e); };
+
+// ---------- รัฐหรือเอกชน ----------
+H.panel = function () {
+  if (!H.on()) return ''; const S = G.S, pv = H.pv(), w = H.why(), row = (a, b, c) => `<tr><th scope="row">${a}</th><td class="${pv ? '' : 'on'}">${b}</td><td class="${pv ? 'on' : ''}">${c}</td></tr>`, sure = ui.sure === 'hpm';
+  return `<div class="sec"><h3>สังกัด${pv ? 'เอกชน' : 'โรงพยาบาลรัฐ'}</h3><table class="cpr"><thead><tr><td></td><th scope="col">รัฐ</th><th scope="col">เอกชน</th></tr></thead><tbody>${row('เงินเดือน', baht(H.pay(0)), baht(H.pay(1)))}${row('รักษาฟรี', 'ได้ทั้งบ้าน', 'ไม่ได้')}${row('วัยชรา', 'บำนาญ', 'ประกันสังคม')}${row('เกษียณ', '60', '68')}</tbody></table>
+  <p class="sm">${pv ? 'สอบกลับเข้ารัฐได้ถึงอายุ 55 ' + (w ? '' : 'โอกาสตอนนี้ราว ' + pc(H.odds()) + '% ') + 'ตำแหน่งอาจลดลงหนึ่งขั้น' : 'ถ้าย้ายไปเอกชน สิทธิรักษาของทั้งบ้านหมดทันที และมีหนี้ค่ารักษาตามมาราว ' + baht(G.CV.wfBill()) + ' บาท' + (S.gov >= 10 ? ' แต่รับบำนาญได้เพราะอายุราชการถึงสิบปี' : '')}</p><div class="row" style="margin-top:8px">${bt('hpm', '', sure ? 'กดอีกครั้งเพื่อยืนยัน' : pv ? 'สอบกลับเข้ารัฐ' : 'ย้ายไปเอกชน', w)}</div></div>`;
+};
+
+// ---------- ทีมงาน ----------
+const who = p => `${esc(p.nk)} <span class="sm">${T.age(p)} ปี</span>`, sk = p => T.TS.slice().sort((a, b) => p.a[b] - p.a[a]).slice(0, 2).map(t => T.TASK[t][0] + ' ' + Math.round(p.a[t])).join(' ');
+G.stfPanel = function () {
+  const L = T.L(), f = T.fxs().filter(x => x[1] >= .5), w = T.meetWhy(); return `<div class="sec"><h3>ทีมงานประจำตัว ${L.length} จาก 8 คน</h3><p class="sm">ตามระเบียบรัฐสภาตั้งได้สามตำแหน่ง สภาจ่ายค่าตอบแทนให้</p>
+  ${T.PS.map(t => `<p class="lb">${T.POS[t].n} ${T.n(t)} จาก ${T.POS[t].max} คน เดือนละ ${G.nf(T.POS[t].pay)}</p><div class="stf">${L.filter(p => p.t === t).map(p => `<button data-a="ov" data-v="stp:${p.id}"><b>${esc(p.nk)}</b><span>${T.TASK[p.ta][0]} ${Math.round(p.a[p.ta])}</span><span>ใจ ${Math.round(p.l)}</span></button>`).join('')}${Array(T.free(t)).fill(0).map(() => `<button class="em" data-a="ov" data-v="sth:${t}"><b>ว่าง</b><span>เลือกคน</span></button>`).join('')}</div>`).join('')}
+  ${f.length ? `<p class="sm">ปีหน้าทีมช่วยเพิ่ม ${f.map(x => x[0] + ' ' + Math.round(x[1])).join(' ')}</p>` : ''}<div class="row" style="margin-top:8px">${bt('stm', '', 'ประชุมทีม ใช้เวลาว่าง 1', w)}</div></div>`;
+};
+const id2 = d => +String(d || '').split(':').pop();
+G.OV.sth = function (d) {
+  const t = T.POS[d] ? d : 'h', L = T.pool(), P = T.POS[t]; return [P.n, `<p class="lead" style="margin-top:12px">${P.d} เหลือ ${T.free(t)} ที่</p>${t === 'x' ? '<p class="sm">ต้องมีความสามารถด้านใดด้านหนึ่งถึง 60</p>' : ''}<div class="seg" role="group" aria-label="ตำแหน่ง">${T.PS.map(x => `<button data-a="ov" data-v="sth:${x}" aria-pressed="${x === t}">${x === 'x' ? 'เชี่ยวชาญ' : x === 's' ? 'ชำนาญการ' : 'ผู้ช่วย'}</button>`).join('')}</div>
+  ${L.map(p => it(who(p), `${esc(T.SRC[p.w])}<br>${sk(p)}<br><span class="sm">${esc(T.tr(p))}${p.w === 'kin' ? ' ตั้งญาติแล้วความสะอาดจะลดลงทุกปี' : ''}</span>`, bt('sthi', t + ':' + p.id, 'รับเข้าทีม', T.hWhy(p, t)))).join('') || '<p>ปีนี้ไม่มีคนสมัครแล้ว ปีหน้ามีชุดใหม่</p>'}`];
+};
+G.OV.stp = function (d) {
+  const p = T.L().find(x => x.id === id2(d)); if (!p) return ['ทีมงาน', '<p style="margin-top:12px">คนนี้ไม่ได้อยู่ในทีมแล้ว</p>']; const w = T.upWhy(p), sure = ui.sure === 'stfr:' + p.id;
+  return [p.nk, `<p class="lead" style="margin-top:12px">${T.POS[p.t].n} อายุ ${T.age(p)} อยู่ทีมมาตั้งแต่คุณอายุ ${p.y}</p><p>${esc(T.tr(p))} ${esc(T.SRC[p.w])}</p>${bar('ใจที่มีให้คุณ', p.l, p.l > 70 ? 'ปิดไฟให้คุณทุกคืน' : p.l > 42 ? 'ทำงานตามหน้าที่ครบทุกข้อ' : 'เริ่มเปิดดูประกาศรับสมัครงาน')}
+  <p class="lb">มอบงาน</p><div class="chs">${T.TS.map(t => `<button class="ch" data-a="stt" data-v="${p.id}:${t}" aria-pressed="${p.ta === t}">${T.TASK[t][0]} ${Math.round(p.a[t])}<small>${p.ta === t ? 'งานตอนนี้ ' : ''}ช่วยเรื่อง${t === 'plan' && T.sen() ? 'ความเป็นอิสระ' : t === 'area' && T.sen() ? 'ผลงานและบุญ' : T.TASK[t][1]}</small></button>`).join('')}</div>
+  <div class="row" style="margin-top:12px">${bt('stup', p.id, p.t === 'h' ? 'เลื่อนเป็นผู้ชำนาญการ' : p.t === 's' ? 'เลื่อนเป็นผู้เชี่ยวชาญ' : 'เลื่อนตำแหน่ง', w)}${bt('stfr', p.id, sure ? 'กดอีกครั้งเพื่อยืนยัน' : 'ให้ออก')}</div>`];
+};
+
+// ---------- วุฒิสภา ----------
+const pol = () => `<button class="ch" data-a="ov" data-v="polity">โครงสร้างการปกครอง<small>พระมหากษัตริย์ทรงเป็นประมุข รัฐสภา คณะรัฐมนตรี และศาล</small></button>`;
+G.senPanel = function () {
+  const S = G.S, s = V.st(), j = S.job, y = G.yr(), left = s.end - y, L = G.JOBS.senator.lad; return `<p class="big" style="font-size:26px">${esc(G.jobName())}</p><p class="lead">${s.via === 'cmd' ? 'อดีต' + esc(V.cmdr() || 'ผู้บัญชาการ') : 'กลุ่ม' + esc(V.GR[s.grp] || 'บริหารราชการและความมั่นคง')} เดือนละราว ${G.nf(G.round2(G.salary()))} บาท</p>
+  <dl class="kv"><dt>วาระถึง</dt><dd>พ.ศ. ${s.end} ${left > 0 ? 'เหลือ ' + left + ' ปี' : 'ครบปีนี้'}</dd><dt>พรรคการเมือง</dt><dd>สังกัดไม่ได้</dd></dl>${bar('ผลงาน', j.p, L[j.lv + 1] ? 'เกิน ' + G.JOBS.senator.need(j.lv) + ' มีลุ้นเป็น' + L[j.lv + 1][0] : 'ถึงตำแหน่งสูงสุดของวุฒิสภาแล้ว')}${bar('ความเป็นอิสระ', s.ind, s.ind > 70 ? 'ไม่มีใครโทรหาคุณคืนก่อนลงมติอีกแล้ว' : s.ind > 42 ? 'ยังมีคนโทรมา แต่พูดสั้นลง' : 'คนเดาออกว่าคุณจะโหวตอะไร')}
+  <div class="chs" style="margin-top:12px"><button class="ch" data-a="ov" data-v="nat">บ้านเมืองตอนนี้<small>ที่นั่งในสภา คะแนนนิยม ความตึงเครียด</small></button>${pol()}</div>
+  <div class="sec"><h3>งานปีนี้</h3><p class="lead">แรง ${S.ap} เวลาว่าง ${G.tmLeft()}</p>${V.ACT.map(a => it(esc(a.n), `${esc(a.d)}<br>${a.u === 'tm' ? 'เวลาว่าง 1' : 'แรง 1'}${a.chk ? ' โอกาส ' + pc(V.odds(a)) + '%' : ''}`, bt('sna', a.id, 'ทำ', V.aWhy(a)))).join('')}</div>${G.stfPanel()}${G.cmdPanel ? G.cmdPanel() : ''}
+  <p class="lb">ปีนี้จะทำงานแบบไหน</p>${seg('wk', [[0, 'เบามือ'], [1, 'พอดี'], [2, 'ทุ่มสุดตัว']], S.wk, 'ความทุ่มเท')}<div class="row" style="margin-top:12px">${bt('quit', '', ui.sure === 'quit' ? 'กดอีกครั้งเพื่อยืนยัน' : 'ลาออกจาก สว.')}</div>`;
+};
+G.senCard = function () {
+  const S = G.S, s = S.sen; if (S.age < 35 || V.on() || G.inCadet() || S.job && S.job.id === 'monk') return ''; if (s && s.dn) return `<div class="sec"><h3>วุฒิสภา</h3><p>คุณเป็น สว. มาแล้วหนึ่งวาระ กติกาให้เป็นได้คนละครั้งเดียว</p></div>`;
+  const w = V.why(), c = V.cmdr(), cw = V.cWhy(), GL = V.groups(), sure = ui.sure === 'snc', q = PL.mustQuit(); let b = '';
+  if (s && s.run) b = `<p>สมัครกลุ่ม${esc(V.GR[s.grp])}ไว้แล้ว เลือกกันปีหน้า พ.ศ. ${s.run.y}</p><div class="row">${bt('snx', '', 'ถอนตัว')}</div>`; else if (!w) b = `<p>เลือกกลุ่มอาชีพที่จะสมัคร</p><div class="chs">${GL.map(g => `<button class="ch" data-a="snp" data-v="${g}">${esc(V.GR[g])}<small>${V.yrs()[g] ? 'ทำมา ' + V.yrs()[g] + ' ปี' : 'สมัครได้ตามคุณสมบัติ'}</small></button>`).join('')}</div>`; else b = `<p><b>${esc(w)}</b></p>`;
+  return `<div class="sec"><details ${ui.sop || !w || s && s.run || c && !cw ? 'open' : ''}><summary><h3>วุฒิสภา</h3></summary><p class="sm">สว. มี 200 คน จาก 20 กลุ่มอาชีพ ผู้สมัครเลือกกันเองสามระดับ วาระห้าปี เป็นได้ครั้งเดียว ห้ามสังกัดพรรค ในเกมเปิดเลือกทุกห้าปี ครั้งหน้า พ.ศ. ${V.next()}</p>${b}${c ? `<p class="lb">สิทธิของอดีต${esc(c)}</p><p class="sm">เข้ารับการสรรหาได้ทุกปีโดยไม่ต้องผ่านการเลือกสามระดับ เป็นกติกาของเกม${q ? ' ต้องออกจากราชการทันที' : ''}</p><div class="row">${bt('snc', '', sure ? 'กดอีกครั้งเพื่อยืนยัน' : 'เข้ารับตำแหน่ง สว.', cw)}</div>` : ''}<div class="chs" style="margin-top:10px">${pol()}</div></details></div>`;
+};
+G.OV.polity = function () {
+  const n = PL.nat(), box = (h, p) => `<div class="pbx"><h4>${h}</h4><p>${p}</p></div>`, S = G.S; return ['โครงสร้างการปกครอง', `<p class="lead" style="margin-top:12px">ประเทศไทยปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข</p>
+  <div class="ptop"><h4>พระมหากษัตริย์</h4><p>ทรงเป็นประมุขของประเทศ ทรงใช้อำนาจอธิปไตยทางรัฐสภา คณะรัฐมนตรี และศาล ตามรัฐธรรมนูญ</p></div>
+  <div class="pthr">${box('รัฐสภา', n.jt ? 'ตอนนี้ไม่มีรัฐสภา' : 'สภาผู้แทนราษฎร 500 คน มาจากการเลือกตั้ง วุฒิสภา 200 คน มาจากการเลือกกันเองของกลุ่มอาชีพ')}${box('คณะรัฐมนตรี', (PL.pmName() ? esc(PL.pmName()) + 'เป็นนายกรัฐมนตรี ' : '') + 'บริหารประเทศและรับผิดชอบต่อรัฐสภา')}${box('ศาล', 'พิจารณาพิพากษาคดีโดยอิสระ ในพระปรมาภิไธยพระมหากษัตริย์')}</div>
+  <div class="sec"><h3>ตำแหน่งที่ต้องโปรดเกล้าฯ แต่งตั้ง</h3><p>นายกรัฐมนตรี รัฐมนตรี ผู้พิพากษา ประธานและรองประธานของทั้งสองสภา ปลัดกระทรวง และยศนายพล ในเกมจะบันทึกไว้ในประวัติของตัวละคร และมีพิธีถวายสัตย์ปฏิญาณก่อนรับหน้าที่ตามแบบแผน</p></div><p class="sm">เกมกล่าวถึงสถาบันพระมหากษัตริย์เฉพาะขั้นตอนตามรัฐธรรมนูญ ไม่มีตัวละครหรือเหตุการณ์สมมติ</p>`];
+};
+const nat0 = G.OV.nat; G.OV.nat = function () { const r = nat0.apply(this, arguments); r[1] += `<div class="chs" style="margin-top:12px">${pol()}</div>`; return r; };
+
+// ---------- การเลือก สว. สามระดับ ----------
+mini.init.snsel = m => { m.lv = 0; m.st = 'intro'; m.n = 0; m.s = V.rep(); m.pk = undefined; m.r = []; m.q = [0, 1, 2].map(l => G.shuf(G.SENQ.filter(q => q.l === l)).slice(0, 2).map(q => ({ q: q.q, o: G.shuf(q.o.map(x => x.slice())) }))); };
+const steps = m => `<ol class="snl">${V.LV.map((x, i) => `<li class="${m.r[i] === undefined ? i === m.lv ? 'n' : '' : m.r[i].w ? 'y' : 'x'}">${x[0].replace('ระดับ', '')}</li>`).join('')}</ol>`;
+mini.HTML.snsel = function () {
+  const m = mini.get(), L = V.LV[m.lv]; if (m.st === 'intro') return `${steps(m)}<h2 id="h">ต้องผ่านสามระดับ</h2><p>แต่ละระดับมีสองจังหวะให้ตัดสินใจ ประสบการณ์และชื่อเสียงที่สะสมมาเป็นแต้มตั้งต้น ตอนนี้ ${Math.round(m.s)}</p><p class="sm">ระดับอำเภอควรถึง ${V.LV[0][2]} จังหวัด ${V.LV[1][2]} ประเทศ ${V.LV[2][2]}</p><div class="chs"><button class="bt" data-a="sns">เริ่ม</button></div>`;
+  if (m.st === 'q') { const q = m.q[m.lv][m.n], k = m.pk; return `${steps(m)}<p class="lb">${L[0]} แต้ม ${Math.round(m.s)}</p><h2 id="h" style="font-size:22px">${esc(q.q)}</h2><div class="chs qz">${q.o.map((o, i) => `<button class="ch ${k === i ? o[1] ? 'ok' : 'no' : ''}" data-a="snk" data-v="${i}" ${k === undefined ? '' : 'disabled'}>${esc(o[0])}${k === i ? `<small>${esc(o[2])}</small>` : ''}</button>`).join('')}</div>${k === undefined ? '' : `<div class="chs"><button class="bt" data-a="snn">${m.n ? 'นับคะแนน' : 'ไปต่อ'}</button></div>`}`; }
+  const r = m.r[m.lv], end = !r.w || m.lv === 2; return `${steps(m)}<h2 id="h">${r.w ? 'ผ่าน' + L[0] : 'ไม่ผ่าน' + L[0]}</h2><p>คุณได้อันดับ ${r.k} ของกลุ่ม รับ ${L[1]} คน</p><div class="chs"><button class="bt" data-a="snz">${end ? 'ดูผล' : 'ไป' + V.LV[m.lv + 1][0]}</button></div>`;
+};
+const on = f => v => { const m = mini.get(); if (m && m.k === 'snsel') f(m, v); };
+Object.assign(act, {
+  sns: on(m => { m.st = 'q'; mini.re(1); }),
+  snk: on((m, v) => { if (m.st !== 'q' || m.pk !== undefined) return; const o = m.q[m.lv][m.n].o[+v]; if (!o) return; m.pk = +v; m.s += [-5, 5, 12][o[1]]; G.snd(o[1] ? 'coin' : 'bad'); const y = scrollY; mini.re(); scrollTo(0, y); const b = document.querySelector('#mini .bt'); if (b) b.focus(); }),
+  snn: on(m => { if (m.st !== 'q' || m.pk === undefined) return; m.pk = undefined; if (!m.n) m.n = 1; else { const w = R.ch(V.pass(m.lv, m.s)), t = V.LV[m.lv][1]; m.r[m.lv] = { w, k: w ? R.i(1, t) : t + R.i(1, t + 2) }; m.st = 'res'; G.snd(w ? 'good' : 'page'); } mini.re(1); }),
+  snz: on(m => { if (m.st !== 'res') return; const r = m.r[m.lv]; if (!r.w) { V.lr = 'คุณได้อันดับ ' + r.k + ' ' + V.LV[m.lv][0] + ' รับ ' + V.LV[m.lv][1] + ' คน'; mini.end(false); } else if (m.lv === 2) { V.lr = ''; mini.end(true); } else { m.lv++; m.n = 0; m.s -= 3; m.st = 'q'; mini.re(1); } }),
+  hpm() { if (H.why()) return; if (ui.sure !== 'hpm') { ui.sure = 'hpm'; ui.render({ top: false }); return; } ui.sure = null; G.tabDone(H.pv() ? 'สอบกลับเข้ารัฐ' : 'ย้ายไปโรงพยาบาลเอกชน', H.move()); },
+  sthi(v) { const [t, id] = v.split(':'), r = T.hire(+id, t); if (!r) return; G.snd('good'); G.save(); G.toast(r.x[0]); G.flushAch(); if (T.free(t) > 0) G.openOv('sth', t); else { G.closeOv(); ui.render({ top: false }); } },
+  stt(v) { const [id, t] = v.split(':'); T.task(+id, t); G.snd('tick'); G.save(); G.openOv('stp', id); },
+  stup(v) { const r = T.up(+v); if (r) { G.snd('good'); G.save(); G.toast(r.x[0]); G.openOv('stp', v); } },
+  stfr(v) { if (ui.sure !== 'stfr:' + v) { ui.sure = 'stfr:' + v; G.openOv('stp', v); return; } ui.sure = null; const r = T.fire(+v); if (r) { G.closeOv(); G.tabDone('ให้ออกจากทีม', r); } },
+  stm() { const r = T.meet(); if (r) G.tabDone('ประชุมทีม', r); },
+  sna(v) { const a = V.ACT.find(x => x.id === v), r = V.do(v); if (r) G.tabDone(a.n, r); },
+  snp(v) { const r = V.apply(v); if (r) G.tabDone('สมัคร สว.', r); },
+  snx() { V.unrun(); G.save(); ui.render({ top: false }); },
+  snc() { if (V.cWhy()) return; if (ui.sure !== 'snc') { ui.sure = 'snc'; ui.render({ top: false }); return; } ui.sure = null; const c = []; V.take('cmd', c); G.tabDone('เข้าวุฒิสภา', { x: ['คุณเดินเข้าสภาโดยไม่มีใครเดินนำ ครั้งแรกในรอบหลายสิบปี คุณเปิดประตูเอง ประตูหนักกว่าที่คิด'], chips: c }); }
+});
 })(window.NNP);
 </script>
 <script>
